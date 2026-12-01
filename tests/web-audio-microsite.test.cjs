@@ -18,7 +18,10 @@ test("preserve verified Android Direct download, distinct from browser prototype
  assert.match(direct,/href="\/portable-synth\/play\/"/);
  assert.match(play,/<strong>not<\/strong> the full Portable Synth Daw Android application/);
  assert.match(play,/full Portable Synth Daw Android Direct edition/i);
- assert.match(play,/Google Play access is a separate closed-testing channel/);
+ assert.match(play,/The Google Play edition is available for compatible Android devices/);
+ const playStoreLinks = [...play.matchAll(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=technology\.unfire\.synth"/g)];
+ assert.equal(playStoreLinks.length, 2);
+ assert.doesNotMatch(play,/closed-testing channel|href="\/portable-synth\/beta\/"/i);
  assert.ok(!/https:\/\/store\.steampowered\.com/.test(play));
 });
 test("no duplicate canonical and all new local static assets are present",()=>{
