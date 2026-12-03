@@ -10,8 +10,8 @@ const audio=read("portable-synth/studio/audio.js");
 const app=read("portable-synth/studio/app.js");
 
 test("published Android Direct URL and SHA-256 still appear unchanged",()=>{
-  assert.match(home,/releases\/download\/portable-synth-daw-android-direct-v1\.0\.5\/Portable-Synth-Daw-Direct-v1\.0\.5\.apk/);
-  assert.ok(home.includes("b09bb213af294ceca6f6f5d18df97b86930a81a02c9f2f4772b7b017a2f555ec"),"Official hash missing");
+  assert.match(home,/releases\/download\/portable-synth-daw-android-direct-v1\.0\.6\/Portable-Synth-Daw-Direct-v1\.0\.6\.apk/);
+  assert.ok(home.includes("aa74e9f44a6975919ed08ab79a1d55ba79f48f0f966fca2dcee1028eaf3dfd7e"),"Official hash missing");
   assert.ok(home.includes('href="/portable-synth/play/"'),"Existing browser keyboard link disappeared");
   assert.ok(home.includes("Two independent editions."),"Android distribution warning removed");
 });
