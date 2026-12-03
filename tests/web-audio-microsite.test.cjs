@@ -12,7 +12,7 @@ const urls = [
 test("preserve verified Android Direct download, distinct from browser prototype",()=>{
  const direct=read("portable-synth/index.html");
  const play=read("portable-synth/play/index.html");
- assert.match(direct,/Portable-Synth-Daw-Direct-v1\.0\.5\.apk/);
+ assert.match(direct,/Portable-Synth-Daw-Direct-v1\.0\.6\.apk/);
  assert.match(direct,/SHA-256 of the exact APK/);
  assert.match(direct,/technology\.unfire\.synth\.direct/);
  assert.match(direct,/href="\/portable-synth\/play\/"/);
