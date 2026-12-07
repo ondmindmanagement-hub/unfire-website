@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://unfire.technology/bolt/</loc>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/bolt-step-1-project-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/bolt-step-2-task-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/bolt-step-3-plan-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/bolt-step-4-review-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://unfire.technology/archer/</loc>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/archer-mac-window-1-1100.webp</image:loc></image:image>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/archer-mac-window-2-1100.webp</image:loc></image:image>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/archer-iphone-600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://unfire.technology/apps/power/</loc>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/power-iphone-600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://unfire.technology/apps/pocket-capture/</loc>
+    <image:image><image:loc>https://unfire.technology/assets/products/apps-2026/pocket-capture-iphone-600.webp</image:loc></image:image>
+  </url>
+</urlset>
