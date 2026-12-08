@@ -33,6 +33,22 @@ This repository follows the **Unfire English-only standard** for every new or mo
 
 **No verified real capture for a required app/device/build = presentation BLOCKED, not ready for upload or publication.** Do not substitute generated artwork or make a false readiness claim.
 
+## LACNA · Discoverability and indexation gate · 8 December 2026
+
+**Owner directive:** Treat discoverability and organized retrieval as part of quality for past, current and future Unfire work. Indexation is not indiscriminate publication. Preserve the existing release, rights, privacy and security gates.
+
+1. **Inventory first:** consult the owner issue, existing public URLs, product registry, source and release status, prior submissions, and existing discovery tools. Maintain one canonical record per resource with stable identifier, product/version, date, provenance, rights, audience, status and relevant links. Keep private records in their authorized private systems; never copy them to public repositories for indexing.
+2. **Eligibility:** classify resources as approved public, private, embargoed, unreleased, duplicate, redirected or retired. Preserve intentional noindex, authentication and release freezes. Never expose private assets, credentials, personal information, unlicensed media or unapproved prototypes to increase reach. Do not equate robots.txt with access control.
+3. **Public web:** use a stable HTTPS canonical URL, unique factual title and description, clear heading hierarchy, useful content, meaningful internal links, and valid sitemap entries for eligible canonical pages. Check redirects, HTTP status, crawl permissions, index directives and actual public deployment. Do not manufacture keyword pages or change established URLs without a migration plan.
+4. **Images, videos and stores:** use existing rights-cleared authentic media and descriptive accessibility text; add relevant image sitemap references and dedicated watch pages with accurate video metadata where appropriate. Preserve the authentic-capture gate above. Match store metadata, links and availability to verified released builds and applicable platform rules; do not resubmit or change store listings without owner authorization.
+5. **Notify after verification:** reuse existing Search Console properties, sitemaps and IndexNow verification. Notify only genuinely new or changed eligible URLs after deployment and public checks. Deduplicate against the release record; respect quotas and documented protocols. Do not send repeated crawl requests, create duplicate integrations, buy links, fabricate reviews or traffic, or evade platform limits.
+6. **Evidence and measurement:** record the release SHA, canonical URL, HTTP/metadata checks, relevant sitemap and notification receipt, date and source in the owning issue. Distinguish published, crawlable, discovered, submitted, processed, indexed and ranked. Verify actual indexing and measure impressions, clicks, conversions and downloads where authorized; never infer rankings from a successful sitemap or notification response.
+7. **Continuous coordination:** use existing owner issues, SEO checks and monitoring; do not create duplicate automation or rework active reserved files. Document exceptions and blockers. Apply the same organized retrieval principle to research, code, documentation, media, catalogues and internal evidence without changing their permitted audience. No additional cost without explicit approval.
+
+**Release decision:** missing discoverability evidence for an eligible new public resource must be recorded and resolved through the owner release process. Search engine processing delays alone do not prove a defective release. Do not bypass security, legal, product quality or independent review requirements to achieve indexing.
+
+Reference: [global coordination #78](https://github.com/ondmindmanagement-hub/unfire-website/issues/78), [Google Search Central](https://developers.google.com/search/docs), [IndexNow protocol](https://www.indexnow.org/documentation).
+
 ## Existing work · 29 October 2026
 
 - English-only public website and supporting dynamic UI corrections were previously integrated through PRs #229, #231, and #233. Do not reproduce that work.
