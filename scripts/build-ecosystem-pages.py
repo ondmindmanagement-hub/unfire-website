@@ -206,11 +206,18 @@ def page_audio(reg):
 <p class="ue-kicker"><a href="/apps/">Products</a> / Audio</p>
 <h1>{e(fam["tagline"])}</h1>
 <p class="ue-lede">{e(fam["summary"])} Native apps for Mac and Android, plus instruments that run directly in your browser.</p>
-<div class="ue-actions"><a class="ue-btn ue-btn--primary" href="/archer/">Explore ARCHER</a><a class="ue-btn" href="/audio/">Enter the 3D world</a><a class="ue-btn" href="/unfire-audio/sounds/">Free sound library</a></div>
+<div class="ue-actions"><a class="ue-btn ue-btn--primary" href="/archer/">Explore ARCHER</a><a class="ue-btn" href="/audio/">Enter the 3D world</a><a class="ue-btn" href="/unfire-audio/sounds/">Free sound library</a><a class="ue-btn" href="#wishlist">The Wishlist</a></div>
 {media}
 </div></section>
 <div class="ue-wrap">{spectrum(reg["families"], "/unfire-audio/")}</div>
 <div class="ue-wrap">{family_block(fam, prods, reg["statuses"], show_hub=False, title="Every audio product", summary="Native apps you can download today and instruments you can open right now in your browser.")}</div>
+<section class="ue-section" id="wishlist" aria-labelledby="h-wishlist"><div class="ue-wrap ue-callout">
+<div><p class="ue-kicker">UNFIRE AUDIO / CUSTOMER UNION</p><h2 id="h-wishlist">The Wishlist — What do you dream of creating?</h2>
+<p>Made by artists, for artists. Tell us what you wish existed: a new instrument, sounds, features, a special edition, a design or something entirely different. Beginners, professionals and free users are equally welcome.</p>
+<p>No purchase, account or subscription required. We welcome your ideas and use them to inform our work; we cannot promise to build every request. Please share only what you are comfortable disclosing, not confidential material or sensitive personal information.</p>
+<p>Your email is sent only when you choose to send it in your mail app. We use your message to review and respond to your request, not to automatically subscribe you to marketing. <a href="/privacy.html">Privacy information</a>.</p></div>
+<div class="ue-actions"><a class="ue-btn ue-btn--primary" href="mailto:hello@unfire.technology?subject=Unfire%20Audio%20Wishlist&amp;body=Hello%20Unfire%20Audio%2C%0A%0AMy%20wish%20or%20idea%3A%0A%0AWhat%20I%20would%20love%20to%20create%20with%20it%20(optional)%3A%0A%0AProduct%20or%20device%20(optional)%3A%0A%0AThank%20you!">Share your wish by email</a><a class="ue-btn" href="mailto:hello@unfire.technology">hello@unfire.technology</a></div>
+</div></section>
 <section class="ue-section" aria-labelledby="h-world"><div class="ue-wrap ue-callout">
 <div><h2 id="h-world">The interactive Unfire Audio world</h2>
 <p>The original 3D experience — robots, flight, music and HYPERWAVE — still lives at its own address. It loads a full 3D scene, so a desktop browser gives the best result.</p></div>
