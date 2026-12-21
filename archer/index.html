@@ -46,25 +46,38 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
 .nav .brand img{width:30px;height:30px;border-radius:8px}
 .nav nav{display:flex;gap:28px;font-size:14px}
 .nav nav a{text-decoration:none;color:var(--dim)}.nav nav a:hover{color:var(--ink)}
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-content:center;padding:120px 0 80px;isolation:isolate;
- background:radial-gradient(60% 50% at 50% 58%,#1b2a52 0%,rgba(11,16,32,0) 70%),radial-gradient(120% 80% at 50% 120%,#0b1430 0%,var(--night) 60%)}
-.word{position:absolute;left:50%;top:clamp(70px,9vh,110px);transform:translateX(-50%);z-index:-1;margin:0;white-space:nowrap;
- font:800 clamp(90px,22vw,340px)/.8 var(--disp);letter-spacing:-.04em;opacity:.16;user-select:none}
-.win{position:relative;width:min(980px,100%,calc((100svh - 330px) * 1.41));min-width:min(100%,420px);margin:0 auto;transform:perspective(1800px) rotateX(9deg);transform-origin:50% 100%}
-.win img{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(80,130,255,.45),0 30px 60px -30px #000}
-.win::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:42%;background:linear-gradient(180deg,rgba(156,196,255,.14),transparent);filter:blur(30px);transform:scaleY(.6);transform-origin:top}
-.hero-copy{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:clamp(36px,6vh,72px)}
-.hero h1{margin:0;font:300 clamp(30px,4vw,56px)/1.05 var(--disp);letter-spacing:-.02em;max-width:18ch}
-.hero h1 b{font-weight:800}
+/* hero: product identity and unreleased preview are clearly distinguished */
+.hero{position:relative;display:grid;align-content:center;padding:clamp(72px,9vw,140px) 0 clamp(56px,8vw,112px);isolation:isolate;
+ background:radial-gradient(ellipse at 75% 48%,#224a844f 0%,transparent 55%),linear-gradient(150deg,#0c172a 0%,#05070d 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,82px);align-items:center}
+.hero-copy,.win{min-width:0}
+.hero-brand{margin:0 0 16px;font:500 11px/1.4 var(--disp);letter-spacing:.24em;color:var(--ice)}
+.hero h1{margin:0;font:800 clamp(44px,5.6vw,92px)/.95 var(--disp);letter-spacing:-.055em}
+.hero-tagline{margin:24px 0 0;font:300 clamp(23px,2.4vw,36px)/1.15 var(--disp);letter-spacing:-.025em}
+.hero-tagline b{font-weight:800}
+.hero-lede{margin:18px 0 26px;color:#b9c9df;max-width:34ch}
+.win{margin:0;padding:clamp(14px,2vw,24px);border:1px solid #365a82;border-radius:20px;background:#0b1528;box-shadow:0 35px 70px -35px #2578cc99}
+.win img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.preview-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin:0 0 14px;font:500 11px/1.4 var(--disp);letter-spacing:.08em;color:#9cc4ff}
+.preview-label strong{font:600 11px/1.4 var(--body);letter-spacing:.035em;color:#f1dba0}
 .buy{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;padding:15px 22px;border-radius:14px;min-width:200px;transition:transform .15s ease,background .15s ease}
-.btn small{font:500 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
-.btn span{font-weight:500;font-size:17px}
-.btn.solid{background:var(--chrome);color:#0a0e18}.btn.solid small{opacity:.7}
-.btn.ghost{border:1px solid #33405e;background:rgba(255,255,255,.02)}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;text-decoration:none;padding:15px 20px;border-radius:12px;min-width:0;max-width:100%;min-height:44px;transition:transform .15s ease,background .15s ease}
+.btn small{font:500 10px/1.25 var(--disp);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.btn span{font-weight:500;font-size:16px;line-height:1.35}
+.btn.solid{background:#e5edf9;color:#0a0e18}
+.btn.ghost{border:1px solid #496385;background:rgba(255,255,255,.035)}
 .btn:hover{transform:translateY(-2px)}
-.cap{margin:22px 0 0;font-size:12.5px;color:var(--dim)}
+.cap{margin:14px 0 0;font-size:13px;line-height:1.45;color:#c1cee2}
+.release-intro{padding:clamp(54px,7vw,100px) 0 0}
+.release-intro h2{margin:0 0 12px;font:800 clamp(26px,3.8vw,46px)/1.1 var(--disp);letter-spacing:-.035em}
+.release-intro p{margin:0;color:#b9c9df;max-width:60ch}
+#current-release,#next-preview{scroll-margin-top:88px}
+.plat .wrap{min-width:0}
+.plat .card{min-width:0}
+.card .k{line-height:1.5}
+@media(min-width:901px) and (max-width:1100px){.hero h1{font-size:clamp(44px,5.1vw,60px)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(42px,8.5vw,78px)}.hero{padding-top:72px}}
+@media(max-width:440px){.hero .wrap{width:calc(100% - 32px)}.hero h1{font-size:clamp(35px,10.6vw,46px)}.hero .buy{display:grid;grid-template-columns:1fr}.hero .btn{width:100%}.win{padding:12px}.preview-label{font-size:10px}.btn small{line-height:1.4}}
 /* controls */
 .controls{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
 .controls header{display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid var(--line);padding-bottom:28px}
@@ -79,7 +92,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
 .knob p{margin:0;color:var(--dim);max-width:30ch}
 /* platforms */
 .plat{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--deep),var(--night) 70%)}
-.plat .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);padding:clamp(80px,10vw,140px) 0}
+.plat .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);padding:clamp(28px,4vw,48px) 0 clamp(80px,10vw,140px)}
 .card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,40px);background:rgba(255,255,255,.015)}
 .card .k{font:500 11px/1 var(--disp);letter-spacing:.24em;color:var(--ice);text-transform:uppercase}
 .card h2{font:800 clamp(28px,3.2vw,44px)/1 var(--disp);margin:16px 0 18px;letter-spacing:-.03em}
@@ -116,7 +129,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{text-decoration:none}fo
 a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 @media (max-width:900px){
  .nav nav a:not(:last-child){display:none}
- .hero-copy{grid-template-columns:1fr}.win{transform:none}
  .knobs{grid-template-columns:1fr}.knob,.knob+.knob{padding:36px 0;border-left:0;border-top:1px solid var(--line)}
  .controls header{flex-direction:column;align-items:start}
  .plat .wrap{grid-template-columns:1fr}.more .wrap{grid-template-columns:1fr 1fr}
@@ -140,27 +152,28 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
   <nav aria-label="ARCHER"><a href="#controls">Controls</a><a href="#mac">Mac</a><a href="#iphone">iPhone &amp; iPad</a><a href="/archer/faq/">Help</a></nav>
 </div></header>
 <main>
-  <section class="hero">
-    <p class="word chrome" aria-hidden="true">ARCHER</p>
-    <div class="wrap">
-      <figure class="win" style="margin:0 auto">
-        <img src="/assets/products/apps-2026/archer-mac-window-1-1100.webp" width="1100" height="779" alt="ARCHER on macOS: chrome interface with Gain, Threshold and Atmosphere dials and an input-output meter" fetchpriority="high">
-      </figure>
+  <section class="hero" aria-labelledby="archer-title">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div>
-          <h1>Clip the peaks. <b>Keep the life.</b></h1>
-          <p class="cap">Real ARCHER window, cropped from the Mac App Store screenshot.</p>
-        </div>
+        <p class="hero-brand">UNFIRE AUDIO</p>
+        <h1 id="archer-title" class="chrome">ARCHER</h1>
+        <p class="hero-tagline">Clip the peaks.<br><b>Keep the life.</b></p>
+        <p class="hero-lede">Real-time audio clipping for Mac, iPhone and iPad.</p>
         <div class="buy">
-          <a class="btn solid" href="https://apps.apple.com/app/id6812968924"><small>Mac App Store</small><span>ARCHER for Mac</span></a>
-          <a class="btn ghost" href="https://apps.apple.com/app/id6822109610"><small>App Store</small><span>iPhone &amp; iPad</span></a>
+          <a class="btn solid" href="#current-release"><small>Available now · 1.0.2</small><span>Current App Store versions</span></a>
+          <a class="btn ghost" href="#next-preview"><small>Development preview</small><span>iPhone &amp; iPad design</span></a>
         </div>
       </div>
+      <figure class="win" aria-labelledby="nocturne-caption">
+        <div class="preview-label"><span>NOCTURNE · MAC</span><strong>UNRELEASED DESIGN PREVIEW</strong></div>
+        <img src="/assets/products/archer-nocturne-app-preview-20261028.webp" width="1120" height="743" alt="Unreleased Archer Nocturne Mac interface preview with Gain, Threshold and Color controls" fetchpriority="high" decoding="async">
+        <figcaption class="cap" id="nocturne-caption">Development interface preview. Not included in the currently available App Store version.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="wrap controls" id="controls">
-    <header><h2>Three dials.<br><span class="chrome">Nothing else.</span></h2><p>ARCHER is a real-time clipper for producers, musicians and mix engineers who would rather listen than scroll through parameters.</p></header>
+  <section class="wrap controls" id="controls" aria-label="Controls in the current release">
+    <header><h2>Three dials.<br><span class="chrome">Nothing else.</span></h2><p>The current release is a real-time clipper for producers, musicians and mix engineers who would rather listen than scroll through parameters.</p></header>
     <div class="knobs">
       <article class="knob"><div class="dial" style="--v:52%" aria-hidden="true"></div><h3>GAIN</h3><p class="big">Drive.</p><p>Sets the input level before the clipping stage. Push it to decide how hard the signal hits.</p></article>
       <article class="knob"><div class="dial" style="--v:34%" aria-hidden="true"></div><h3>THRESHOLD</h3><p class="big">Ceiling.</p><p>Sets where clipping begins, so you choose exactly how far the peaks are allowed to go.</p></article>
@@ -168,25 +181,26 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
     </div>
   </section>
 
-  <section class="plat">
+  <section class="plat" id="current-release" aria-labelledby="current-release-title">
+    <header class="release-intro" style="width:min(1280px,100% - 48px);margin-inline:auto"><h2 id="current-release-title">Available now.</h2><p>Version 1.0.2 on the Mac App Store and App Store. The screenshots below show the current interface, not the Nocturne development design.</p></header>
     <div class="wrap">
       <article class="card" id="mac">
-        <span class="k">macOS</span>
+        <span class="k">macOS · Version 1.0.2</span>
         <h2>ARCHER Audio Clipper</h2>
         <ul><li>Standalone app and Audio Unit effect in compatible hosts</li><li>Input and output metering with the transfer curve</li><li>Local processing, no account required</li><li>macOS 12 or later, Apple silicon (M1 or later)</li></ul>
         <div class="price"><b>$9.99</b><span>US Mac App Store price. Check your local store.</span></div>
         <a class="btn solid" href="https://apps.apple.com/app/id6812968924"><small>Mac App Store</small><span>Get ARCHER for Mac</span></a>
-        <figure class="macshot" style="margin:28px 0 0"><img src="/assets/products/apps-2026/archer-mac-window-2-1100.webp" width="1100" height="771" alt="Second ARCHER Mac screenshot showing the three dials with values" loading="lazy"></figure>
+        <figure class="macshot" style="margin:28px 0 0"><img src="/assets/products/apps-2026/archer-mac-window-2-1100.webp" width="1100" height="772" alt="Current ARCHER Mac interface showing Gain, Threshold and Atmosphere" loading="lazy"><figcaption class="figcap">Mac App Store version 1.0.2 · actual interface.</figcaption></figure>
       </article>
       <article class="card phone" id="iphone">
         <div>
-          <span class="k">iOS &amp; iPadOS</span>
+          <span class="k">iOS &amp; iPadOS · Version 1.0.2</span>
           <h2>Archer for iPhone &amp; iPad</h2>
           <ul><li>Standalone app and Audio Unit v3 effect</li><li>Optional microphone input, starts muted to avoid feedback</li><li>iOS 18 or iPadOS 18 or later</li></ul>
           <div class="price"><b>$1.99</b><span>US App Store price.</span></div>
           <a class="btn ghost" href="https://apps.apple.com/app/id6822109610"><small>App Store</small><span>Get Archer for iPhone</span></a>
         </div>
-        <figure style="margin:0"><div class="shot"><img src="/assets/products/apps-2026/archer-iphone-600.webp" width="600" height="1304" alt="Archer on iPhone: Gain, Threshold and Atmosphere stacked vertically, with the microphone shown muted" loading="lazy"></div><p class="figcap">iPhone capture of the store build (simulator).</p></figure>
+        <figure style="margin:0"><div class="shot"><img src="/assets/products/apps-2026/archer-iphone-600.webp" width="600" height="1304" alt="Archer on iPhone: Gain, Threshold and Atmosphere stacked vertically, with the microphone shown muted" loading="lazy"></div><p class="figcap">iPhone App Store version 1.0.2 · simulator capture.</p></figure>
       </article>
     </div>
   </section>
