@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eceeed,#0f1214);--panel:light-dark(#f8f9f8,#171b1e);--ink:light-dark(#111416,#e9edef);--mute:light-dark(#596166,#9aa4aa);--line:light-dark(#cfd4d4,#2a3135);--blue:light-dark(#1170c9,#4aa8ff);--lcd:#0b0d0e;--lcdink:#d9f5e1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.02em;font-weight:600;line-height:1.05;margin:0}
 p{margin:0 0 .8em;max-width:64ch}img{max-width:100%;display:block}
@@ -41,7 +41,7 @@ a{color:var(--blue)}
 nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:8px 12px}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
 nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none}
-@media(min-width:900px){.gh{position:sticky;top:0;z-index:5}}
+
 </style>
 <div class="gh">
  <div class="wrap top"><h1>Portable Synth DAW</h1><span>User guide · version 3.6.8</span><a class="get" href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Get it on Google Play</a></div>
@@ -259,7 +259,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
    <p><strong>AUTO</strong> is recommended. It starts from what your phone can hold (two of its own audio blocks), grows a step only after a real dropout, and comes back down when things are calm. It remembers what your phone kept last time.</p>
    <p>Or choose a fixed buffer, as in any DAW. Smaller is faster to play, larger is safer for big mixes. Sizes your phone cannot hold are shown but not offered.</p>
    <div class="bars" id="bars"></div>
-   <p style="font-size:14px;color:var(--mute)">Buffer time at 48 kHz on the reference phone (hardware block 256 frames): AUTO settles at 12 ms; 256 and 512 are below what it can hold, so they are shown but not offered.</p>
+   <p style="font-size:14px;color:var(--mute)">Buffer time at 48 kHz on the reference phone (hardware block 256 frames): AUTO settles at 12 ms; 128 is below the phone's block, so it is shown but not offered.</p>
    <h3>Sample rate</h3>
    <p>The engine runs at 48 kHz, the native rate of Android phones, with 32-bit float processing. Matching the phone's own rate keeps audio on its fastest path.</p>
   </div>
@@ -291,7 +291,7 @@ th{width:34%;font-weight:600}
  <div class="scroll"><table>
   <tr><th>System</th><td>Android 8.0 or later. Phones, tablets, foldables and Chromebooks.</td></tr>
   <tr><th>Audio engine</th><td>48 kHz, 32-bit float, stereo. Processing block of 192 frames.</td></tr>
-  <tr><th>Output buffer</th><td>AUTO (adaptive) or fixed 256 to 4096 frames, limited to what the phone can hold.</td></tr>
+  <tr><th>Output buffer</th><td>AUTO (adaptive) or fixed 128 to 4096 frames, limited to what the phone can hold.</td></tr>
   <tr><th>Tracks</th><td>Six tapes per project; up to 65 with More Tapes.</td></tr>
   <tr><th>Engines</th><td>ANALOG, FM, GLASS, SAMPLE.</td></tr>
   <tr><th>Orientation</th><td>Portrait, landscape and both inverted.</td></tr>
@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding-block:28
 
 <script>
 {
- const sizes=[[256,false],[512,false],[1024,true],[2048,true],[4096,true]];
+ const sizes=[[128,false],[256,true],[512,true],[1024,true],[2048,true],[4096,true]];
  const max=4096;
  document.getElementById('bars').innerHTML=[['AUTO',576,true,'12 ms']].concat(sizes.map(([f,ok])=>[String(f),f,ok,(f/48).toFixed(f<480?1:0)+' ms'])).map(([l,f,ok,t])=>`<div class="bar${ok?'':' no'}"><span>${l}</span><i style="width:${Math.max(3,f/max*100)}%"></i><span>${t}</span></div>`).join('');
 }
