@@ -32,9 +32,23 @@ test('every referenced product image exists and is light',()=>{
     }
   }
 });
-test('no unreleased previews or expired offers are advertised',()=>{
+test('unreleased visual previews are separated from current store offers',()=>{
   const a=read('archer/index.html');
-  assert.doesNotMatch(a,/archer-nocturne-app-preview/);
+  const hero=a.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+  const release=a.match(/<section class="plat"[\s\S]*?<\/section>/)[0];
+  assert.match(hero,/archer-nocturne-app-preview-20261028\.webp/);
+  assert.match(hero,/UNRELEASED DESIGN PREVIEW/);
+  assert.match(hero,/Not included in the currently available App Store version/);
+  assert.doesNotMatch(hero,/https:\/\/apps\.apple\.com/);
+  assert.match(hero,/href="#current-release"/);
+  assert.match(release,/Version 1\.0\.2/);
+  assert.match(release,/id6812968924/);
+  assert.match(release,/id6822109610/);
+  assert.doesNotMatch(release,/archer-nocturne-app-preview/);
+  assert.match(a,/<meta property="og:image" content="https:\/\/unfire\.technology\/assets\/products\/apps-2026\/archer-mac-window-1-1100\.webp"/);
+  const preview=path.join(root,'assets/products/archer-nocturne-app-preview-20261028.webp');
+  assert.ok(fs.existsSync(preview));
+  assert.ok(fs.statSync(preview).size<200_000);
   assert.doesNotMatch(a,/October 13–26|Limited-time/);
   assert.match(read('bolt/index.html'),/interface is in Spanish/);
 });
