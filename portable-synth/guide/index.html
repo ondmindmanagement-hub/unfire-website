@@ -22,7 +22,7 @@
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.02em;font-weight:600;line-height:1.05;margin:0}
-p{margin:0 0 .8em;max-width:64ch}img{max-width:100%;display:block}
+p{margin:0 0 .8em;max-width:64ch}img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
 .k{font:700 .78em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--lcd);color:var(--lcdink);padding:.3em .5em;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
@@ -117,6 +117,8 @@ figure{margin:0}figure img{border-radius:14px;box-shadow:0 14px 40px -24px rgba(
 figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair.quad{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){.pair.quad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+figure img[style*="margin-inline"]{max-width:min(300px,100%)!important}
 .steps{display:grid;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
 .steps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .steps li strong{font-size:18px;color:var(--blue)}
@@ -206,7 +208,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 
 <section class="ch wrap" id="studio">
  <h2><small>Chapter 7</small>Mixer, voice, EQ and collage</h2>
- <div class="pair" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+ <div class="pair quad">
   <figure><img src="img/mixer.webp" width="720" height="1640" loading="lazy" alt="Mixer console with channel strips"><figcaption><strong>MIXER</strong>. A strip per tape: level, EQ, FX chain, bus, rec and mute.</figcaption></figure>
   <figure><img src="img/voice.webp" width="720" height="1640" loading="lazy" alt="Vox voice studio"><figcaption><strong>VOICE</strong>. Record your voice, tune it and give it a preset.</figcaption></figure>
   <figure><img src="img/eq.webp" width="720" height="1640" loading="lazy" alt="Master tone terminal EQ"><figcaption><strong>EQ</strong>. The master tone terminal: bands, presets, AUTO and PRO.</figcaption></figure>
