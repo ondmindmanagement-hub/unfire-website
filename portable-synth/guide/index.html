@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable Synth DAW User Guide · Android | Unfire</title>
+<meta name="description" content="The user guide for Portable Synth DAW on Google Play: the case, the dragon button, playing, sounds, the six-track playlist, instruments, effects, looks, the system menu and audio latency, with screens from the app.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://unfire.technology/portable-synth/guide/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Portable Synth DAW User Guide | Unfire">
+<meta property="og:description" content="How Portable Synth DAW works, chapter by chapter, with screens from the app on an Android phone.">
+<meta property="og:url" content="https://unfire.technology/portable-synth/guide/">
+<meta property="og:image" content="https://unfire.technology/portable-synth/guide/img/overview.webp">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0d0e;--ink:#e9edef;--mute:#9aa4aa;--line:#1f2629;--blue:#4aa8ff;--lcd:#0b0d0e;--lcdink:#d9f5e1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.02em;font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 .8em;max-width:64ch}img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+.k{font:700 .78em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--lcd);color:var(--lcdink);padding:.3em .5em;border-radius:5px;box-shadow:inset 0 0 0 1px #26322b;white-space:nowrap;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+</head>
+<body>
+<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/unfire-audio/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
+
+<style>
+.gh{border-bottom:1px solid var(--line);background:var(--panel)}
+.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:18px 10px}
+.top h1{font-size:clamp(26px,3.4vw,40px)}
+.top span{color:var(--mute)}
+.top .get{margin-inline-start:auto;font-size:14px;font-weight:600;text-decoration:none;color:#fff;background:var(--blue);padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:8px 12px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none}
+
+</style>
+<div class="gh">
+ <div class="wrap top"><h1>Portable Synth DAW</h1><span>User guide · version 3.6.8</span><a class="get" href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Get it on Google Play</a></div>
+ <nav class="wrap scroll uf-keep" aria-label="Chapters">
+  <a href="#start">Quick start</a><a href="#overview">The case</a><a href="#dragon">The dragon</a><a href="#play">Play</a><a href="#sound">Sound</a><a href="#playlist">Playlist</a><a href="#instruments">Instruments</a><a href="#studio">Mixer, voice, EQ</a><a href="#look">Look</a><a href="#system">System menu</a><a href="#audio">Audio and latency</a><a href="#turn">Turning the phone</a><a href="#specs">Specifications</a><a href="#safety">Safety</a>
+ </nav>
+</div>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,56px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch;margin-bottom:18px}
+.hero p.lead{font-size:18px;color:var(--mute)}
+.dev{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(0,0,0,.45)}
+.dev b{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:600 13px/28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+ol.parts{columns:2 260px;column-gap:32px;padding:0;margin:0;list-style:none;counter-reset:p}
+ol.parts li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+ol.parts li::before{counter-increment:p;content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:600 12px/26px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;margin-top:2px}
+</style>
+<section class="hero wrap" id="start">
+ <div class="grid">
+  <div>
+   <h2>A synthesizer and six-track studio you hold like an instrument.</h2>
+   <p class="lead">Everything lives on one case: an LCD on top, a KEY bay below, a dragon button on the rail. Nothing hides behind pages. This guide follows the case from the outside in.</p>
+  </div>
+  <div>
+   <h3 style="font-size:22px;margin-bottom:12px">Quick start</h3>
+   <ol>
+    <li>Open the app and accept the terms with one tap. The studio opens at 120 BPM in C major.</li>
+    <li>Play the keys. The four knobs above shape the sound: <span class="k">TONE</span> <span class="k">COLOR</span> <span class="k">SHAPE</span> <span class="k">SPACE</span>.</li>
+    <li>Pick an engine: <span class="k">ANALOG</span> <span class="k">FM</span> <span class="k">GLASS</span> <span class="k">SAMPLE</span>.</li>
+    <li>Press record <span class="k">●</span> in the LCD to put what you play on a tape. Press play <span class="k">▶</span> to hear it back.</li>
+    <li>Tap the dragon to swap the keyboard for a guitar or the DJ decks.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" id="overview" style="padding-bottom:clamp(28px,4vw,64px)">
+ <h2 style="font-size:clamp(28px,3.4vw,40px);margin-bottom:18px">The case</h2>
+ <div class="dev">
+  <img src="img/overview.webp" width="1640" height="720" alt="Portable Synth DAW in landscape: knobs and controls on the left, LCD playlist on the right, keyboard below, dragon on the right rail">
+  <b style="left:70.7%;top:33%">1</b><b style="left:26%;top:21%">2</b><b style="left:26%;top:34.5%">3</b><b style="left:26%;top:46%">4</b><b style="left:26%;top:55.5%">5</b><b style="left:52%;top:84%">6</b><b style="left:9.8%;top:82%">7</b><b style="left:39.6%;top:64.7%">8</b><b style="left:97.6%;top:50%">9</b><b style="left:97.6%;top:73.6%">10</b><b style="left:97.6%;top:26%">11</b><b style="left:2.4%;top:23.6%">12</b><b style="left:2.4%;top:76%">13</b><b style="left:91.7%;top:8%">14</b><b style="left:78%;top:8%">15</b><b style="left:5.6%;top:42%">16</b>
+ </div>
+ <ol class="parts" style="margin-top:20px">
+  <li><span><strong>LCD.</strong> Playlist, instruments, menus and offers open here.</span></li>
+  <li><span><strong>Knobs.</strong> TONE, COLOR, SHAPE, SPACE. Drag up or down.</span></li>
+  <li><span><strong>Engine and character.</strong> ANALOG, FM, GLASS, SAMPLE; then CLEAN, CRUSH, CHOP, PULSE.</span></li>
+  <li><span><strong>Tabs.</strong> PLAYLIST, INSTRUMENTS, SOUND, MIXER, VOICE, EQ, COLLAGE.</span></li>
+  <li><span><strong>Effect rows.</strong> MIDI FX on top, audio FX below.</span></li>
+  <li><span><strong>KEY bay.</strong> The keyboard, or whichever instrument the dragon brings.</span></li>
+  <li><span><strong>Pitch and mod wheels.</strong></span></li>
+  <li><span><strong>Performance strip.</strong> KEY REC, the COLLAGE pad, POLY, SAMPLER, HOLD, octave.</span></li>
+  <li><span><strong>Dragon.</strong> Tap, hold two seconds, or hold seven.</span></li>
+  <li><span><strong>Master fader.</strong></span></li>
+  <li><span><strong>Level meter.</strong></span></li>
+  <li><span><strong>Lamp glass.</strong> Touch it to play effects with your finger.</span></li>
+  <li><span><strong>Water glass.</strong> The same, with its own effect.</span></li>
+  <li><span><strong>System menu</strong> <span class="k">⋯</span></span></li>
+  <li><span><strong>Key and clock.</strong> Song key, time.</span></li>
+  <li><span><strong>Blue line.</strong> Lights up as you play; dimmer along the KEY edge.</span></li>
+ </ol>
+</section>
+
+<style>
+.ch{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,64px)}
+.ch .row{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:820px){.ch .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.ch .row.tall{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.ch h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.ch h2 small{display:block;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--mute);margin-bottom:8px}
+.ch h3{font-size:19px;margin:18px 0 6px}
+figure{margin:0}figure img{border-radius:14px;box-shadow:0 14px 40px -24px rgba(0,0,0,.5)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair.quad{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){.pair.quad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+figure img[style*="margin-inline"]{max-width:min(300px,100%)!important}
+.steps{display:grid;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.steps li strong{font-size:18px;color:var(--blue)}
+</style>
+
+<section class="ch wrap" id="dragon">
+ <div class="row">
+  <div>
+   <h2><small>Chapter 2</small>The dragon</h2>
+   <p>The dragon on the rail is the one button that changes the whole studio. Only the dragon turns inside its button; the button itself belongs to the case.</p>
+   <ul class="steps">
+    <li><strong>Tap</strong><span>Brings the next instrument into the KEY bay: keyboard, classical guitar, electric guitar, DJ decks, and any others you own. Tap again to go on; the keyboard always comes back.</span></li>
+    <li><strong>Hold 2 s</strong><span>Turns the guide lights on the keys on or off.</span></li>
+    <li><strong>Hold 7 s</strong><span>A countdown appears in the LCD (4, 5, 6, 7). At seven, Time Zone opens. The first time, a photosensitivity notice appears first; the instrument in the KEY bay stays where it is.</span></li>
+   </ul>
+  </div>
+  <figure><img src="img/dragon-countdown.webp" width="1640" height="720" loading="lazy" alt="LCD showing TIME ZONE / IGNITION with the number 4 and HOLD DRAGON"><figcaption>Holding the dragon: the countdown in the LCD.</figcaption></figure>
+ </div>
+</section>
+
+<section class="ch wrap" id="play">
+ <h2><small>Chapter 3</small>Play</h2>
+ <div class="row tall">
+  <div class="trio">
+   <figure><img src="img/key-classical.webp" width="720" height="1640" loading="lazy" alt="Classical guitar in the KEY bay"><figcaption>Classical guitar</figcaption></figure>
+   <figure><img src="img/key-electric.webp" width="720" height="1640" loading="lazy" alt="Electric guitar in the KEY bay"><figcaption>Electric guitar</figcaption></figure>
+   <figure><img src="img/key-dj.webp" width="720" height="1640" loading="lazy" alt="DJ decks in the KEY bay"><figcaption>DJ decks</figcaption></figure>
+  </div>
+  <div>
+   <p>The KEY bay is where you play. The keyboard has pitch and mod wheels on its left and the performance strip above it.</p>
+   <h3>Performance strip</h3>
+   <p><span class="k">KEY REC</span> records the keys. The <span class="k">COLLAGE</span> pad sends the sound through two effects: X for mix, Y for tone. <span class="k">POLY</span>, <span class="k">SAMPLER</span> and <span class="k">HOLD</span> set how the keys play; HOLD keeps notes sounding. <span class="k">‹ OCT</span> and <span class="k">OCT ›</span> move the keyboard; the note between them shows where you are.</p>
+   <h3>Guitars and decks</h3>
+   <p>Each guitar has PLAY, CHORDS, TONE, RHYTHM and BODY pages, strums up and down, and a level fader. <span class="k">RETURN TO LCD</span> moves the instrument up to the LCD so the keyboard returns.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ch wrap" id="sound">
+ <div class="row">
+  <figure><img src="img/sound.webp" width="720" height="1640" loading="lazy" alt="Sound library in the LCD with genres, favourites and sound packs" style="max-width:min(360px,100%);margin-inline:auto"><figcaption style="text-align:center">SOUND: the library.</figcaption></figure>
+  <div>
+   <h2><small>Chapter 4</small>Sound</h2>
+   <p>Every sound starts in one of four engines and one of four characters.</p>
+   <h3>Engines</h3>
+   <p><span class="k">ANALOG</span> warm oscillators. <span class="k">FM</span> bells and keys. <span class="k">GLASS</span> bright and airy. <span class="k">SAMPLE</span> recorded instruments.</p>
+   <h3>Character</h3>
+   <p><span class="k">CLEAN</span> <span class="k">CRUSH</span> <span class="k">CHOP</span> <span class="k">PULSE</span> change how the engine behaves over time.</p>
+   <h3>The library</h3>
+   <p>The SOUND tab lists every preset by genre, with favourites, search, premium sounds and recorded sound packs. Tap a name to play it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ch wrap" id="playlist">
+ <div class="row">
+  <div>
+   <h2><small>Chapter 5</small>Playlist</h2>
+   <p>The playlist is a six-track tape machine in the LCD. Tapes 1 to 4 sit on the first page, 5 and 6 on the second.</p>
+   <ul class="steps">
+    <li><strong>Transport</strong><span>Play, back, forward, punch IN, record, mic, cycle and the metronome.</span></li>
+    <li><strong>Tempo</strong><span>− and + around the BPM; 4/4 and the key beside it.</span></li>
+    <li><strong>Edit</strong><span>MOVE, TRIM, CUT, FLEX, LOOP, CYCLE, UNDO and REDO; COPY, PASTE and more below.</span></li>
+    <li><strong>+ TAPES</strong><span>Up to 65 tapes in one project with More Tapes.</span></li>
+   </ul>
+   <p>Each tape has its own mute <span class="k">M</span>. Tap the expand corner to give the playlist the whole LCD.</p>
+  </div>
+  <figure><img src="img/portrait.webp" width="720" height="1640" loading="lazy" alt="Portable Synth DAW in portrait with the playlist in the LCD" style="max-width:min(360px,100%);margin-inline:auto"><figcaption style="text-align:center">Portrait: the playlist in the LCD.</figcaption></figure>
+ </div>
+</section>
+
+<section class="ch wrap" id="instruments">
+ <div class="row">
+  <figure><img src="img/instruments.webp" width="720" height="1640" loading="lazy" alt="Instrument carousel in the LCD showing REEL" style="max-width:min(360px,100%);margin-inline:auto"><figcaption style="text-align:center">INSTRUMENTS: the carousel.</figcaption></figure>
+  <div>
+   <h2><small>Chapter 6</small>Instruments</h2>
+   <p>INSTRUMENTS opens a carousel in the LCD. Swipe or use the arrows, then:</p>
+   <ul class="steps">
+    <li><strong>OPEN</strong><span>Plays the instrument in the LCD.</span></li>
+    <li><strong>↓ KEY</strong><span>Sends it down to the KEY bay, next to everything else.</span></li>
+    <li><strong>ATLAS</strong><span>Changes how the carousel shows the instruments.</span></li>
+   </ul>
+   <p>The LCD and the KEY bay can each hold an instrument. The dragon changes the one in the KEY bay and never takes the LCD's.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ch wrap" id="studio">
+ <h2><small>Chapter 7</small>Mixer, voice, EQ and collage</h2>
+ <div class="pair quad">
+  <figure><img src="img/mixer.webp" width="720" height="1640" loading="lazy" alt="Mixer console with channel strips"><figcaption><strong>MIXER</strong>. A strip per tape: level, EQ, FX chain, bus, rec and mute.</figcaption></figure>
+  <figure><img src="img/voice.webp" width="720" height="1640" loading="lazy" alt="Vox voice studio"><figcaption><strong>VOICE</strong>. Record your voice, tune it and give it a preset.</figcaption></figure>
+  <figure><img src="img/eq.webp" width="720" height="1640" loading="lazy" alt="Master tone terminal EQ"><figcaption><strong>EQ</strong>. The master tone terminal: bands, presets, AUTO and PRO.</figcaption></figure>
+  <figure><img src="img/collage.webp" width="720" height="1640" loading="lazy" alt="Collage visual effects"><figcaption><strong>COLLAGE</strong>. Pictures that move with the music, with two effects.</figcaption></figure>
+ </div>
+ <h3>Effect rows</h3>
+ <p><span class="k">MIDI FX</span> <span class="k">ARP</span> <span class="k">CHORD</span> <span class="k">TRANS</span> <span class="k">VELOC</span> <span class="k">HUMAN</span> <span class="k">LAVA</span> change the notes before the sound. <span class="k">MULTI FX</span> <span class="k">DELAY</span> <span class="k">REVERB</span> <span class="k">DOUBLER</span> <span class="k">DRIVE</span> <span class="k">EQ</span> change the sound itself.</p>
+</section>
+
+<section class="ch wrap" id="look">
+ <div class="row tall">
+  <div style="display:grid;gap:12px">
+   <figure><img src="img/knobs.webp" width="1640" height="720" loading="lazy" alt="Skins and look, KNOBS: thirteen finishes and fourteen diamond caps"><figcaption>KNOBS: 13 finishes and 14 diamond caps.</figcaption></figure>
+   <figure><img src="img/skins-live.webp" width="1640" height="720" loading="lazy" alt="Skins and look, live finishes"><figcaption>Live finishes move with your touch and the music.</figcaption></figure>
+  </div>
+  <div>
+   <h2><small>Chapter 8</small>Look</h2>
+   <p><strong>Skins &amp; look</strong> in the system menu dresses the whole case. The tabs along the top choose what to change:</p>
+   <p><span class="k">UNFIRE</span> <span class="k">CAMO</span> <span class="k">METAL</span> <span class="k">IMAGE</span> <span class="k">VIDEO</span> <span class="k">PANEL</span> <span class="k">KNOBS</span> <span class="k">SHOP</span> <span class="k">FRAME</span></p>
+   <p>Tap a finish to try it on the case. A finish with a price shows it on its tile and can be bought right there with Google Play. In KNOBS, each finish can go on all four knobs or just one: TONE, COLOR, SHAPE or SPACE.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ch wrap" id="system">
+ <div class="row">
+  <figure><img src="img/system.webp" width="720" height="1640" loading="lazy" alt="System menu in the LCD with coloured entries" style="max-width:min(360px,100%);margin-inline:auto"><figcaption style="text-align:center">The system menu, page 1.</figcaption></figure>
+  <div>
+   <h2><small>Chapter 9</small>System menu</h2>
+   <p>The <span class="k">⋯</span> button opens the system menu in the LCD. Swipe or use the arrows to move between pages; each entry keeps its colour.</p>
+   <p>It holds Skins &amp; look, Tutorial, Notes, LED color, Sound effects, Master EQ, Tilt dynamics, MIDI effects, LAVA visual FX, Video visuals &amp; mood, Projects, Settings, Connect to DAW, Direct voice, Credits &amp; licenses, Privacy Policy and Reset defaults.</p>
+   <h3>Reset defaults</h3>
+   <p>Brings the studio back to 120 BPM, C major, the factory knob positions, volumes and look. Projects and clips are never touched, and <strong>Restore previous</strong> undoes it.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.bars{display:grid;gap:6px;margin:12px 0}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--blue)}
+.bar.no i{background:var(--line)}
+</style>
+<section class="ch wrap" id="audio">
+ <div class="row">
+  <div>
+   <h2><small>Chapter 10</small>Audio and latency</h2>
+   <p>Settings › Audio opens <strong>Audio / Setup</strong>: output, input, latency, sample rate, clicks and vibration. <span class="k">MODE</span> switches between easy and advanced.</p>
+   <h3>Latency</h3>
+   <p><strong>AUTO</strong> is recommended. It starts from what your phone can hold (two of its own audio blocks), grows a step only after a real dropout, and comes back down when things are calm. It remembers what your phone kept last time.</p>
+   <p>Or choose a fixed buffer, as in any DAW. Smaller is faster to play, larger is safer for big mixes. Sizes your phone cannot hold are shown but not offered.</p>
+   <div class="bars" id="bars"></div>
+   <p style="font-size:14px;color:var(--mute)">Buffer time at 48 kHz on the reference phone (hardware block 256 frames): AUTO settles at 12 ms; 128 is below the phone's block, so it is shown but not offered.</p>
+   <h3>Sample rate</h3>
+   <p>The engine runs at 48 kHz, the native rate of Android phones, with 32-bit float processing. Matching the phone's own rate keeps audio on its fastest path.</p>
+  </div>
+  <div style="display:grid;gap:12px">
+   <figure><img src="img/audio.webp" width="1640" height="720" loading="lazy" alt="Audio setup panel with latency 12 ms AUTO and sample rate 48 kHz"><figcaption>Audio / Setup.</figcaption></figure>
+   <figure><img src="img/latency.webp" width="1640" height="720" loading="lazy" alt="Audio buffer list from AUTO to 4096 frames"><figcaption>Latency choices.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="ch wrap" id="turn">
+ <h2><small>Chapter 11</small>Turning the phone</h2>
+ <div class="row">
+  <div>
+   <p>The studio works upright and sideways, and upside down. When the phone turns, a door closes over the screen, the dragon turns inside its button, and the layout changes under the door.</p>
+   <p>The blue line along the case is one closed line. Its dim stretch marks the KEY edge; when you turn the phone it glides round the case to the edge that will be KEY, so the light never jumps.</p>
+  </div>
+  <figure><img src="img/system-land.webp" width="1640" height="720" loading="lazy" alt="The studio in landscape with the system menu open on page 2"><figcaption>Landscape, system menu page 2.</figcaption></figure>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:start;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{width:34%;font-weight:600}
+</style>
+<section class="ch wrap" id="specs">
+ <h2><small>Chapter 12</small>Specifications</h2>
+ <div class="scroll"><table>
+  <tr><th>System</th><td>Android 8.0 or later. Phones, tablets, foldables and Chromebooks.</td></tr>
+  <tr><th>Audio engine</th><td>48 kHz, 32-bit float, stereo. Processing block of 192 frames.</td></tr>
+  <tr><th>Output buffer</th><td>AUTO (adaptive) or fixed 128 to 4096 frames, limited to what the phone can hold.</td></tr>
+  <tr><th>Tracks</th><td>Six tapes per project; up to 65 with More Tapes.</td></tr>
+  <tr><th>Engines</th><td>ANALOG, FM, GLASS, SAMPLE.</td></tr>
+  <tr><th>Orientation</th><td>Portrait, landscape and both inverted.</td></tr>
+  <tr><th>Connection</th><td>Works offline. Purchases through Google Play.</td></tr>
+ </table></div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--panel);padding-block:28px;font-size:14px;color:var(--mute)}
+</style>
+<section class="ch wrap" id="safety">
+ <h2><small>Chapter 13</small>Safety</h2>
+ <p>Flashes and high-contrast patterns may trigger seizures, and intense motion may cause discomfort. Reduced visuals are on. Stop if you feel unwell, listen at a safe volume, and never use the app while driving.</p>
+</section>
+<footer><div class="wrap">Portable Synth DAW by Unfire. Screens in this guide are taken from the app itself (Google Play edition 3.6.8) on an Android phone. Some instruments, sounds and finishes are paid add-ons sold through Google Play.<p style="margin-top:10px"><a href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Google Play</a> · <a href="/audio/">Unfire Audio</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact/">Contact</a></p></div></footer>
+
+<script>
+{
+ const sizes=[[128,false],[256,true],[512,true],[1024,true],[2048,true],[4096,true]];
+ const max=4096;
+ document.getElementById('bars').innerHTML=[['AUTO',576,true,'12 ms']].concat(sizes.map(([f,ok])=>[String(f),f,ok,(f/48).toFixed(f<480?1:0)+' ms'])).map(([l,f,ok,t])=>`<div class="bar${ok?'':' no'}"><span>${l}</span><i style="width:${Math.max(3,f/max*100)}%"></i><span>${t}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
