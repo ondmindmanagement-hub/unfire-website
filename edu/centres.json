@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "note": "UNFIRE EDU school list for Portable Synth DAW. Each entry holds only the SHA-256 fingerprint of a school code, its end date and an internal id; the readable codes are never published.",
+  "centres": []
+}
