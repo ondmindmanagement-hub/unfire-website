@@ -10,3 +10,9 @@ Company information: https://unfire.technology/about/
 Contact: hello@unfire.technology
 
 Unfire creates software, AI systems, automation technology and digital tools for real-world use across multiple industries.
+
+
+## Android apps
+
+- MP3 Music Player: Offline. Free offline MP3 player for Android: https://unfire.technology/mp3-music-player/ (https://play.google.com/store/apps/details?id=technology.unfire.audio.mp3)
+- Portable Synth: Beat Maker DAW. Synthesizer and recording studio for Android: https://unfire.technology/portable-synth/ (https://play.google.com/store/apps/details?id=technology.unfire.synth)
