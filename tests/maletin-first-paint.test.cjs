@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const html=fs.readFileSync('audio/index.html','utf8');
+const html=fs.readFileSync('audio/world/index.html','utf8');
 function check(name,pass){assert.ok(pass,name);console.log('PASS',name);}
 check('Actual real WebGL first-frame on initial DOM',html.includes('<picture id="unfireCaseFirstFrame"') &&
  html.includes('<iframe id="malFrame"') && html.indexOf('id="unfireCaseFirstFrame"')<html.indexOf('id="malFrame"'));

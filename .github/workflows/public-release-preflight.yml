@@ -26,5 +26,6 @@ jobs:
           test -s legal.html
           test -s pilot/intake/index.html
           test -s audio/index.html
+          test -s audio/world/index.html
       - name: Run privacy, CSP and commerce release controls
         run: node --test tests/pilot-intake-privacy.test.cjs tests/pilot-intake-csp.test.cjs .github/tests/audio-commerce-release-gate.test.cjs

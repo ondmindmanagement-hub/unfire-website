@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
-const html=readFileSync('audio/index.html','utf8');
+const html=readFileSync('audio/world/index.html','utf8');
 const open=html.slice(html.indexOf('const open=(D=1100)=>{'),html.indexOf('const resumeGame=()=>{'));
 assert(open.length>400&&open.length<5000,'found exact host opening function');
 assert(open.includes("const touchGPU=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;"),'touch devices skip WebGL host transform');

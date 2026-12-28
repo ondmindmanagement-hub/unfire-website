@@ -11,7 +11,7 @@ const {chromium}=require(process.env.UNFIRE_PLAYWRIGHT_PATH||'playwright');
    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8765/audio/',{waitUntil:'domcontentloaded',timeout:45000});
+   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8765/audio/world/',{waitUntil:'domcontentloaded',timeout:45000});
    const initialGameURL=page.url();const initialTabCount=page.context().pages().length;
    assert.equal(await page.locator('#openBtn').count(),0,'2D butterfly button must not exist on website');
    await page.waitForFunction(()=>!!document.getElementById('malFrame')?.contentWindow?.__mal?.S,
@@ -214,7 +214,7 @@ const {chromium}=require(process.env.UNFIRE_PLAYWRIGHT_PATH||'playwright');
    // enter fullscreen when supported and use every available viewport pixel.
    const direct=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
    direct.on('pageerror',e=>errors.push('direct: '+e.message));
-   const directUrl=new URL('maletin/index.html',process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8765/audio/').href;
+   const directUrl=new URL('maletin/index.html',process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8765/audio/world/').href;
    await direct.goto(directUrl,{waitUntil:'commit',timeout:120000});
    // On slow CI software GPUs, parsing the heavy 3D engine may block user
    // input for tens of seconds. The website first-tap test above has already

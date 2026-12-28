@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const games=read('games/index.html');
-const home=read('index.html');
+const home=read('overview/index.html');
 const sitemap=read('sitemap.xml');
 test('landing retains English-only, semantic, accessible navigation',()=>{
   for(const term of ['lang="en"','id="content"','href="#content"','data-en=','aria-labelledby="hero-title"','id="gallery"','id="hyperwave"','id="online"','id="install"'])assert.ok(games.includes(term),term);

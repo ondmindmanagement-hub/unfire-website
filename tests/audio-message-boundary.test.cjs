@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'audio', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'audio', 'world', 'index.html'), 'utf8');
 const handler = "addEventListener('message',e=>{";
 const start = html.indexOf(handler);
 assert.ok(start >= 0, 'Host iframe message listener must exist');

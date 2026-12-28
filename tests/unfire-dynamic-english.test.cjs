@@ -7,14 +7,14 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const ask=read('assets/js/ask-unfire.js');
 const load=read('assets/js/unfire-adaptive-loading.js');
-const host=read('audio/index.html');
+const host=read('audio/world/index.html');
 const game=read('audio/maletin/index.html');
 const map=read('audio/maletin/expanded-map.js');
 const coins=read('audio/maletin/coins-shop.js');
 const music=read('audio/maletin/mobile-hud-guard.js');
 const cinema=read('audio/maletin/cinema-export.js');
 const studio=read('audio/fabrica/index.html');
-const homepage=read('index.html');
+const homepage=read('overview/index.html');
 test('all public loading and assistant labels default to English, even in Spanish browsers',()=>{
  assert.match(load,/function copy\(kind\)\{return kind==='recovery'\?'Restoring smoothness/);
  assert.doesNotMatch(load,/Recuperando fluidez|Preparando el mundo 3D|Preparando la experiencia/);

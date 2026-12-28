@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {test}=require('node:test');
 const root=path.resolve(__dirname,'../..');
-const page=fs.readFileSync(path.join(root,'audio/index.html'),'utf8');
+const page=fs.readFileSync(path.join(root,'audio/world/index.html'),'utf8');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'.github/audio-commerce-release.json'),'utf8'));
 const segment=page.slice(page.indexOf('const PAY={'),page.indexOf('const eur='));
 assert.ok(segment.startsWith('const PAY={')&&segment.includes('READY_FOR_SALE=new Set('),'Cannot inspect checkout release gate');

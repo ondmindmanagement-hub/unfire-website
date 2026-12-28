@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const audio=read('audio/index.html');
+const audio=read('audio/world/index.html');
 const game=read('audio/maletin/index.html');
 const intro=read('audio/maletin/game-intro.js');
 const catalog=read('audio/catalogo/index.html');
@@ -21,7 +21,7 @@ function visibleText(document){
     .replace(/\s+/g,' ');
 }
 test('public Unfire Audio static visible HTML uses English',()=>{
-  for(const [name,s] of [['audio/index.html',audio],['audio/catalogo/index.html',catalog],['audio/tienda/index.html',shop],['audio/maletin/index.html',game]]){
+  for(const [name,s] of [['audio/world/index.html',audio],['audio/catalogo/index.html',catalog],['audio/tienda/index.html',shop],['audio/maletin/index.html',game]]){
     assert.doesNotMatch(visibleText(s),forbidden,name);
   }
 });

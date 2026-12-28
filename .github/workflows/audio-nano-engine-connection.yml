@@ -5,7 +5,7 @@ on:
       - 'audio/maletin/nano-physics.js'
       - 'audio/maletin/game-engine-v50.js'
       - 'audio/maletin/index.html'
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/audio-nano-engine-connection.test.cjs'
       - 'tests/offline-coins-mini-robot.test.cjs'
       - '.github/workflows/audio-nano-engine-connection.yml'

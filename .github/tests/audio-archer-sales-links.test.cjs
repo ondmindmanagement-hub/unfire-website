@@ -2,7 +2,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const html=fs.readFileSync(path.join(__dirname,'../../audio/index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../../audio/world/index.html'),'utf8');
 test('buy only through official App Store product URLs',()=>{
   assert.match(html,/href="https:\/\/apps\.apple\.com\/us\/app\/archer-by-unfire\/id6812968924"[^>]*>Get it for Mac/);
   assert.match(html,/href="https:\/\/apps\.apple\.com\/es\/app\/archer-for-iphone-ipad\/id6822109610"[^>]*>Current iPhone &amp; iPad app/);
@@ -41,7 +41,7 @@ test('demo purchase directs an iPhone/iPad to ARCHER for iOS rather than Mac-onl
 });
 
 test('all Unfire Audio public landing pages remain English-first',()=>{
-  const pages=['index.html','audio/index.html','audio/tienda/index.html','audio/catalogo/index.html',
+  const pages=['overview/index.html','audio/world/index.html','audio/tienda/index.html','audio/catalogo/index.html',
     'audio/compatibilidad/index.html','audio/fabrica/index.html','audio/halloween/index.html',
     'audio/hyperwave/index.html','audio/legal/index.html','audio/maletin/index.html',
     'archer/index.html','archer/press/index.html','archer/logic-pro/index.html',
@@ -63,8 +63,8 @@ test('all Unfire Audio public landing pages remain English-first',()=>{
 
 test('public ARCHER artwork uses only the newer user-approved original preview',()=>{
   const preview='archer-nocturne-app-preview-20261028.webp';
-  const files=['index.html','archer/index.html','archer/press/index.html',
-    'archer/logic-pro/index.html','audio/index.html','audio/tienda/index.html',
+  const files=['overview/index.html','archer/index.html','archer/press/index.html',
+    'archer/logic-pro/index.html','audio/world/index.html','audio/tienda/index.html',
     'audio/maletin/game-engine-v50.js'];
   for(const file of files){
     const content=fs.readFileSync(path.join(__dirname,'../../',file),'utf8');

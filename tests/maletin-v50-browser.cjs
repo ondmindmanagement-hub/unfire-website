@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   await page.addInitScript(()=>{
     try{localStorage.setItem('unfire_save_v1',JSON.stringify({name:'Tester',level:1,ch:2,step:0,done:[0,1],met:true,ts:Date.now()}));}catch(e){}
   });
-  await page.goto(process.env.UNFIRE_TEST_URL||'http://127.0.0.1:8765/audio/',{waitUntil:'domcontentloaded',timeout:30000});
+  await page.goto(process.env.UNFIRE_TEST_URL||'http://127.0.0.1:8765/audio/world/',{waitUntil:'domcontentloaded',timeout:30000});
   const frame=page.frameLocator('#malFrame');
   await frame.locator('#directOpen').count();
   await page.waitForFunction(()=>{try{return !!document.getElementById('malFrame')?.contentWindow?.__mal?.S}catch{return false}},null,{timeout:90000,polling:250});
@@ -217,7 +217,7 @@ const assert=require('node:assert/strict');
   await firstPage.addInitScript(()=>{try{localStorage.setItem('unfire_save_v1',JSON.stringify({name:'New',level:1,ch:0,step:0,done:[],met:true,ts:Date.now()}))}catch(e){}});
   // The website's first-tap entry is exercised separately by maletin-entry-fullscreen.
   // This check only needs the same game engine, not a *second* parent page+iframe.
-  const direct=new URL('maletin/index.html',process.env.UNFIRE_TEST_URL||'http://127.0.0.1:8765/audio/').href;
+  const direct=new URL('maletin/index.html',process.env.UNFIRE_TEST_URL||'http://127.0.0.1:8765/audio/world/').href;
   await firstPage.goto(direct,{waitUntil:'commit',timeout:120000});
   await firstPage.waitForFunction(()=>!!window.__mal?.S,null,{timeout:120000,polling:250});
   const newcomer=firstPage;

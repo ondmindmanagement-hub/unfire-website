@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const engine=fs.readFileSync('audio/maletin/game-engine-v50.js','utf8');
-const html=fs.readFileSync('audio/index.html','utf8');
+const html=fs.readFileSync('audio/world/index.html','utf8');
 const game=fs.readFileSync('audio/maletin/index.html','utf8');
 new vm.Script(engine,{filename:'game-engine-v50.js'});
 function chk(label,condition){assert.ok(condition,label);console.log('PASS',label)}

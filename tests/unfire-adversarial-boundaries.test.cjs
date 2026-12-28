@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'audio', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'audio', 'world', 'index.html'), 'utf8');
 const listener = /addEventListener\('message',e=>\{\s*if\s*\(\s*(e\.source\s*!==\s*fr\.contentWindow\s*\|\|\s*e\.origin\s*!==\s*location\.origin)\s*\)\s*return\s*;\s*const d=e\.data/;
 const matches = [...html.matchAll(new RegExp(listener.source, 'g'))];
 

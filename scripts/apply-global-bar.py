@@ -17,8 +17,9 @@ START, END = "<!-- unfire-global-bar:start -->", "<!-- unfire-global-bar:end -->
 CSS_TAG = f'<link rel="stylesheet" href="{CSS}" data-unfire-global-bar>'
 
 # Pages with their own copy of the global navigation, or out of scope.
-EXCLUDE_EXACT = {"index.html", "ai-systems/index.html", "unfire-audio/index.html"}
-EXCLUDE_PREFIX = ("audio/", "tests/", "docs/", "research/benchmarks/", "assets/", ".github/", "node_modules/")
+EXCLUDE_EXACT = {"index.html", "overview/index.html", "audio/index.html", "ai-systems/index.html", "unfire-audio/index.html"}
+# The rest of Unfire Audio carries the bar, so every page has a way back. Full-screen instruments and games do not.
+EXCLUDE_PREFIX = ("audio/maletin/", "audio/hyperwave/", "audio/fabrica/", "audio/gracias/", "tests/", "docs/", "research/benchmarks/", "assets/", ".github/", "node_modules/")
 # Pages whose own header is absolutely positioned at the top of the page: the bar is in flow,
 # so their header is shifted below it instead of being hidden underneath.
 OFFSET_HEADER = {"archer/index.html", "mutants/index.html"}
@@ -66,6 +67,8 @@ def route(rel):
 
 def section(path):
     """Which global item is current for a page path."""
+    if path.startswith("/audio/"):
+        return "/games/" if path.startswith("/audio/world/") else "/unfire-audio/"
     best = None
     for p in REG["products"]:
         for u in [p.get("url")] + p.get("routes", []) + [ed.get("url") for ed in p["editions"]]:

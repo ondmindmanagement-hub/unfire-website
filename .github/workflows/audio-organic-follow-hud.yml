@@ -2,7 +2,7 @@ name: Unfire Audio organic followers and HUD
 on:
   pull_request:
     paths:
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'audio/maletin/companion-natural-flight.js'
       - 'audio/maletin/game-engine-v50.js'
       - 'audio/maletin/index.html'

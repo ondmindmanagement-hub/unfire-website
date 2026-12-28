@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, gh-pages, "chore/audio-legal-commerce-release-gate-20261023"]
     paths:
-      - "audio/index.html"
+      - "audio/world/index.html"
       - "audio/compatibilidad/index.html"
       - "terms.html"
       - "refunds.html"
@@ -16,7 +16,7 @@ on:
       - ".github/workflows/audio-commerce-release-gate.yml"
   pull_request:
     paths:
-      - "audio/index.html"
+      - "audio/world/index.html"
       - "audio/compatibilidad/index.html"
       - "terms.html"
       - "refunds.html"

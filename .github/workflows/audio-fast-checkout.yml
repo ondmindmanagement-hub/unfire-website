@@ -2,7 +2,7 @@ name: Audio Fast Checkout
 on:
   pull_request:
     paths:
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - '.github/tests/audio-fast-checkout.test.cjs'
       - '.github/workflows/audio-fast-checkout.yml'
   workflow_dispatch:

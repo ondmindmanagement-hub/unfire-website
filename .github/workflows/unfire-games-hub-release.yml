@@ -3,14 +3,14 @@ on:
   push:
     paths:
       - games/**
-      - index.html
+      - overview/index.html
       - sitemap.xml
       - tests/unfire-games-20261024.test.cjs
       - .github/workflows/unfire-games-hub-release.yml
   pull_request:
     paths:
       - games/**
-      - index.html
+      - overview/index.html
       - sitemap.xml
       - tests/unfire-games-20261024.test.cjs
       - .github/workflows/unfire-games-hub-release.yml

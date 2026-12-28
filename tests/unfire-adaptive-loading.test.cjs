@@ -5,7 +5,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const paths=[
-  'index.html','audio/index.html','audio/maletin/index.html',
+  'overview/index.html','audio/world/index.html','audio/maletin/index.html',
   'about/index.html','apps/index.html','archer/index.html','bolt/index.html',
   'contact/index.html','education/index.html','enterprise/index.html',
   'pilot/index.html','early-access/index.html','support/index.html',
@@ -13,7 +13,7 @@ const paths=[
 ];
 // unfire-audio/index.html left this list on 2026-11-22: it is no longer a redirect stub to the
 // 3D world but a static, script-light hub with a strict CSP (no inline boot script). It carries
-// no loading overlay by design; the 3D world keeps its overlay at audio/index.html.
+// no loading overlay by design; the 3D world keeps its overlay at audio/world/index.html.
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const css=read('assets/css/unfire-adaptive-loading.css');
 const script=read('assets/js/unfire-adaptive-loading.js');
@@ -33,7 +33,7 @@ assert(!/\b(?:\d{1,3}%|progress\.value)\b/.test(script),'No fabricated progress'
 
 function testBoot(coarse,memory,cores){
   const classes=new Set(), timers=[];
-  const html=read('index.html');
+  const html=read('overview/index.html');
   const boot=html.match(/<script id="ufAdaptiveBoot">([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(boot,{
     matchMedia:()=>({matches:coarse}),navigator:{maxTouchPoints:coarse?5:0,deviceMemory:memory,hardwareConcurrency:cores},

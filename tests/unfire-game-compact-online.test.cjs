@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const src=fs.readFileSync('audio/maletin/game-engine-v50.js','utf8');
 const lang=fs.readFileSync('audio/maletin/language-onboarding.js','utf8');
 const game=fs.readFileSync('audio/maletin/index.html','utf8');
-const host=fs.readFileSync('audio/index.html','utf8');
+const host=fs.readFileSync('audio/world/index.html','utf8');
 test('computer close button remains above the desktop and Escape closes without exit from game',()=>{
  assert.match(src,/id=tubeX aria-label="Close computer"/);
  assert.match(src,/#tube \.bar\{position:relative;isolation:isolate;z-index:25/);

@@ -1,0 +1,1516 @@
+<!doctype html><html lang="en"><head>
+<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
+<script id="ufAdaptiveBoot">(function(){
+  try {
+    var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+    var memory=Number(navigator.deviceMemory||0), cores=Number(navigator.hardwareConcurrency||0);
+    var unknown=!memory&&!cores&&Math.min(innerWidth,innerHeight)<400;
+    if(coarse&&((memory>0&&memory<=4)||(cores>0&&cores<=4)||unknown))
+      document.documentElement.classList.add('uf-load-pending');
+    // A network failure must never leave a permanent overlay.
+    setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
+  } catch(e) {}
+})();</script>
+<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261024combinedqa1">
+<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261029en2"></script>
+<meta charset="utf-8"><base href="/audio/"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore a free 3D robot adventure with flight, missions and secrets. Discover new worlds, try transformations and play in your browser."><meta name="theme-color" content="#08090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Unfire Audio"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="game.webmanifest"><link rel="canonical" href="https://unfire.technology/audio/world/"><title>3D Robot Adventure — Unfire Audio</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unfire">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="3D adventure and exploration with transforming robots">
+<meta property="og:description" content="Explore a 3D world, fly, discover secrets and meet transforming robots. Play free in your browser.">
+<meta property="og:url" content="https://unfire.technology/audio/world/">
+<meta property="og:image" content="https://unfire.technology/audio/img/unfire-mutants-share.webp">
+<meta property="og:image:alt" content="Transforming robots from the 3D adventure and exploration game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D adventure with transforming robots — play free">
+<meta name="twitter:description" content="Explore 3D worlds, uncover secrets and complete missions with transforming robots. Free in your browser.">
+<meta name="twitter:image" content="https://unfire.technology/audio/img/unfire-mutants-share.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"UNFIRE Mutants — Unfire Audio","url":"https://unfire.technology/audio/world/","description":"Explore a 3D adventure with transforming robots, flight, missions and secrets. Music is part of the experience, not its primary genre.","inLanguage":"en","gamePlatform":"Web browser","applicationCategory":"Game","publisher":{"@type":"Organization","name":"Unfire","url":"https://unfire.technology"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock"},"genre":["Adventure","Exploration"],"keywords":["open world","3D","transforming robots","flying","missions","sci-fi","Y2K"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=IM+Fell+English+SC&family=Michroma&family=Pirata+One&family=Righteous&family=Cormorant+SC:wght@700&family=Playfair+Display+SC:ital,wght@1,900&family=Black+Ops+One&family=Comfortaa:wght@700&family=Audiowide&family=Poiret+One&family=Orbitron:wght@800&family=Marcellus+SC&family=Bodoni+Moda:ital,wght@1,700&family=Bungee&family=Fraunces:ital,wght@1,700&family=Silkscreen:wght@700&family=VT323&family=New+Rocker&family=Special+Elite&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=IM+Fell+English+SC&family=Michroma&family=Pirata+One&family=Righteous&family=Cormorant+SC:wght@700&family=Playfair+Display+SC:ital,wght@1,900&family=Black+Ops+One&family=Comfortaa:wght@700&family=Audiowide&family=Poiret+One&family=Orbitron:wght@800&family=Marcellus+SC&family=Bodoni+Moda:ital,wght@1,700&family=Bungee&family=Fraunces:ital,wght@1,700&family=Silkscreen:wght@700&family=VT323&family=New+Rocker&family=Special+Elite&display=swap"></noscript>
+<link rel="preload" as="image" href="img/maletin-real-first-frame-desktop.webp" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/maletin-real-first-frame-mobile.webp?v=20261023-realworld2" media="(max-width:600px)" fetchpriority="high">
+<style>
+/* UNFIRE AUDIO — "El equipaje".
+   Cada categoría vive en su propio contenedor: maletín de vuelo (inicio), flight case (instrumentos),
+   rack (efectos), caja de juguetes (transformables), máquina de cápsulas y, al final, la bolsa (precios).
+   Detrás de todo, un paisaje de señal procedural que cambia de forma y color según dónde estés. */
+:root{
+  --ink:#08090c; --deck:#11131a; --plate:#181b23; --line:#262b35; --line-hi:#394050;
+  --text:#eef0f4; --soft:#a5adbb; --mute:#6d7585;
+  --flame:#ff7a1a; --flame-hi:#ffb066; --ok:#59d98e; --blue:#3d8bff;
+  --chrome:linear-gradient(180deg,#f6f8fb 0%,#c3cad4 46%,#8d96a3 52%,#e2e6ec 100%);
+  --rim:linear-gradient(180deg,#eef1f5,#a3acb8 42%,#5f6775 56%,#cfd5dd);
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--ink)}
+#field{position:fixed;inset:0;width:100dvw;max-width:100dvw;height:100%;z-index:0;pointer-events:none;display:block}
+.page{position:relative;z-index:1}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,54px);line-height:1.02}
+p{margin:0}
+.lede{color:var(--soft);max-width:60ch}
+.draft{position:relative;z-index:2;background:repeating-linear-gradient(135deg,#1c1407 0 14px,#221809 14px 28px);border-bottom:1px solid #3a2a10;color:var(--flame-hi);font:500 12px/1.4 var(--mono);letter-spacing:.06em}
+.draft .wrap{display:flex;gap:12px;justify-content:space-between;padding-block:8px;flex-wrap:wrap}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
+.brand b{font:800 18px/1 var(--display);letter-spacing:.02em}
+.brand span{font:600 11px/1 var(--mono);letter-spacing:.3em;color:var(--flame)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;font:500 14px/1 var(--body);color:var(--soft);padding:10px 11px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover,.nav a.on{color:var(--text);background:var(--plate)}
+.nav a.on{box-shadow:inset 0 0 0 1px var(--sec,#3d8bff)}
+@media (max-width:1020px){.nav{display:none}}
+.bagbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line-hi);background:var(--deck);border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;margin-left:8px}
+@media (max-width:1020px){.bagbtn{margin-left:auto}}
+.bagbtn svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bagbtn.bump svg{transform:scale(1.25) rotate(-8deg)}
+.bagbtn b{font:600 13px/1 var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:12px 18px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .2s,border-color .2s;white-space:nowrap}
+.btn-gel{color:#1d0c00;background:linear-gradient(180deg,#ffc58a 0%,#ff8a2a 48%,#f46a00 52%,#ff9a3e 100%);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 24px rgba(255,122,26,.28)}
+.btn-gel:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px rgba(255,122,26,.45)}
+.btn-blue{color:#fff;background:linear-gradient(180deg,#8cc2ff 0%,#3d8bff 48%,#1f67e6 52%,#4f9bff 100%);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 22px rgba(61,139,255,.3)}
+.btn-blue:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-hi);background:var(--deck)}
+.btn-ghost:hover{border-color:var(--soft)}
+.btn-sm{padding:9px 14px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--line-hi);color:var(--soft);background:color-mix(in srgb,var(--ink) 60%,transparent)}
+.chip.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.chip.soon{color:var(--flame-hi);border-color:color-mix(in srgb,var(--flame) 45%,var(--line))}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.kicker{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+
+/* ===== 0 · El maletín 3D (ligado al scroll) =====
+   Una caja de verdad en CSS 3D: base con paredes, tapa con grosor, cantoneras cromadas, chapa de aluminio
+   lagrimada y una ventana de gel azul Y2K. El scroll la trae desde el fondo, suelta los cierres, abre la tapa,
+   la gira hacia ti y levanta cada compartimento. */
+:root{--alu:linear-gradient(180deg,#f1f4f8 0%,#bcc4ce 38%,#8b939f 58%,#d7dde4 100%);
+  --brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px);
+  --plate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg stroke-linecap='round' fill='none'%3E%3Cpath d='M5 12L12 5' stroke='rgba(255,255,255,.85)' stroke-width='3.2'/%3E%3Cpath d='M6.5 13.5L13.5 6.5' stroke='rgba(40,46,56,.35)' stroke-width='2'/%3E%3Cpath d='M22 5L29 12' stroke='rgba(255,255,255,.85)' stroke-width='3.2'/%3E%3Cpath d='M20.5 6.5L27.5 13.5' stroke='rgba(40,46,56,.35)' stroke-width='2'/%3E%3Cpath d='M5 22L12 29' stroke='rgba(255,255,255,.85)' stroke-width='3.2'/%3E%3Cpath d='M6.5 20.5L13.5 27.5' stroke='rgba(40,46,56,.35)' stroke-width='2'/%3E%3Cpath d='M22 29L29 22' stroke='rgba(255,255,255,.85)' stroke-width='3.2'/%3E%3Cpath d='M23.5 30.5L30.5 23.5' stroke='rgba(40,46,56,.35)' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E")}
+.hero{height:160vh;position:relative}
+#malFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;display:block}
+.hero-pin.imm{position:fixed!important;inset:0!important;top:0!important;left:0!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;z-index:9999;background:#000;overflow:hidden!important;isolation:isolate} .hero-pin.imm #malFrame{clip-path:none!important;pointer-events:auto!important}
+#heroPin:fullscreen,#heroPin:-webkit-full-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;background:#000!important}
+#heroPin:fullscreen #malFrame,#heroPin:-webkit-full-screen #malFrame{inset:0!important;width:100%!important;height:100%!important;clip-path:none!important}
+html.immOn,body.immOn{overflow:hidden!important;overscroll-behavior:none}body.immOn header,body.immOn .hero-copy{visibility:hidden}body.immOn #stopAll,body.immOn #sndBtn{display:none!important}
+/* The physical 3D butterfly on the case is the only entry surface. */
+.hero-pin.scene-ready #malFrame{pointer-events:auto;touch-action:manipulation}
+/* When leaving the game, keep it parked behind an intentional Y2K re-entry
+   screen. Scrolling the website must never grab the 3D canvas again. */
+.hero-pin.web-return #malFrame{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.hero-pin.web-return .hero-copy,.hero-pin.web-return #sndBtn,.hero-pin.web-return #noWebglLink{display:none!important}
+#unfireReturnPortal{display:none;position:absolute;inset:0;z-index:12;box-sizing:border-box;
+  place-items:center;padding:clamp(16px,4vw,44px);background:radial-gradient(ellipse at 50% 45%,#203b71 0%,#0b1632 48%,#03060e 100%);
+  color:#edf7ff;text-align:center;isolation:isolate}
+.hero-pin.web-return #unfireReturnPortal{display:grid}
+#unfireReturnPortal::before{content:'';position:absolute;inset:15px;border:1px solid #79caff66;border-radius:22px;pointer-events:none}
+#unfireReturnPortal .portal-card{width:min(90vw,490px);padding:clamp(20px,5vw,36px) 18px;
+  border:1px solid #9adfffbb;border-radius:22px;background:linear-gradient(145deg,#0d2551df,#060b21ed);
+  box-shadow:0 0 70px #3d8bff33,inset 0 1px #ffffff33}
+#unfireReturnPortal .portal-meta{font:700 10px/1.5 Michroma,Orbitron,Arial,sans-serif;letter-spacing:.13em;color:#94dcff}
+#unfireReturnPortal h2{font:900 clamp(18px,3.6vw,30px)/1.25 Orbitron,Michroma,Arial,sans-serif;
+  color:#f8fbff;letter-spacing:.06em;margin:18px 0 10px;text-shadow:0 0 15px #3d8bff}
+#unfireReturnPortal p{font:500 12px/1.6 Michroma,Arial,sans-serif;color:#b8cbe7;margin:0 auto 24px;max-width:38ch}
+#unfireReturnPlay{border:1px solid #a5edff;border-radius:999px;padding:14px 24px;min-height:46px;
+  color:#f8fcff;background:linear-gradient(120deg,#194787,#266ff0 50%,#09285d);
+  box-shadow:0 0 25px #338bffaa,inset 0 1px #fff8;cursor:pointer;touch-action:manipulation;
+  font:800 11px/1.3 Michroma,Arial,sans-serif;letter-spacing:.08em}
+#unfireReturnPlay:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#unfireReturnPlay:hover{filter:brightness(1.2)}
+@media(prefers-reduced-motion:reduce){#unfireReturnPlay{transition:none}}
+.hero-pin{position:sticky;top:62px;height:calc(100vh - 62px);overflow:hidden;display:grid;place-items:center}
+/* Defer heavy WebGL startup until the document is interactive. Same full-resolution game. */
+/* Instant first paint shows THE REAL CASE: 13–31 KB screenshots from actual WebGL.
+   They disappear as soon as the identical live interactive case is available. */
+#unfireCaseFirstFrame{position:absolute;inset:0;z-index:3;overflow:hidden;display:block;background:#060a12;cursor:pointer;touch-action:manipulation;transition:opacity .38s ease}
+#unfireCaseFirstFrame img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.hero-pin.scene-ready #unfireCaseFirstFrame{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility 0s .38s}
+.hero-pin.web-return #unfireCaseFirstFrame{display:none!important}
+.no-webgl #unfireCaseFirstFrame{pointer-events:none;cursor:default}
+.hero-pin:not(.scene-ready) .hero-copy{opacity:0!important;visibility:hidden!important}
+.hero-pin:not(.scene-ready)::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:#060a12}
+/* Mobile first frame: fill the entrance without changing the authentic capture,
+   preserve the butterfly, and avoid a moving browser-toolbar layout. */
+#unfireMobileTapHint{display:none}
+@media (max-width:600px) and (orientation:portrait){
+  .hero-pin:not(.imm){height:calc(100svh - 62px)}
+  /* True portrait screenshot of the same live 3D desktop scene: no
+     framed rectangle, no geometric image stretching, no artificial zoom. */
+  #unfireCaseFirstFrame img{object-fit:cover;object-position:50% 50%;transform:none;transform-origin:center}
+  #unfireMobileTapHint{display:block;position:absolute;left:50%;bottom:max(18svh,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;
+    width:max-content;max-width:calc(100vw - 26px);box-sizing:border-box;padding:10px 14px;
+    border-radius:999px;background:rgba(8,15,28,.84);border:1px solid rgba(175,201,235,.3);
+    color:#f4f7fe;font:600 12px/1.3 "Instrument Sans",system-ui,sans-serif;
+    text-align:center;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.32)}
+  .hero-pin.scene-ready #unfireMobileTapHint,.hero-pin.web-return #unfireMobileTapHint,.hero-pin.imm #unfireMobileTapHint{display:none}
+}
+/* One gentle GPU-composited entrance for the genuine first frame on portrait phones.
+   It starts visible at full opacity, lands at the SAME final framing as the
+   stable static mobile rule above, and never animates the interactive iframe. */
+@keyframes unfireCaseArrival{
+  from{transform:scale(1.015)}
+  to{transform:none}
+}
+@media (max-width:600px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+  .hero-pin:not(.scene-ready):not(.imm) #unfireCaseFirstFrame img{
+    animation:unfireCaseArrival .76s cubic-bezier(.2,.7,.24,1) both;
+  }
+}
+@media(prefers-reduced-motion:reduce){#unfireCaseFirstFrame,.hero-pin.scene-ready #unfireCaseFirstFrame{transition:none}}
+/* First interactive impression is the live 3D case, never a product advertisement. */
+.hero-pin:not(.scene-ready)::after{content:"PREPARING 3D CASE";position:absolute;inset:auto 0 10%;pointer-events:none;z-index:1;text-align:center;font:700 11px/1.5 Michroma,Arial,sans-serif;letter-spacing:.2em;color:#86c9ff;text-shadow:0 0 14px #3d8bff}
+.hero-pin:not(.scene-ready) #malFrame{opacity:0}
+.hero-pin.scene-ready #malFrame{opacity:1;transition:opacity .45s ease}
+.hero-pin.scene-ready .hero-copy{opacity:0!important;visibility:hidden;transition:opacity .45s ease}
+@media (prefers-reduced-motion:reduce){.hero-pin.scene-ready #malFrame{transition:none}}
+/* ---- Play on demand: the real case capture is the cover; the world loads on Play ---- */
+.hero:not(.armed){height:calc(100vh - 62px)!important;height:calc(100svh - 62px)!important}
+.hero:not(.armed) .hero-pin:not(.scene-ready)::after,.hero:not(.armed) #unfireMobileTapHint{content:none;display:none!important}
+.hero.armed #unfirePlayGate,.hero-pin.imm #unfirePlayGate,.hero-pin.web-return #unfirePlayGate{display:none}
+#unfirePlayGate{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;pointer-events:none;
+  background:linear-gradient(90deg,rgba(4,6,11,.88) 0%,rgba(4,6,11,.55) 34%,rgba(4,6,11,0) 62%),linear-gradient(0deg,rgba(4,6,11,.7) 0%,rgba(4,6,11,0) 38%)}
+#unfirePlayGate .pg-inner{pointer-events:auto;max-width:31rem;margin:0 0 clamp(28px,8vh,88px) clamp(22px,6vw,96px)}
+#unfirePlayGate .pg-kicker{display:flex;align-items:center;gap:.7em;margin:0 0 18px;font:700 10.5px/1 Michroma,var(--mono);letter-spacing:.26em;color:#9fb7d6}
+#unfirePlayGate .pg-kicker i{display:inline-block;width:26px;height:1px;background:currentColor;opacity:.6}
+#unfirePlayGate h1{font-size:clamp(34px,4.4vw,60px);line-height:.98;letter-spacing:-.032em;color:#f4f6fa;font-weight:800}
+#unfirePlayGate .pg-sub{margin:18px 0 0;max-width:36ch;font-size:16px;line-height:1.55;color:#c3cad6}
+#unfirePlayGate .pg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+#unfirePlay{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px 0 22px;border:0;border-radius:999px;cursor:pointer;
+  background:#f3f5f8;color:#0a0d14;font:700 15px/1 var(--display,system-ui);letter-spacing:.01em;
+  box-shadow:0 1px 0 #fff inset,0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);transition:transform .18s ease,background .18s ease;touch-action:manipulation}
+#unfirePlay svg{width:15px;height:15px;color:var(--flame)}
+#unfirePlay:hover{background:#fff;transform:translateY(-1px)}
+#unfirePlay:active{transform:translateY(0) scale(.985)}
+#unfirePlay:focus-visible,#unfirePlayGate .pg-alt:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#unfirePlayGate .pg-alt{color:#e6eaf0;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(230,234,240,.35);padding-bottom:3px}
+#unfirePlayGate .pg-alt:hover{border-color:#e6eaf0}
+#unfirePlayGate .pg-meta{margin:26px 0 0;font:500 11.5px/1.5 var(--mono);letter-spacing:.04em;color:#8e98a8}
+#unfirePlayGate .pg-meta b{font-weight:400;color:#525b6a;margin:0 .35em}
+#unfirePlayGate .pg-nowebgl{display:none;margin:14px 0 0;font-size:13px;color:#ffb27a}
+.no-webgl #unfirePlay{display:none}.no-webgl #unfirePlayGate .pg-nowebgl{display:block}
+.hero:not(.armed) #noWebglLink{display:none!important}
+@media (max-width:600px){
+  #unfirePlayGate{align-items:stretch;background:linear-gradient(180deg,rgba(4,6,11,.9) 0%,rgba(4,6,11,.55) 26%,rgba(4,6,11,0) 40%),linear-gradient(0deg,rgba(4,6,11,.92) 0%,rgba(4,6,11,.5) 18%,rgba(4,6,11,0) 30%)}
+  #unfirePlayGate .pg-inner{display:flex;flex-direction:column;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:clamp(22px,5svh,40px) 20px max(20px,env(safe-area-inset-bottom))}
+  #unfirePlayGate .pg-actions{margin-top:auto!important}
+  #unfirePlayGate .pg-kicker{margin-bottom:12px;font-size:9.5px}
+  #unfirePlayGate h1{font-size:clamp(25px,7.2vw,31px);line-height:1.02}
+  #unfirePlayGate .pg-sub{display:none}
+  #unfirePlayGate .pg-actions{margin-top:20px;gap:12px 20px}
+  #unfirePlayGate .pg-meta{margin-top:16px;font-size:10.5px}
+  #unfirePlay{flex:1 1 100%;justify-content:center}
+  #unfirePlayGate .pg-alt{margin:2px auto 0}
+  #unfirePlayGate .pg-meta{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#unfirePlay{transition:none}}
+
+.hero-copy{position:absolute;top:clamp(18px,4vh,48px);left:16px;right:16px;text-align:center;z-index:5;pointer-events:none;text-shadow:0 2px 18px #000}
+.hero h1{font-size:clamp(30px,4.6vw,62px);line-height:.95;font-weight:900;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin:12px auto 0;font-size:16px;max-width:46ch}
+.scrollcue{margin-top:12px;font:500 12px/1 var(--mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.stage3d{position:absolute;left:50%;top:50%;margin:-280px 0 0 -450px;width:900px;height:560px;perspective:2000px;perspective-origin:50% 20%;transform:translateY(var(--sy,60px)) scale(var(--fit,1))}
+.case3d{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(0,var(--ty,0px),var(--tz,0px)) scale(var(--sc,1)) rotateX(var(--rx,60deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg))}
+.lid3d,.b-top,.tray{transform-style:preserve-3d}
+.face{position:absolute}
+.shadow3d{position:absolute;left:-60px;right:-60px;top:-40px;bottom:-40px;transform:translateZ(-74px);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(18px);opacity:.9}
+/* base */
+.b-top{inset:0;border-radius:22px;background:var(--brushed),var(--alu);padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.25)}
+.b-front,.b-back{left:0;width:900px;height:70px;border-radius:0 0 18px 18px;transform-origin:top;background:var(--brushed),linear-gradient(180deg,#c9d0d8,#7b8390 70%,#5b626d)}
+.b-front{top:560px;transform:rotateX(-90deg)}
+.b-back{top:0;transform:rotateX(-90deg);filter:brightness(.6)}
+.b-left,.b-right{top:0;width:70px;height:560px;transform-origin:left;background:var(--brushed),linear-gradient(90deg,#9aa2ae,#6b7380);filter:brightness(.85)}
+.b-left{left:0;transform:rotateY(90deg)}.b-right{left:900px;transform:rotateY(90deg)}
+.b-bottom{inset:0;transform:translateZ(-70px);background:#2a2e35;border-radius:22px}
+.ribs{position:absolute;inset:12px 30px auto;height:6px;border-radius:3px;background:linear-gradient(180deg,#5b626d,#e6eaef);box-shadow:0 18px 0 -1px rgba(0,0,0,.18)}
+.grip{position:absolute;left:50%;top:22px;width:200px;height:30px;margin-left:-100px;border-radius:15px;background:linear-gradient(180deg,#30343b,#0b0c0f);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 6px 10px rgba(0,0,0,.4)}
+.grip::before,.grip::after{content:"";position:absolute;top:-8px;width:30px;height:46px;border-radius:8px;background:var(--alu);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.grip::before{left:-26px}.grip::after{right:-26px}
+.tray{position:relative;height:100%;border-radius:12px;background:#111317;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:7px 7px;box-shadow:inset 0 6px 24px #000c,inset 0 0 0 2px #050608;padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"inst fx mut" "inst cap archer"}
+.bay{overflow:hidden;position:relative;border-radius:12px;background:#0a0b0e;box-shadow:inset 0 6px 16px #000c,inset 0 -1px 0 #ffffff14;padding:12px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0;transform:translateZ(calc(var(--up,0)*34px));transition:box-shadow .3s}
+.bay::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 1px var(--bay),0 0 34px color-mix(in srgb,var(--bay) 50%,transparent);opacity:calc(var(--up,0)*.85);pointer-events:none}
+.bay:hover::after{opacity:1}
+.bay .tag{display:flex;justify-content:space-between;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.bay .tag b{color:var(--bay)}
+.bay.inst{grid-area:inst;--bay:#3d8bff}
+.instpics{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}.instpics img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #000)}
+.bay.fx{grid-area:fx;--bay:#ff4d4d}.bay.mut{grid-area:mut;--bay:#ff2fb4}.bay.cap{grid-area:cap;--bay:#a8ff1f}.bay.archer{grid-area:archer;--bay:#c9d0d9}
+.bay.archer img{min-height:0;flex:1;object-fit:contain;width:100%;border-radius:8px}
+.minis{display:grid;gap:5px}
+.minis.fx{grid-template-columns:repeat(5,1fr)}
+.minis.mut{grid-template-columns:repeat(5,1fr)}
+.minis span{aspect-ratio:3/2;background:center/contain no-repeat;border-radius:6px}
+.minis.fx span{background-color:#0e1016;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}
+.minis.mut span{aspect-ratio:1}
+.pills{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.pills i{aspect-ratio:1/1.6;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),var(--c) 45%,#fff 55%,var(--c) 70%);opacity:.92}
+/* tapa */
+.lid3d{position:absolute;inset:0;transform-origin:50% 0 0;transform:rotateX(calc(var(--lid,0)*112deg))}
+.l-out{inset:0;border-radius:22px;transform:translateZ(46px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--brushed),var(--alu);padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25);overflow:hidden}
+.l-out .platefield{position:absolute;inset:16px;border-radius:12px;background:var(--plate) 0 0/34px 34px,linear-gradient(160deg,#e9edf2,#a7afba 45%,#79818d 70%,#c4cbd4);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25)}
+.l-out .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 48%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:calc(110% - var(--p,0)*160%) 0;mix-blend-mode:screen;pointer-events:none}
+.gel{position:absolute;left:50%;top:50%;width:520px;height:250px;margin:-125px 0 0 -260px;border-radius:125px;background:radial-gradient(120% 140% at 50% 0%,rgba(140,200,255,.95),rgba(30,110,255,.85) 45%,rgba(6,30,110,.95) 100%);box-shadow:0 0 0 10px #d9dee5,0 0 0 13px #7d8592,0 0 0 15px #f2f4f7,0 16px 30px rgba(0,0,0,.45),inset 0 -24px 40px rgba(0,0,40,.55),inset 0 6px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:26px;overflow:hidden}
+.gel::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:46%;border-radius:120px 120px 60px 60px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
+.gel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px)}
+.logo-badge{position:relative;z-index:1;width:184px;height:184px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 12px 20px rgba(0,0,30,.55))}
+.logo-badge img{width:184px;height:184px}
+.wordplate{position:relative;z-index:1;text-align:left;color:#fff}
+.wordplate b{display:block;font:900 54px/.9 var(--display);letter-spacing:.02em;background:linear-gradient(180deg,#fff 0%,#dfe7f2 45%,#8fa6c6 52%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,20,80,.6))}
+.wordplate span{display:block;margin-top:8px;font:600 13px/1 var(--mono);letter-spacing:.55em;color:#bfe0ff;text-shadow:0 0 10px #3d8bff}
+.corner{position:absolute;width:74px;height:74px;background:radial-gradient(circle at 30% 30%,#fff,#c9d0d9 35%,#6c7482 80%);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6);z-index:2}
+.corner::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7d8592);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.corner.tl{left:-4px;top:-4px;border-radius:22px 6px 40px 6px}.corner.tl::after{left:20px;top:20px}
+.corner.tr{right:-4px;top:-4px;border-radius:6px 22px 6px 40px}.corner.tr::after{right:20px;top:20px}
+.corner.bl{left:-4px;bottom:-4px;border-radius:6px 40px 6px 22px}.corner.bl::after{left:20px;bottom:20px}
+.corner.br{right:-4px;bottom:-4px;border-radius:40px 6px 22px 6px}.corner.br::after{right:20px;bottom:20px}
+.rivets{position:absolute;left:100px;right:100px;height:10px;background:radial-gradient(circle,#fff 0 2px,#7d8592 3px,transparent 4px) 0 0/40px 10px repeat-x;z-index:2}
+.rivets.t{top:5px}.rivets.b{bottom:5px}
+.l-in{inset:0;border-radius:22px;transform:translateZ(1px) rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--brushed),var(--alu);padding:16px}
+.l-in .foam{height:100%;border-radius:12px;background:#121418;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.08) 0 5px,transparent 6px);background-size:18px 18px;box-shadow:inset 0 8px 24px #000c;display:grid;place-items:center}
+.l-in .foam p{font:600 12px/1.8 var(--mono);letter-spacing:.32em;color:#646b79;text-align:center}
+.l-front,.l-back{left:0;width:900px;height:46px;transform-origin:top;background:var(--brushed),linear-gradient(0deg,#d3d9e0,#8a929e)}
+.l-front{top:560px;transform:rotateX(90deg)}.l-back{top:0;transform:rotateX(90deg);filter:brightness(.6)}
+.l-left,.l-right{top:0;width:46px;height:560px;transform-origin:left;background:var(--brushed),linear-gradient(90deg,#8a929e,#c9d0d8);filter:brightness(.85)}
+.l-left{left:0;transform:rotateY(-90deg)}.l-right{left:900px;transform:rotateY(-90deg)}
+.latch3d{position:absolute;top:-10px;width:86px;height:52px;border-radius:10px;background:var(--brushed),var(--alu);box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6);transform-origin:50% 100%;transform:rotateX(calc(var(--latch,0)*-70deg))}
+.latch3d::after{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#5d6573)}
+.latch3d.l{left:170px}.latch3d.r{right:170px}
+.hero-nav{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:6;opacity:var(--navo,0);pointer-events:none}
+.hero-nav.on{pointer-events:auto}
+.hero-nav a{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--text);border:1px solid var(--line-hi);background:color-mix(in srgb,var(--ink) 75%,transparent);padding:9px 13px;border-radius:999px}
+@media (max-width:700px){.hero{height:130vh}.hero-copy .lede{display:none}}
+.stage3d{transform:translateY(var(--sy,60px)) translate(var(--zx,0px),var(--zy,0px)) scale(calc(var(--fit,1)*var(--zs,1)))!important}
+.tray.zooming .bay:not(.zfocus){opacity:calc(1 - var(--zz,0)*.9)}
+.zhint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:7;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:color-mix(in srgb,var(--ink) 70%,transparent);border:1px solid var(--line-hi);border-radius:999px;padding:10px 14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.zhint.on{opacity:1}
+.sndbtn{position:absolute;right:16px;bottom:18px;z-index:7;border:1px solid var(--line-hi);background:color-mix(in srgb,var(--ink) 75%,transparent);border-radius:999px;padding:9px 13px;font:600 12px/1 var(--mono);color:var(--soft);cursor:pointer}
+.sndbtn[aria-pressed="true"]{color:#fff;border-color:var(--blue)}
+
+/* ===== Sections y contenedores ===== */
+section{position:relative;padding-block:clamp(64px,9vw,120px)}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sechead .lede{margin-top:12px}
+@media(max-width:360px){#transformables .sechead h2{font-size:25px}}
+.num{font:600 12px/1 var(--mono);letter-spacing:.2em;color:var(--sec,#3d8bff);margin-bottom:12px;display:block}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Flight case (instrumentos) */
+.fc-outer{position:relative;border-radius:30px;padding:12px;background:var(--rim);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.fc{position:relative;border-radius:20px;background:linear-gradient(180deg,#0f1117,#0a0b0f);box-shadow:inset 0 0 0 1px #000,inset 0 8px 30px #000c;padding:clamp(16px,3vw,36px)}
+.fc-corner{position:absolute;width:44px;height:44px;border-radius:12px;background:radial-gradient(circle at 35% 30%,#fff,#b7bfca 40%,#59616e 75%);box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:2}
+.fc-corner.tl{top:-6px;left:-6px}.fc-corner.tr{top:-6px;right:-6px}.fc-corner.bl{bottom:-6px;left:-6px}.fc-corner.br{bottom:-6px;right:-6px}
+.fc-label{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:var(--chrome);color:#141821;border-radius:8px;padding:6px 16px;font:700 11px/1 var(--mono);letter-spacing:.3em;z-index:2;white-space:nowrap}
+article.inst{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:22px}
+article.inst+article.inst{border-top:1px dashed var(--line-hi)}
+article.inst.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+article.inst.flip .media{order:2}
+@media (max-width:900px){article.inst,article.inst.flip{grid-template-columns:1fr}article.inst.flip .media{order:0}}
+.inst h3{font-size:clamp(28px,3.6vw,42px);line-height:1.02}
+.inst p.lede{margin-top:14px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:20px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs div{background:var(--deck);padding:12px 14px}
+.specs dt{font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.specs dd{margin:4px 0 0;font-weight:600}
+.buy{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.price{font:700 22px/1 var(--display)}
+.price s{font:500 14px/1 var(--mono);color:var(--mute);margin-left:6px}
+.price small{font:500 12px/1 var(--mono);color:var(--mute);margin-left:6px}
+.media img{width:100%;height:auto}
+.floaty{filter:drop-shadow(0 24px 34px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.devtabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);background:var(--deck);border-radius:999px;margin-bottom:16px}
+.devtabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;font:600 13px/1 var(--mono);color:var(--soft)}
+.devtabs button[aria-selected="true"]{background:var(--chrome);color:#141821}
+.stage{display:grid;place-items:center;min-height:420px}
+.phone,.tablet{border-radius:38px;padding:10px;background:linear-gradient(145deg,#4a505c,#16181d 40%,#2c3038);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px #5a616e inset}
+.phone{width:min(250px,68%)}.tablet{width:min(420px,92%);border-radius:30px;padding:14px}
+.phone img{border-radius:30px}.tablet img{border-radius:18px}
+
+/* Rack (efectos) */
+.rack{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;border-radius:14px;background:#0b0c10;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px #2a2f39}
+.rail{background:linear-gradient(90deg,#4b525e,#c3cad4 30%,#8a93a0 60%,#3b414b);border-radius:14px 0 0 14px;position:relative}
+.rail.r{border-radius:0 14px 14px 0}
+.rail::before{content:"";position:absolute;inset:14px 10px;background:radial-gradient(circle,#07080a 0 4px,transparent 4.5px) center top/14px 30px repeat-y}
+.rack-body{padding:clamp(14px,2.4vw,26px);min-width:0}
+.rack-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.rack-top .lcd{font:400 22px/1 "VT323",var(--mono);color:#6fe06f;background:#050805;border:1px solid #1d2b1d;border-radius:8px;padding:8px 12px;text-shadow:0 0 8px #6fe06f80;min-width:250px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line-hi);background:var(--deck);border-radius:999px;padding:9px 14px;cursor:pointer;font:500 13px/1 var(--body);color:var(--soft)}
+.filters button[aria-pressed="true"]{color:#141821;background:var(--chrome);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rack{grid-template-columns:14px minmax(0,1fr) 14px}.rail::before{display:none}}
+.card{--led:#888;position:relative;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(180deg,#14161d,#0d0f14);border:1px solid var(--line);padding:12px 12px 14px;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s;min-width:0;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--led);box-shadow:0 0 0 1px var(--led),0 14px 40px color-mix(in srgb,var(--led) 30%,transparent);transform:translateY(-3px);outline:none}
+.card .led{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);opacity:.35;transition:opacity .2s}
+.card:hover .led{opacity:1}
+.card .shot{aspect-ratio:3/2;display:grid;place-items:center;border-radius:10px;background:radial-gradient(closest-side,color-mix(in srgb,var(--led) 18%,transparent),transparent 80%);position:relative}
+.card .shot img{width:100%;height:100%;object-fit:contain;transition:opacity .35s,transform .35s}
+.card .shot img.b{position:absolute;inset:0;opacity:0}
+.card:hover .shot img.b,.card.flip .shot img.b{opacity:1}
+.card:hover .shot img.a,.card.flip .shot img.a{opacity:0}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px}
+.card .name{font:700 19px/1.08 var(--display);color:var(--text);text-shadow:0 0 14px color-mix(in srgb,var(--led) 45%,transparent);overflow-wrap:anywhere}
+.card .type{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--led);text-align:right}
+.card .motif{font:400 13px/1.4 var(--body);color:var(--mute);margin-top:4px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:600 12px/1 var(--mono);color:var(--soft)}
+.card .row .free{color:var(--ok)}
+.card .meta+.motif+.row{margin-top:12px}
+.card[hidden]{display:none}
+.archer-slot{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:center;margin-top:22px;padding:0;border:0;border-radius:0;background:transparent}
+.archer-slot img{display:block;border:0;border-radius:0;box-shadow:none;background:transparent;object-fit:contain;width:100%;height:auto}
+@media (max-width:800px){.archer-slot{grid-template-columns:1fr}}
+
+/* ARCHER Mobile: original, true-to-source 1.0.3 development captures, not live App Store screens. */
+.archer-mobile-showcase{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+  gap:clamp(22px,4vw,46px);align-items:center;margin-top:28px;padding:clamp(24px,3.8vw,42px);
+  border:1px solid #61b8ff9e;border-radius:27px;overflow:hidden;
+  background:radial-gradient(ellipse at 92% 82%,#0867b13a,transparent 49%),
+    radial-gradient(ellipse at 21% 0%,#163e6d63,transparent 66%),
+    linear-gradient(137deg,#0c192a 0%,#07101f 70%,#050d1a 100%);
+  box-shadow:0 28px 64px #0008,0 0 0 1px #193c59 inset,0 0 25px #187ecc22;
+}
+.archer-mobile-showcase:before{
+  content:"";position:absolute;pointer-events:none;inset:auto -18% -93% 1%;height:110%;
+  border-top:2px solid #40aefe9c;border-radius:50%;transform:rotate(-13deg);
+  box-shadow:0 -5px 25px #137cdd63,0 -14px 65px #187ce03b;
+}
+.archer-mobile-showcase:after{
+  content:"";position:absolute;pointer-events:none;inset:1px;border-radius:26px;
+  border:1px solid #68c2ff29;box-shadow:0 1px 0 #bceaff47 inset;
+}
+.archer-mobile-showcase .am-copy{position:relative;z-index:1;min-width:0}
+.archer-mobile-showcase .am-label{font:700 11px/1.5 var(--mono,monospace);letter-spacing:.15em;color:#9ad6ff;text-transform:uppercase}
+.archer-mobile-showcase h3{font:800 clamp(30px,3.7vw,44px)/1.12 var(--display,system-ui);letter-spacing:-.035em;color:#f7f9ff;margin:15px 0 13px;text-wrap:balance}
+.archer-mobile-showcase p{max-width:450px;color:#bfcede;font-size:clamp(14px,1.35vw,16px);line-height:1.75;margin:0 0 16px}
+.archer-mobile-showcase .am-note{max-width:430px;font-size:11px;line-height:1.65;color:#a4b6d0;margin-top:19px}
+.archer-mobile-showcase .am-actions{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin-top:24px}
+.archer-mobile-showcase .am-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:11px 21px;border-radius:999px;text-align:center;font-weight:750;box-shadow:0 5px 20px #0006,0 0 19px #297fe345}
+.archer-mobile-showcase .am-actions .btn:focus-visible{outline:3px solid #e3f5ff;outline-offset:4px}
+.archer-mobile-showcase .am-device-stage{position:relative;z-index:1;min-width:0;display:flex;gap:clamp(13px,2vw,25px);align-items:flex-end;justify-content:center;min-height:405px;padding:0 2px 9px}
+.archer-mobile-showcase .am-device-stage:after{content:"";position:absolute;left:5%;right:5%;bottom:1px;height:2px;z-index:-1;background:linear-gradient(90deg,transparent,#7fe1ffbd 48%,transparent);box-shadow:0 0 23px 6px #2299ef55}
+.archer-mobile-showcase .am-device{position:relative;display:block;flex:0 0 auto;isolation:isolate;padding:5px;
+  background:linear-gradient(145deg,#b4d5eb 0%,#1c314e 17%,#060d1c 36%,#1e3651 78%,#a5c9dc 100%);
+  border:1px solid #a1c6db94;box-shadow:0 22px 39px #000b,0 0 18px #2778d342,inset 0 0 0 2px #030814;overflow:hidden;
+}
+.archer-mobile-showcase .am-device--iphone{width:clamp(128px,15vw,168px);aspect-ratio:640/1317;border-radius:27px}
+.archer-mobile-showcase .am-device--ipad{width:clamp(240px,30vw,380px);aspect-ratio:1280/894;height:auto;border-radius:21px}
+.archer-mobile-showcase .am-device img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#050d1a}
+.archer-mobile-showcase .am-device--iphone img{border-radius:21px}
+.archer-mobile-showcase .am-device--ipad img{border-radius:15px}
+.archer-mobile-showcase .am-device--iphone:before{content:"";position:absolute;z-index:2;top:6px;left:50%;transform:translateX(-50%);width:31%;height:9px;background:#02050c;border-radius:0 0 9px 9px;box-shadow:0 1px 2px #05182f}
+.archer-mobile-showcase .am-device--ipad:before{content:"";position:absolute;z-index:2;top:8px;left:50%;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:#162e4a;box-shadow:0 0 0 1px #677c98}
+@media(max-width:900px){.archer-mobile-showcase{grid-template-columns:1fr}.archer-mobile-showcase .am-device-stage{min-height:340px}.archer-mobile-showcase .am-copy{max-width:610px}}
+@media(max-width:450px){.archer-mobile-showcase{padding:23px 17px}.archer-mobile-showcase h3{font-size:32px}.archer-mobile-showcase .am-device-stage{min-height:0;gap:12px;padding-top:8px}.archer-mobile-showcase .am-device--iphone{width:min(34%,130px)}.archer-mobile-showcase .am-device--ipad{width:min(62%,240px)}.archer-mobile-showcase .am-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.archer-mobile-showcase .am-device{transition:none}}
+
+/* Caja de juguetes (transformables) */
+.toybox{position:relative;border-radius:26px;padding:clamp(14px,2.6vw,30px);background:linear-gradient(135deg,#ff2fb4 0%,#ff5a3c 45%,#ffb21f 100%);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.toybox::before{content:"";position:absolute;inset:0;border-radius:26px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.08) 0 18px,transparent 18px 36px);pointer-events:none}
+.toybox-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;color:#1a0610;margin-bottom:18px}
+.toybox-head b{font:900 clamp(24px,4vw,44px)/1 var(--display);letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,255,255,.4)}
+.toybox-head span{font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:#1a0610;color:#ffb21f;padding:8px 12px;border-radius:999px}
+.window{position:relative;border-radius:18px;background:rgba(10,8,14,.88);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 30px 60px rgba(255,255,255,.06);padding:clamp(14px,2.4vw,26px);display:grid;gap:26px}
+.window::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(115deg,rgba(255,255,255,.14) 0 12%,transparent 12% 30%,rgba(255,255,255,.06) 30% 34%,transparent 34%);pointer-events:none}
+.shelf h3{font:700 16px/1 var(--display);display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+.shelf h3 small{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.06em}
+.shelf .row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.shelf .row5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.shelf .row5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shelf .card{padding:10px}
+.shelf .card .shot{aspect-ratio:1}
+.shelf .card .name{font-size:14px}
+.shelf .card .motif{font-size:12px}
+
+/* Máquina de cápsulas */
+.gacha-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:900px){.gacha-wrap{grid-template-columns:1fr}}
+.gacha{position:relative;width:min(440px,100%);margin:0 auto}
+.globe{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.22),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -20px 40px rgba(0,0,0,.4),0 0 60px rgba(168,255,31,.12);overflow:hidden}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe::after{content:"";position:absolute;inset:6% 16% 60% 14%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);pointer-events:none}
+.gbody{position:relative;margin-top:-14%;height:190px;border-radius:26px 26px 18px 18px;background:linear-gradient(180deg,#e8251b,#a5120b);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -14px 30px rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.5);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:56px 26px 20px;gap:16px;z-index:2}
+.gbody .gplate{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:900 15px/1 var(--display);letter-spacing:.12em;color:#fff;text-shadow:0 2px 0 #6b0a05;white-space:nowrap}
+.crank{justify-self:center;width:98px;height:98px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 32%,#fff,#d7dce3 35%,#8a93a0 80%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.25);position:relative;transition:transform .9s cubic-bezier(.3,1.4,.4,1)}
+.crank::before{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:18px;transform:translateX(-50%);border-radius:9px;background:linear-gradient(90deg,#9aa3b0,#f2f4f7,#9aa3b0);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.crank span{position:absolute;inset:auto 0 -26px;font:700 11px/1 var(--mono);letter-spacing:.2em;color:#fff}
+.chute{justify-self:center;width:110px;height:84px;border-radius:14px 14px 40px 40px;background:#2a0503;box-shadow:inset 0 10px 18px #000;display:grid;place-items:center;position:relative}
+.chute .ball{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,var(--c,#a8ff1f) 0 50%,#f1f3f6 50% 100%);box-shadow:inset -6px -8px 12px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.5);transform:translateY(-120px) scale(.6);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .2s;cursor:pointer;border:0}
+.chute .ball.out{transform:none;opacity:1}
+.gleg{height:26px;width:76%;margin:0 auto;background:linear-gradient(180deg,#5a0b06,#2b0503);border-radius:0 0 18px 18px}
+.prize{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#14161d,#0d0f14);padding:20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;min-height:190px}
+.prize img{width:150px;height:150px;object-fit:contain}
+.prize h3{font-size:24px}
+@media (max-width:480px){.prize{grid-template-columns:1fr}}
+.capgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:22px}
+@media (max-width:1000px){.capgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:560px){.capgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.capgrid a{display:block;border-radius:12px;background:#0d0f14;border:1px solid var(--line);padding:6px;transition:border-color .2s,transform .2s;text-decoration:none}
+.capgrid a:hover{border-color:var(--led);transform:translateY(-2px)}
+.capgrid img{aspect-ratio:1;object-fit:contain;width:100%}
+.capgrid span{display:block;font:600 9px/1.2 var(--mono);color:var(--soft);text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capgrid a[hidden]{display:none}
+
+/* Capsule machine · balanced premium composition. Actual canvas + prize interaction retained. */
+#capsulas .capsule-head{margin-bottom:clamp(22px,3vw,34px);align-items:start}
+#capsulas .capsule-head .lede{max-width:62ch}
+#capsulas .capsule-collection-link{display:inline-flex;align-items:center;gap:14px;margin-top:22px;min-height:44px;padding-inline:20px;text-decoration:none}
+#capsulas .capsule-collection-link span{font-size:18px;line-height:1}
+#capsulas .gacha-wrap{max-width:1180px;grid-template-columns:minmax(290px,.97fr) minmax(310px,1.03fr);gap:clamp(26px,4vw,64px);align-items:center;margin-inline:auto;padding:clamp(22px,3vw,42px);border:1px solid rgba(157,190,239,.17);border-radius:30px;background:radial-gradient(ellipse at 28% 38%,rgba(168,255,31,.072),transparent 54%),radial-gradient(ellipse at 84% 78%,rgba(61,139,255,.10),transparent 56%),linear-gradient(160deg,#111722e8,#090d16e8);box-shadow:inset 0 1px 0 #ffffff16,0 28px 65px #0006}
+#capsulas .gacha{width:min(398px,100%);filter:drop-shadow(0 14px 22px rgba(0,0,0,.29))}
+#capsulas .globe{box-shadow:inset 0 0 0 3px #ffffff31,inset 0 -20px 40px rgba(0,0,0,.4),0 0 54px rgba(168,255,31,.085)}
+#capsulas .gbody{height:182px;padding:52px 24px 18px}
+#capsulas .crank{width:96px;height:96px}
+#capsulas .capsule-console{min-width:0}
+#capsulas .capsule-console-kicker,#capsulas .capsule-filter-label{font:650 10px/1.5 var(--mono,monospace);letter-spacing:.18em;color:#a8ff1f;text-transform:uppercase}
+#capsulas .capsule-console-kicker{margin:0 0 16px}
+#capsulas .capsule-console-kicker span{color:#93a0b4;margin-inline:6px}
+#capsulas .prize{min-height:224px;grid-template-columns:minmax(116px,138px) minmax(0,1fr);gap:clamp(14px,2vw,25px);padding:clamp(18px,2.5vw,26px);background:linear-gradient(155deg,#1b2230 0%,#0d131e 100%);border:1px solid #586b8838;border-radius:23px;box-shadow:inset 0 1px 0 #ffffff1a,0 15px 36px #0005}
+#capsulas .prize-visual{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 50% 42%,#1d3249 0,#0a101d 71%);border:1px solid #98bbff25;box-shadow:inset 0 0 25px #080d1a}
+#capsulas .prize-visual::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#9bdb39 0 48%,#f1f4f7 48% 100%);box-shadow:inset -9px -12px 20px #0004,0 14px 30px #0008;transform:rotate(-18deg);opacity:.72}
+#capsulas .prize-visual img{position:relative;width:100%;height:100%;object-fit:contain;z-index:1;filter:drop-shadow(0 8px 14px #0008)}
+#capsulas .prize-visual img[src=""]{opacity:0}
+#capsulas .prize-copy{min-width:0}
+#capsulas .prize-copy .eyebrow{color:#a8ff1f;letter-spacing:.15em;margin:0 0 9px}
+#capsulas .prize-copy h3{font-size:clamp(20px,2.1vw,27px);line-height:1.15;margin:0}
+#capsulas .prize-copy .lede{font-size:14px;line-height:1.65;color:#aebbd0;margin-top:10px!important}
+#capsulas #prize:has(#prizeFr){grid-template-columns:minmax(0,1fr);justify-items:center}
+#capsulas #prize .prize-visual:has(#prizeFr){grid-column:1/-1;aspect-ratio:auto;display:block;overflow:visible;border:0;border-radius:18px;background:transparent;box-shadow:none}
+#capsulas #prize .prize-visual:has(#prizeFr)::before{display:none}
+#capsulas #prize .prize-visual:has(#prizeFr) img{display:none!important}
+#capsulas #prize .prize-visual #prizeFr{position:relative;display:block;grid-column:1/-1;max-width:340px!important;width:100%!important;margin:0 auto!important}
+#capsulas #prize:has(#prizeFr) .prize-copy{grid-column:1/-1;text-align:center}
+#capsulas .capsule-steps{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#capsulas .capsule-steps span{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #b6c9e01f;border-radius:12px;background:#ffffff07;padding:11px 7px;font:600 12px/1.3 var(--mono,monospace);color:#d5dfef;white-space:nowrap}
+#capsulas .capsule-steps b{color:#a8ff1f;font-size:10px}
+#capsulas .capsule-filter-label{margin:24px 0 11px;color:#9faec2}
+#capsulas #capFilters{gap:8px}
+#capsulas #capFilters button{min-height:34px;padding-inline:13px}
+#capsulas #capGrid{scroll-margin-top:88px;margin-top:26px}
+#capsulas #capGrid a{border-color:#adc4ef24;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#capsulas #capGrid a:focus-visible,#capsulas .crank:focus-visible,#capsulas .ball:focus-visible{outline:2px solid #a8ff1f;outline-offset:4px}
+#capsulas #capGrid a:hover{box-shadow:0 8px 25px #0006}
+@media(max-width:900px){
+ #capsulas .gacha-wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding:clamp(18px,4vw,32px)}
+ #capsulas .gacha{width:min(380px,100%)}
+ #capsulas .capsule-console{width:100%;max-width:580px;justify-self:center}
+}
+@media(max-width:500px){
+ #capsulas .gacha-wrap{padding:17px 14px;border-radius:23px;gap:16px}
+ #capsulas .gacha{width:min(330px,100%)}
+ #capsulas .gbody{height:155px;padding:43px 18px 15px}
+ #capsulas .gbody .gplate{font-size:12px}
+ #capsulas .crank{width:78px;height:78px}
+ #capsulas .chute{width:91px;height:72px}
+ #capsulas .prize{grid-template-columns:100px minmax(0,1fr);min-height:175px;padding:13px;gap:12px}
+ #capsulas .prize-copy h3{font-size:19px}
+ #capsulas .prize-copy .lede{font-size:12px}
+ #capsulas .capsule-steps{gap:6px}
+ #capsulas .capsule-steps span{font-size:10px;gap:5px;padding:10px 5px}
+ #capsulas #capFilters button{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){#capsulas #capGrid a{transition:none}}
+
+/* La bolsa (precios) */
+.bagsec{position:relative}
+.bigbag{position:relative;margin-top:60px;border-radius:10px 10px 30px 30px;background:linear-gradient(180deg,#f2ede4,#ddd5c6);color:#1a1712;padding:clamp(22px,3.4vw,44px);box-shadow:0 50px 90px rgba(0,0,0,.6)}
+.bigbag::before,.bigbag::after{content:"";position:absolute;top:-52px;width:150px;height:90px;border:12px solid #1a1712;border-bottom:0;border-radius:80px 80px 0 0}
+.bigbag::before{left:18%}.bigbag::after{right:18%}
+.bagbrand{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
+.bagbrand b{font:900 clamp(28px,5vw,58px)/.9 var(--display);letter-spacing:-.02em}
+.bagbrand span{font:600 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;max-width:40ch}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1000px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ladder{grid-template-columns:1fr}}
+.tier{position:relative;border-radius:14px;padding:20px 18px;background:#fffdf8;border:2px solid #1a1712;display:flex;flex-direction:column;gap:10px}
+.tier .step{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#8a7f6c}
+.tier h3{font-size:20px}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px;color:#4a4337}
+.tier .amt{font:900 30px/1 var(--display);margin-top:auto}
+.tier .amt small{font:500 12px/1.3 var(--mono);color:#8a7f6c;display:block;margin-top:6px;letter-spacing:.02em}
+.tier.hot{background:#1a1712;color:#f2ede4}
+.tier.hot ul{color:#cfc6b6}.tier.hot .step{color:var(--flame-hi)}
+.tier .tagx{position:absolute;top:-12px;right:14px;background:var(--flame);color:#1d0c00;font:700 11px/1 var(--mono);letter-spacing:.1em;padding:6px 10px;border-radius:999px}
+.tier .btn-ghost{background:transparent;border-color:#1a1712;color:#1a1712}
+.tier.hot .btn-ghost{border-color:#f2ede4;color:#f2ede4}
+.launch{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border-radius:14px;background:#1a1712;color:#f2ede4;padding:18px 20px}
+@media (max-width:760px){.launch{grid-template-columns:minmax(0,1fr)}.launch .cd{white-space:normal;font-size:28px}}
+.launch .cd{font:400 34px/1 "VT323",var(--mono);color:var(--flame-hi);text-shadow:0 0 12px #ff7a1a80;white-space:nowrap}
+.launch p{color:#cfc6b6;font-size:14px}
+
+/* Licencia */
+.lic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.lic{grid-template-columns:1fr}}
+.lic>div{border:1px solid var(--line);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--deck) 88%,transparent)}
+.lic h3{font-size:16px;margin-bottom:10px}
+.lic ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:6px}
+.yes h3{color:var(--ok)}.no h3{color:#ff7a7a}
+
+/* Diálogos */
+dialog{border:1px solid var(--line-hi);border-radius:20px;background:var(--deck);color:var(--text);padding:0;max-width:min(1040px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(4,5,8,.78);backdrop-filter:blur(4px)}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-hi);background:var(--plate);cursor:pointer;font:600 16px/1 var(--mono)}
+.sheet{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media (max-width:820px){.sheet{grid-template-columns:1fr}}
+.sheet .pic{padding:22px;display:grid;place-items:center;background:radial-gradient(closest-side,color-mix(in srgb,var(--led) 22%,transparent),transparent 85%)}
+.sheet .info{padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:820px){.sheet .info{border-left:0;border-top:1px solid var(--line)}}
+.sheet .title{font-size:38px;line-height:1;text-shadow:0 0 18px color-mix(in srgb,var(--led) 50%,transparent)}
+.demo{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b0c10;display:grid;gap:12px}
+.demo .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demo select{background:var(--plate);color:var(--text);border:1px solid var(--line-hi);border-radius:10px;padding:9px 10px;font:500 13px/1 var(--body)}
+.scope{width:100%;height:70px;border-radius:10px;background:#06070a;border:1px solid var(--line)}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.knobs label{display:grid;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--led,#ff7a1a)}
+.timeleft{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.timeleft i{display:block;height:100%;width:100%;background:var(--led,#ff7a1a);transform-origin:left;transition:transform .25s linear}
+.over{font:500 12px/1.5 var(--mono);color:var(--flame-hi)}
+.frame{width:100%;height:min(78dvh,740px);border:0;display:block;border-radius:20px;background:#0a0b0f}
+.kb{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;height:120px;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
+.kb button{border:0;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#f2f4f7,#d5dae2);cursor:pointer;color:#5a6170;font:600 10px/1 var(--mono);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.kb button.on{background:linear-gradient(180deg,#bfe0ff,#7fb6ff)}
+.kb .blk{position:absolute;top:0;height:62%;width:calc(100%/14*.62);background:linear-gradient(180deg,#2a2e36,#090a0d);border-radius:0 0 6px 6px;z-index:2}
+.kb .blk.on{background:linear-gradient(180deg,#3d8bff,#1745a8)}
+.engines{display:flex;gap:6px;flex-wrap:wrap}
+.engines button{border:1px solid var(--line-hi);background:var(--plate);border-radius:10px;padding:8px 12px;cursor:pointer;font:600 12px/1 var(--mono);letter-spacing:.06em}
+.engines button[aria-pressed="true"]{background:var(--blue);border-color:transparent;color:#fff}
+.licbox{max-width:min(720px,calc(100vw - 24px))}
+.licbox .in{padding:26px;display:grid;gap:14px;overflow:auto;max-height:calc(100dvh - 60px)}
+.legal{font:400 14px/1.6 var(--body);color:var(--soft);display:grid;gap:10px}
+.legal h4{margin:6px 0 0;color:var(--text);font:600 14px/1.3 var(--body)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok)}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);border-radius:20px 0 0 20px}
+.drawer .in{padding:24px;display:flex;flex-direction:column;gap:14px;height:100%}
+.drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;overflow:auto}
+.drawer li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.drawer li button{border:0;background:none;color:var(--mute);cursor:pointer;font:600 14px/1 var(--mono)}
+.drawer .sum{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.drawer .sum div{display:flex;justify-content:space-between;font:500 14px/1.3 var(--mono)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:36px 48px;color:var(--mute);font-size:14px;background:var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--soft)}
+.sel{user-select:all;font-family:var(--mono);color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+<style id="unfire-audio-webgl-fallback">
+#noWebglLink{display:none}
+.no-webgl #malFrame{display:none!important}
+/* Unsupported WebGL: explain compatibility, never substitute an artificial case picture. */
+.no-webgl #noWebglLink{display:inline-flex;position:absolute;z-index:12;left:50%;bottom:8%;transform:translateX(-50%);background:#111725;border:1px solid #3d8bff;border-radius:999px;padding:12px 22px;color:#fff;text-decoration:none;white-space:nowrap;font-weight:700}
+</style>
+<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+</head><body>
+<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/games/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/" aria-current="true">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/" aria-current="true">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
+
+<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
+  <div class="uf-load-card">
+    <span class="uf-load-emblem" aria-hidden="true"></span>
+    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
+    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing your experience…</span>
+  </div>
+</div>
+
+<script>(function(){try{var c=document.createElement('canvas');if(!c.getContext('webgl2')&&!c.getContext('webgl'))document.documentElement.classList.add('no-webgl');}catch(e){document.documentElement.classList.add('no-webgl');}})();</script>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="page">
+<div class="draft"><div class="wrap"><span>UNFIRE AUDIO · INTERACTIVE PREVIEW</span><span>Prices and release plans may change. Payments are currently disabled.</span></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/audio/" aria-label="UNFIRE AUDIO, home"><img src="img/emblem-butterfly.webp" alt="" width="34" height="34" style="width:34px;height:34px;align-self:center"><b translate="no">UNFIRE</b><span translate="no">AUDIO</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="/audio/world/#instrumentos" data-sec="instrumentos">Instruments</a><a href="/audio/world/#efectos" data-sec="efectos">Effects</a><a href="/audio/world/#transformables" data-sec="transformables">Transformables</a><a href="/audio/world/#capsulas" data-sec="capsulas">Capsules</a><a href="/audio/world/#precios" data-sec="precios">Pricing</a><a href="/audio/world/#licencia" data-sec="licencia">License</a><a href="tienda/">Official store</a><a href="fabrica/index.html" style="color:#b6ff3b">Factory ✦</a>
+  </nav>
+  <button class="bagbtn" type="button" id="bagBtn" aria-label="Your bag">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" fill="#ff7a1a33"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+    <b id="bagCount">0</b>
+  </button>
+</div></header>
+
+<main id="top">
+<!-- 0 · El maletín 3D con inmersión -->
+<div class="hero" id="hero" data-field="0">
+  <div class="hero-pin" id="heroPin">
+    <!-- Actual gameplay captured from the live WebGL case; available before WebGL boots. -->
+    <picture id="unfireCaseFirstFrame" role="button" tabindex="0" aria-label="Enter the Unfire Audio world through the real in-game case">
+      <source media="(max-width:600px)" srcset="img/maletin-real-first-frame-mobile.webp?v=20261023-realworld2">
+      <img src="img/maletin-real-first-frame-desktop.webp" width="1100" height="635" alt="Genuine Unfire Audio 3D case, closed on the table with its butterfly emblem" fetchpriority="high" loading="eager" decoding="sync">
+    </picture>
+    <span id="unfireMobileTapHint" aria-hidden="true">Tap the center button to open</span>
+    <section id="unfirePlayGate" aria-labelledby="unfirePlayTitle">
+      <div class="pg-inner">
+        <p class="pg-kicker" translate="no">UNFIRE AUDIO <i></i> WORLD 2000</p>
+        <h1 id="unfirePlayTitle">The sound of UNFIRE,<br>in a single case.</h1>
+        <p class="pg-sub">Inside the case: a free 3D world with transforming robots, flight and music. It only loads if you ask for it.</p>
+        <div class="pg-actions">
+          <button id="unfirePlay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13.2 8z" fill="currentColor"/></svg>Play the game</button>
+          <a class="pg-alt" href="/audio/world/#instrumentos">Explore the sounds</a>
+        </div>
+        <p class="pg-meta">Free <b>/</b> Runs in your browser <b>/</b> Best on a computer, with headphones</p>
+        <p class="pg-nowebgl">This browser can’t run the 3D world. Everything else on the page works.</p>
+      </div>
+    </section>
+    <iframe id="malFrame" data-src="maletin/index.html?v=20261110en2" loading="eager" fetchpriority="high" title="UNFIRE 3D case: scroll to open it and enter the world" allow="autoplay; microphone; fullscreen" allowfullscreen></iframe>
+    <a id="noWebglLink" href="/audio/world/#instrumentos">Explore the instruments ↓</a>
+    <div class="hero-copy" id="heroCopy">
+      <img src="img/emblem-butterfly.webp" alt="" width="64" height="64" style="width:64px;height:64px;margin:0 auto 12px;filter:drop-shadow(0 0 18px rgba(61,139,255,.6))">
+      <p class="h1like" aria-hidden="true">The sound of <em>UNFIRE</em><br>in a single case.</p>
+      <p class="lede">Select the butterfly on the 3D case to enter. The camera moves closer and the case opens slowly.</p><a class="byu" href="https://unfire.technology" target="_blank" rel="noopener"><img src="img/dragon.webp" alt="">UNFIRE<img src="img/emblem-butterfly.webp" alt=""></a>
+    </div>
+    <div id="unfireReturnPortal" role="region" aria-label="Return to game" translate="no">
+      <div class="portal-card">
+        <div class="portal-meta">✦ UNFIRE AUDIO · WORLD 2000 ✦</div>
+        <h2>THE ADVENTURE CONTINUES</h2>
+        <p>Explore the website any time. Your world will be here whenever you return.</p>
+        <button id="unfireReturnPlay" type="button">✦ PLAY AGAIN</button>
+      </div>
+    </div>
+    <button class="sndbtn" id="sndBtn" type="button" aria-pressed="false">🔈 Sound</button>
+  </div>
+</div>
+
+<!-- 1 · Instrumentos: flight case -->
+<section id="instrumentos" data-field="1" style="--sec:#3d8bff"><div class="wrap">
+  <div class="sechead reveal"><div><span class="num">01 · FLIGHT CASE</span><h2>Instruments</h2><p class="lede">Explore HYPERWAVE 2000 and Portable Synth DAW for Android, with a distinct Y2K spirit.</p></div></div>
+  <div class="fc-outer reveal"><span class="fc-corner tl"></span><span class="fc-corner tr"></span><span class="fc-corner bl"></span><span class="fc-corner br"></span><span class="fc-label">UNFIRE · INSTRUMENTS</span>
+  <div class="fc">
+    <article class="inst">
+      <div class="media"><img class="floaty" src="img/hyperwave-open.webp" alt="HYPERWAVE 2000 opened in HYPER mode" width="1200" height="686" loading="lazy"></div>
+      <div>
+        <div class="kicker"><span class="chip soon"><span class="dot"></span>Planned launch-week offer</span><span class="chip">AU · VST3 · Web</span></div>
+        <h3>HYPERWAVE 2000</h3>
+        <p class="lede">A 32-voice synthesizer inside a transforming device. Press the blue button to reveal the display, keyboard and controls, plus speakers in HYPER mode. In Logic, its interface floats without a background: drag the chassis to move it and use ✕ to hide it.</p>
+        <dl class="specs">
+          <div><dt>Waveforms</dt><dd>Supersaw, Saw, Square, FM Bell</dd></div>
+          <div><dt>Voices</dt><dd>32 · 8 programas</dd></div>
+          <div><dt>Controls</dt><dd>Detune, Cutoff, Reso, Env, Attack, Release, Delay, Reverb</dd></div>
+          <div><dt>Play</dt><dd>Arpeggiator, Hold, ribbon, pitch y mod</dd></div>
+        </dl>
+        <div class="buy"><span class="price" data-price="hyper"></span><button class="btn btn-blue" type="button" data-hyper>▶ Play on the web</button><button class="btn btn-gel" type="button" data-add="hyper">+ Add to bag</button></div>
+      </div>
+    </article>
+    <article class="inst flip">
+      <div class="media">
+        <div class="stage" id="stage">
+          <a href="https://play.google.com/store/apps/details?id=technology.unfire.synth" aria-label="Get Portable Synth DAW on Google Play" style="display:block;width:min(100%,320px);margin:auto"><img class="floaty" src="/portable-synth/portrait-android-v1.5.4-20261203.png" alt="Portable Synth DAW version 1.5.4 on a Motorola Android phone" width="720" height="1640" loading="lazy" style="width:100%;height:auto;object-fit:contain;margin:auto"></a>
+        </div>
+      </div>
+      <div>
+        <div class="kicker"><span class="chip"><span class="dot"></span>Available now</span><span class="chip">Android</span></div>
+        <h3>Portable Synth DAW</h3>
+        <p class="lede">A portable music studio for artists and producers. Create sounds, make beats and record song ideas with four synthesis engines, a sequencer and six-track recording.</p>
+        <dl class="specs">
+          <div><dt>Engines</dt><dd>Analog, FM, Glass, Sample</dd></div>
+          <div><dt>Platform</dt><dd>Android</dd></div>
+          <div><dt>Studio</dt><dd>Six tracks · WAV</dd></div>
+          <div><dt>Effects</dt><dd>Delay, Reverb, Crush, Filter</dd></div>
+        </dl>
+        <div class="buy"><a class="btn btn-gel" href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Get it on Google Play</a><a class="btn btn-blue" href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Explore on Google Play</a><button type="button" data-synth hidden aria-hidden="true" style="display:none" tabindex="-1"></button></div>
+      </div>
+    </article>
+  </div></div>
+</div></section>
+
+<!-- 2 · Efectos: rack -->
+<section id="efectos" data-field="2" style="--sec:#ff4d4d"><div class="wrap">
+  <div class="sechead reveal"><div><span class="num">02 · 20-UNIT RACK</span><h2>Effects</h2><p class="lede">Twenty machines, each with its own silhouette, LED and archive-photo design. Try an effect with drums, piano or saxophone.</p></div></div>
+  <div class="rack reveal"><div class="rail" aria-hidden="true"></div><div class="rack-body">
+    <div class="rack-top"><div class="lcd" id="rackLcd" aria-live="polite">FX20 · 20 EFFECTS IN THE COLLECTION</div><div class="filters" id="fxFilters" role="group" aria-label="Filter effects"></div></div>
+    <div class="grid" id="fxGrid"></div>
+    <div class="archer-slot" id="archer" style="--led:#c9d0d9">
+      <img src="../assets/products/archer-nocturne-app-preview-20261028.webp" alt="Authentic preview of the forthcoming ARCHER by Unfire Audio interface with Gain, Threshold and Color controls" width="1120" height="711" loading="lazy">
+      <div>
+        <div class="kicker"><span class="chip live"><span class="dot"></span>Available on the App Store</span><span class="chip">AUv3 · macOS</span></div>
+        <h3 style="font-size:32px">ARCHER by Unfire</h3>
+        <p class="lede" style="margin-top:12px">Explore the upcoming ARCHER interface with Gain, Threshold and Color controls. This is a development preview, not a released App Store update.</p>
+        <div class="buy"><button class="btn btn-blue" type="button" data-archer>▶ Try on the web</button><a class="btn btn-gel" href="https://apps.apple.com/us/app/archer-by-unfire/id6812968924" target="_blank" rel="noopener noreferrer" aria-label="Get ARCHER for Mac on the App Store">Get it for Mac ↗</a></div>
+      </div>
+    </div>
+    <section class="archer-mobile-showcase" id="archer-mobile-preview" aria-labelledby="archer-mobile-preview-title">
+      <div class="am-copy">
+        <span class="am-label">Unfire Audio / iPhone &amp; iPad</span>
+        <h3 id="archer-mobile-preview-title">ARCHER Mobile.</h3>
+        <p>Made for touch. This development preview keeps Gain, Threshold and Color together and shows separate phone and tablet-proportioned frames, without stretching the captured interface.</p>
+        <div class="am-actions"><a class="btn btn-blue" href="/apps/archer-mobile/">Explore the mobile interface ↗</a><a class="btn btn-gel" href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer">Current iPhone &amp; iPad app ↗</a></div>
+        <p class="am-note">Authentic, cropped iOS simulator captures from an unreleased 1.0.3 build. Not screenshots of the current App Store version.</p>
+      </div>
+      <div class="am-device-stage" aria-label="Two separate ARCHER Mobile development previews for iPhone and iPad">
+        <span class="am-device am-device--iphone"><img src="/assets/products/archer-mobile-iphone-ui-20261029.webp" width="640" height="1317" alt="ARCHER Mobile iPhone development interface with vertical blue audio controls" loading="lazy" decoding="async"></span>
+        <span class="am-device am-device--ipad"><img src="/assets/products/archer-mobile-ipad-landscape-20261122.webp" width="1280" height="894" alt="ARCHER running on iPad in landscape, with the Gain, Threshold and Color controls" loading="lazy" decoding="async"></span>
+      </div>
+    </section>
+  </div><div class="rail r" aria-hidden="true"></div></div>
+</div></section>
+
+<!-- 3 · Transformables: caja de juguetes -->
+<section id="transformables" data-field="3" style="--sec:#ff2fb4"><div class="wrap">
+  <div class="sechead reveal"><div><span class="num">03 · TOY BOX</span><h2>Transformables</h2><p class="lede">Twenty robots across five families. Each transforms from an object into a robot, with its own beat, instrument and song. Hover or tap to see the transformation.</p></div>
+    <a class="btn btn-blue" href="/audio/world/#transformables">▶ Explore all 20 ↓</a></div>
+  <div class="toybox reveal">
+    <div class="toybox-head"><b>UNFIRE MUTANTS</b><span>20 robots · 5 families · free on the web</span></div>
+    <div class="window" id="shelves"></div>
+  </div>
+</div></section>
+
+<!-- 4 · Cápsulas: máquina -->
+<section id="capsulas" data-field="4" style="--sec:#a8ff1f"><div class="wrap">
+  <div class="sechead reveal capsule-head"><div><span class="num">04 · CAPSULE MACHINE</span><h2>Capsules</h2><p class="lede">One hundred unique capsules, each with its own shell, opening mechanism and miniature machine inside. Turn the handle, open your capsule and connect it to UNFIRE Radio.</p>
+    <a class="btn btn-blue capsule-collection-link" href="/audio/world/#capGrid" aria-label="Browse all 100 capsules below the machine">Explore all 100 <span aria-hidden="true">↓</span></a></div></div>
+  <div class="gacha-wrap reveal">
+    <div class="gacha">
+      <div class="globe"><canvas id="globe" width="440" height="440" aria-label="One hundred colorful capsules inside the machine"></canvas></div>
+      <div class="gbody"><span class="gplate">UNFIRE · 100</span>
+        <button class="crank" type="button" id="crank" aria-label="Spin the handle"><span>SPIN</span></button>
+        <div class="chute"><button class="ball" type="button" id="ball" aria-label="Open the capsule"></button></div>
+      </div>
+      <div class="gleg"></div>
+    </div>
+    <div class="capsule-console">
+      <p class="capsule-console-kicker">DISCOVERY CONSOLE <span aria-hidden="true">·</span> 100 UNIQUE CAPSULES</p>
+      <div class="prize" id="prize" aria-live="polite">
+        <span class="prize-visual"><img id="prizeImg" src="" alt="" width="150" height="150"></span>
+        <div class="prize-copy"><p class="eyebrow" id="prizeFam">Turn the handle</p><h3 id="prizeName">Which one will you get?</h3><p class="lede" id="prizeTxt">There are 100 capsules. Tap the capsule to open it.</p></div>
+      </div>
+      <div class="capsule-steps" aria-label="How the capsule machine works">
+        <span><b>01</b> Spin</span><span><b>02</b> Open</span><span><b>03</b> Explore</span>
+      </div>
+      <p class="capsule-filter-label">EXPLORE BY FAMILY</p>
+      <div class="filters" id="capFilters" role="group" aria-label="Capsule families"></div>
+    </div>
+  </div>
+  <div class="capgrid" id="capGrid"></div>
+</div></section>
+
+<!-- 5 · Precios: la bolsa -->
+<section id="precios" class="bagsec" data-field="5" style="--sec:#ff7a1a"><div class="wrap">
+  <div class="sechead reveal"><div><span class="num">05 · YOUR BAG</span><h2>Start free.<br>Explore what comes next.</h2><p class="lede">Discover the tools, try them and choose what works for you. Explore the Unfire Audio collection.</p></div></div>
+  <div class="bigbag reveal">
+    <div class="bagbrand"><b>UNFIRE<br>AUDIO</b><span>Personal-use licenses · Clear terms · No hidden purchases</span></div>
+    <div class="ladder">
+      <article class="tier"><span class="step">Step 1 · Try</span><h3>Always free</h3><ul><li>Interactive demos on this website</li><li>20 robots and 100 capsules</li><li>Three featured effects: LOFI, PULSE BITS and AIRFLOW</li></ul><div class="amt">0 €<small>Ask by email</small></div><button class="btn btn-ghost btn-sm" type="button" data-add="starter">+ Add to bag</button></article>
+      <article class="tier"><span class="step">Step 2 · Create</span><h3>One effect</h3><ul><li>Choose from the other 17 effects</li><li>AU and VST3 on Mac</li><li>Version updates</li></ul><div class="amt"><span data-p="fx"></span><small>each · planned pricing, not available to buy</small></div><a class="btn btn-ghost btn-sm" href="/audio/world/#efectos">Choose effect</a></article>
+      <article class="tier hot"><span class="tagx">AVAILABLE NOW</span><span class="step">Step 3 · Create on Android</span><h3>Portable Synth DAW</h3><ul><li>Four synthesis engines</li><li>Beat making and six-track recording</li><li>Available on Google Play</li></ul><a class="btn btn-gel btn-sm" href="https://play.google.com/store/apps/details?id=technology.unfire.synth">Get it on Google Play</a></article>
+      <article class="tier"><span class="step">Step 4 · Stay connected</span><h3>UNFIRE Club</h3><ul><li>Full catalog during membership</li><li>New releases as they become available</li><li>Skins, presets and a new monthly capsule</li><li>Planned 12-month licensing benefit</li></ul><div class="amt"><span data-p="clubM"></span><small>per month · or <span data-p="clubY"></span> per year</small></div><button class="btn btn-ghost btn-sm" type="button" data-add="club">Register interest</button></article>
+    </div>
+    <div class="launch">
+      <div class="cd" id="countdown">PLANNED LAUNCH · COMING LATER</div>
+      <p><b style="color:#fff">Launch week:</b> A launch promotion for HYPERWAVE 2000 and the FX20 collection is planned. No free-download period, permanent license or founding-member price is guaranteed until official terms are published.</p>
+      <button class="btn btn-gel" type="button" data-add="launch">Notify me</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 · Licencia -->
+<section id="licencia" data-field="6" style="--sec:#59d98e"><div class="wrap">
+  <div class="sechead reveal"><div><span class="num">06 · LICENCIA</span><h2>Made for creating. Not for reselling.</h2><p class="lede">All UNFIRE AUDIO products have license terms. Review and accept the applicable terms before any download.</p></div><button class="btn btn-ghost" type="button" id="readLic">Read the full license</button></div>
+  <div class="lic reveal">
+    <div class="yes"><h3>You may</h3><ul><li>Use it in songs, live performances, videos and commissioned projects, including commercial work</li><li>Install it on your own computers and devices</li><li>Release and sell the music you create with it</li></ul></div>
+    <div class="no"><h3>You may not</h3><ul><li>Resell, rent, sublicense or share installers</li><li>Upload software to other websites, bundles or stores</li><li>Decompile or extract its visuals, fonts or sounds except where legally permitted</li><li>Remove Unfire notices or claim the software as your own</li></ul></div>
+  </div>
+</div></section>
+</main>
+</div>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/emblem-butterfly.webp" alt="" width="44" height="44" style="width:44px;height:44px"><div>UNFIRE AUDIO es parte de <a href="https://unfire.technology" target="_blank" rel="noopener">Unfire</a> · Cardedeu, Barcelona<br>Contact: <span class="sel">hello@unfire.technology</span><br><a href="/terms.html">Terms</a> · <a href="/software-license.html">License</a> · <a href="/refunds.html">Refunds</a> · <a href="legal/">UNFIRE AUDIO intellectual property</a> · <a href="media-credits.html">Media credits</a></div></div>
+  <div style="max-width:56ch">FX20 photography: The Metropolitan Museum of Art, Open Access (public domain). Demo audio: VCSL (CC0). Public-domain melodies. Fonts licensed under SIL OFL and Apache 2.0.</div>
+  <div><a class="btn btn-ghost btn-sm" href="tienda/" aria-label="Open the official Unfire app store">Official store ↗</a></div>
+  <div><button class="btn btn-ghost btn-sm" type="button" id="shareGame" aria-label="Share the free game">↗ Share the free game</button></div>
+</div></footer>
+<script>
+document.getElementById('shareGame').addEventListener('click',async function(){
+  const data={title:'Unfire Audio — free 3D game',text:'20 transforming robots, music and a world to explore. Play for free:',url:'https://unfire.technology/audio/world/'};
+  if(navigator.share){try{await navigator.share(data);return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(data.url);this.textContent='✓ Link copied';setTimeout(()=>{this.textContent='↗ Share the free game';},2500);}
+  catch(e){window.prompt('Copy the game link',data.url);}
+});
+</script>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div style="position:relative">
+  <button class="x" type="button" data-close aria-label="Close">✕</button>
+  <div class="sheet">
+    <div class="pic"><img id="sheetImg" alt=""></div>
+    <div class="info">
+      <p class="eyebrow" id="sheetType"></p>
+      <h3 class="title" id="sheetTitle"></h3>
+      <p class="lede" id="sheetMotif"></p>
+      <div class="demo">
+        <div class="bar"><select id="src" aria-label="Demo sound"><option value="drums">Drums</option><option value="piano">Piano</option><option value="sax">Saxophone</option><option value="mix">Drums + piano</option></select>
+          <button class="btn btn-blue btn-sm" type="button" id="play">▶ Try</button><button class="btn btn-ghost btn-sm" type="button" id="byp" aria-pressed="false">Bypass</button></div>
+        <canvas class="scope" id="scope" width="600" height="140" aria-label="Waveform"></canvas>
+        <div class="knobs" id="knobs"></div>
+        <div class="timeleft" aria-hidden="true"><i id="tl"></i></div>
+        <p class="over" id="over" hidden>The 45-second demo has ended. Add this item to your bag to check future availability.</p>
+      </div>
+      <div class="buy" style="margin-top:0"><span class="price" id="sheetPrice"></span><button class="btn btn-gel" type="button" id="sheetGet">+ Add to bag</button></div>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog id="hyper" aria-label="HYPERWAVE 2000 en la web" style="max-width:min(1200px,calc(100vw - 24px))"><div style="position:relative">
+  <button class="x" type="button" data-close aria-label="Close">✕</button>
+  <iframe class="frame" id="hyperFrame" title="HYPERWAVE 2000" allow="autoplay"></iframe>
+</div></dialog>
+
+<dialog id="synth" aria-labelledby="synthTitle" style="max-width:min(760px,calc(100vw - 24px))"><div style="position:relative;padding:24px;display:grid;gap:14px">
+  <button class="x" type="button" data-close aria-label="Close">✕</button>
+  <p class="eyebrow">45-second trial</p><h3 id="synthTitle" style="font-size:28px">Unfire Synthesizer</h3>
+  <div class="engines" id="engines"></div>
+  <div class="knobs" id="sknobs" style="grid-template-columns:repeat(4,minmax(0,1fr));--led:#3d8bff"></div>
+  <canvas class="scope" id="sscope" width="700" height="140" aria-label="Osciloscopio"></canvas>
+  <div class="kb" id="kb" aria-label="Teclado"></div>
+  <div class="timeleft" aria-hidden="true" style="--led:#3d8bff"><i id="stl"></i></div>
+  <p class="over" id="sover" hidden>The browser demonstration has ended.</p>
+  <p class="eyebrow" style="margin:0">Computer keyboard: A W S E D F T G Y H U J K</p>
+</div></dialog>
+
+<dialog id="bag" class="drawer" aria-labelledby="bagTitle"><div class="in" style="position:relative">
+  <button class="x" type="button" data-close aria-label="Close">✕</button>
+  <p class="eyebrow">Your bag</p><h3 id="bagTitle" style="font-size:26px">Your selection</h3>
+  <ul id="bagList"></ul>
+  <p class="lede" id="bagEmpty">Your bag is empty. Explore the catalog to add an item.</p>
+  <div class="sum">
+    <div><span>Standard price</span><span id="bagNormal">0 €</span></div>
+    <div style="color:var(--ok)"><span id="bagOfferLabel">Launch week</span><span id="bagLaunch">0 €</span></div>
+    <button class="btn btn-gel" type="button" id="bagGo">Check availability</button>
+    <p id="bagPayMethods" hidden style="font:500 12px/1.6 Arial,sans-serif;color:#254161;margin:12px 0 0">Direct checkout is not active. If secure payments become available in the future, supported methods and applicable prices will be shown before any order. Unfire does not collect payment details on this page.</p>
+    <p id="bagUnreleased" style="font:500 12px/1.6 Arial,sans-serif;color:#254161;margin:12px 0 0">The macOS and Windows catalog is in preparation. An email inquiry does not constitute a purchase, charge, confirmed reservation or installer delivery. <a href="compatibilidad/" style="color:#254161;text-decoration:underline;text-underline-offset:3px">See compatibility and release status</a>. If you want to purchase released software, <a href="https://apps.apple.com/us/app/archer-by-unfire/id6812968924" target="_blank" rel="noopener noreferrer" style="color:#254161;text-decoration:underline">ARCHER for Mac</a> and <a href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer" style="color:#254161;text-decoration:underline">ARCHER for iPhone or iPad</a> are available through the App Store.</p>
+  </div>
+</div></dialog>
+
+<dialog id="lic" class="licbox" aria-labelledby="licTitle"><div class="in" style="position:relative">
+  <button class="x" type="button" data-close aria-label="Close">✕</button>
+  <p class="eyebrow" id="licFor">License</p><h3 id="licTitle" style="font-size:24px">UNFIRE AUDIO software license</h3>
+  <div class="legal">
+    <p>Version 1.0 · Draft pending legal review. Licensor: Omar Baró (individual operator), under the Unfire brand, Barcelona, Spain · hello@unfire.technology. Unfire does not claim to be an incorporated company.</p>
+    <h4>1. What you receive</h4><p>A personal, non-exclusive, non-transferable license to install and use the software and its included audio and visual assets (“the Product”) on devices you own. Products offered free of charge carry no license fee.</p>
+    <h4>2. Permitted use</h4><p>You may use the Product to create music, audio and video, including commercial work. Your original creations remain yours, and no royalties are owed to Unfire for that use.</p>
+    <h4>3. Prohibited uses</h4><p>You may not sell, resell, rent, lend, sublicense, distribute or publish the Product or its installers, include it in other packs, libraries or stores, or reupload it elsewhere. You may not decompile, disassemble, modify or create derivative software works, extract its assets for separate reuse, remove attribution or misrepresent the Product as your own, except where applicable law permits otherwise.</p>
+    <h4>4. Ownership</h4><p>The Product remains the property of Unfire or its licensors. UNFIRE, UNFIRE AUDIO, HYPERWAVE, ARCHER and other product marks are not licensed for separate use.</p>
+    <h4>5. UNFIRE Club</h4><p>Any future membership and perpetual-license benefits will be governed by separate published terms. There is currently no active Unfire Club subscription checkout on this page.</p>
+    <h4>6. Third-party content</h4><p>Some images are from The Metropolitan Museum of Art Open Access (public domain), and some fonts are licensed under SIL OFL or Apache 2.0. Those licenses continue to apply.</p>
+    <h4>7. Disclaimer</h4><p>The Product is supplied “as is”, without any promise of uninterrupted operation or compatibility with every device or host. To the extent allowed by law, Unfire is not liable for indirect losses, data loss or lost profits. Mandatory consumer protections remain unaffected.</p>
+    <h4>8. Termination of license</h4><p>If you breach these terms, your license may terminate and you must cease use and uninstall the Product, subject to applicable law.</p>
+    <h4>9. Governing law</h4><p>Spanish law applies. Consumers retain any mandatory rights provided by their country’s laws.</p>
+  </div>
+  <label class="check"><input type="checkbox" id="agree"> I have read and accept the UNFIRE AUDIO license terms.</label>
+<label class="check" id="waiveRow" hidden><input type="checkbox" id="waive"> I request immediate digital delivery and acknowledge the applicable withdrawal rules, where a valid paid order and legally required consent are in place. Seller: Omar Baró (individual operator, Unfire brand, Barcelona) · <a href="/refunds.html" target="_blank" rel="noopener">refunds</a> · <a href="/terms.html" target="_blank" rel="noopener">terms</a>.</label>
+  <button class="btn btn-gel" type="button" id="doGet" disabled>Continue</button>
+  <p class="over" id="getMsg" hidden>An email inquiry will open. No payment will be collected or order confirmed until a compatible release is verified and made available.</p>
+</div></dialog>
+
+<script src="js/samples.js"></script>
+<script src="js/melodies.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engines.js"></script>
+<script src="js/synthvoice.js"></script>
+<script src="js/fxdemo.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/capat.js"></script>
+<script>
+function capSvg(c,o){const t=o?'translate(0 -26) rotate(-24 50 50)':'';return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="#111"/></radialGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9aa3b2"/></linearGradient></defs><path d="M12 52a38 38 0 0 0 76 0z" fill="url(#p)"/><g transform="${t}"><path d="M12 48a38 38 0 0 1 76 0z" fill="url(#g)"/></g><rect x="10" y="47" width="80" height="6" rx="3" fill="#cfd6e0" stroke="#5a6372" stroke-width=".8"/>${o?'<circle cx="50" cy="66" r="9" fill="'+c+'" opacity=".9"/><circle cx="47" cy="63" r="3" fill="#fff"/>':''}</svg>`)}
+
+/* ================= Datos ================= */
+const FX=[
+ ['razora','RAZORA','Clipper','Engraved metal','#ff4d4d','Cinzel',['Drive','Ceiling','Output'],'din','clipper'],
+ ['overtones','OVERTONES','Saturator','Bells and organ pipes','#a86bff','IM Fell English SC',['Drive','Tone','Mix'],'color','saturator'],
+ ['axial','AXIAL','Delay','Axles and gears','#5cc8ff','Michroma',['Time','Feedback','Mix'],'esp','delay'],
+ ['shadow','SHADOW','Reverb','Skulls and masks','#d070ff','Pirata One',['Room','Damping','Wet'],'esp','reverb'],
+ ['viscosity','VISCOSITY','Compressor','Glass and serpents','#6fdc7a','Righteous',['Threshold','Ratio','Attack'],'din','compressor'],
+ ['novatonal','NOVATONAL','Equalizer','Mathematical diagrams','#ffd24a','Cormorant SC',['Gain','Frequency','Q'],'filt','eq'],
+ ['morph','MORPH','Filter','Moths and chrysalises','#4fd6c4','Playfair Display SC',['Cutoff','Resonance','Mix'],'filt','filter'],
+ ['bounding','BOUNDING','Limiter','Castles and cages','#ff6b7a','Black Ops One',['Ceiling','Release','Trim'],'din','limiter'],
+ ['airflow','AIRFLOW','Chorus','Wings and clouds','#7b6bff','Comfortaa',['Rate','Depth','Mix'],'mod','chorus'],
+ ['flux','FLUX','Flanger','Storms and coils','#5fd0e6','Audiowide',['Rate','Depth','Mix'],'mod','flanger'],
+ ['plume','PLUME','Phaser','Ash and clouds','#3d7bff','Poiret One',['Depth','Rate','Mix'],'mod','phaser'],
+ ['azureorbit','AZURE ORBIT','Stereo imaging','Planets and planetariums','#6cc4ff','Orbitron',['Width','Focus','Rotation'],'esp','imager'],
+ ['sculptorpower','SCULPTOR POWER','Transient shaping','Sculptures and ruins','#ff9a3c','Marcellus SC',['Attack','Sustain','Sensitivity'],'din','transient'],
+ ['silkx','SILKX','De-esser','Lace and silk','#c86bff','Bodoni Moda',['Detect','Range','Reduction'],'din','deesser'],
+ ['sparks','SPARKS','Exciter','Fire and forge','#ffd23a','Bungee',['Drive','Air','Mix'],'color','exciter'],
+ ['springchroma','SPRING CHROMA','Pitch shifter (beta)','Flowers and coral','#ff6b8a','Fraunces',['Pitch','Formant','Mix'],'tex','pitch'],
+ ['pixelz','PIXELZ','Granular','Mosaics and prisms','#4fe0c8','Silkscreen',['Size','Density','Mix'],'tex','granular'],
+ ['pulsebits','PULSE BITS','Bitcrusher','Clockwork and metronomes','#6fe06f','VT323',['Bits','Rate','Mix'],'color','crusher'],
+ ['aire','AIRE','Noise gate','Bats and moths','#6aa8ff','New Rocker',['Threshold','Range','Attack'],'din','gate'],
+ ['lofi','LOFI','Tape','Aged paper and ruins','#d1a06e','Special Elite',['Drive','Wow','Color'],'color','tape']];
+const STARTER=['lofi','pulsebits','airflow'];
+/* Precios en euros. Referencias de mercado: efecto suelto 9 € (impulso), pack 49 € (ancla), insignia 59 €,
+   todo 99 €, Club 6,99 €/mes (Output One cobra 14,99 $/mes y Arcade 12,99 $/mes). Editables aquí. */
+const PRICES={fx:9,fx20:49,hyper:59,synth:29,todo:99,clubM:6.99,clubY:59};
+/* COMERCIO: solo enlaces Payment Links definitivos, de productos entregables.
+   Nunca incluir claves secretas, datos de tarjetas ni precios calculados desde el navegador.
+   1) Crear un Payment Link LIVE para el producto exacto en Stripe con el importe y
+      el modo correctos (pago unico o suscripcion), recibo, impuestos y entrega revisados.
+   2) Pegar la URL en PAY con la clave exacta del producto, por ejemplo hyper.
+   3) Solo despues de revisar terms, compatibilidad y entrega, incorporar
+      esa clave a READY_FOR_SALE. Mientras tanto, todo sigue como consulta por correo.
+   Para cada FX individual usar una clave diferente: 'fx-razora', 'fx-overtones', etc.
+   No usar un mismo enlace generico para productos distintos ni para una bolsa mixta. */
+const PAY={fx20:'',hyper:'https://buy.stripe.com/fZufZh11y4GgeFW9IZbsc00',synth:'',todo:'',clubM:'',clubY:''};
+const READY_FOR_SALE=new Set([]); // En pausa (25-10-2026): el vendedor aun no esta dado de alta para ventas habituales. HYPERWAVE listo para reactivar: enlace LIVE desactivado en Stripe, instalador notarizado, entrega en /audio/gracias/.
+const NONPAYABLE_PRODUCTS=new Set(['starter','launch']); // Evitar cobrar por las demos o el aviso.
+const paymentKey=k=>k==='club'?'clubM':k;
+function paymentLinkFor(k){
+  if(NONPAYABLE_PRODUCTS.has(k))return '';
+  const key=paymentKey(k),raw=PAY[key];
+  if(!READY_FOR_SALE.has(key)||typeof raw!=='string'||!raw.trim())return '';
+  try{
+    const u=new URL(raw);
+    if(u.protocol!=='https:'||u.hostname!=='buy.stripe.com'||u.username||u.password||
+       !/^\/[A-Za-z0-9_-]+$/.test(u.pathname)||u.pathname.startsWith('/test_')||u.hash||u.search)return '';
+    return u.href;
+  }catch(_){return ''}
+}
+function checkoutLinkFor(keys){
+  // One product per Payment Link. Never charge a partial/incorrect basket.
+  return keys.length===1?paymentLinkFor(keys[0]):'';
+}
+const eur=v=>v===0?'0 €':(Number.isInteger(v)?v:v.toFixed(2).replace('.',','))+' €';
+const ITEMS={hyper:['HYPERWAVE 2000',PRICES.hyper,0],fx20:['FX20 · Pack of 20 effects',PRICES.fx20,0],starter:['Free starter (3 FX)',0,0],club:['UNFIRE Club · monthly',PRICES.clubM,PRICES.clubM],launch:['Launch notification',0,0]};
+FX.forEach(f=>ITEMS['fx-'+f[0]]=['UNFIRE '+f[1],STARTER.includes(f[0])?0:PRICES.fx,0]);
+const DEF=[0.45,0.5,0.6];
+const FACE_STYLE={'Bodoni Moda':'italic 700','Fraunces':'italic 700','Playfair Display SC':'italic 900','Cinzel':'700','Cormorant SC':'700','Comfortaa':'700','Orbitron':'800','Silkscreen':'700'};
+const FACE_SIZE={'VT323':1.35,'Silkscreen':.8,'Michroma':.78,'Orbitron':.84,'Bungee':.84,'Black Ops One':.95,'Poiret One':1.1,'IM Fell English SC':1.05};
+const FAMS={fx:['Effects','#ff4d4d'],inst:['Instruments','#3d8bff'],drums:['Rhythms','#ffb21f']};
+const MFAM=[['box','Boomboxes','From hi-fi to robot'],['car','Speedsters','Cars that rise and walk'],['jet','Jets','Aircraft that land with a dance'],['pod','Pods','Capsules with a creature inside'],['head','Heads','Screens and monitors with faces']];
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const face=(el,f,px)=>{el.style.font=`${FACE_STYLE[f[5]]||'400'} ${Math.round(px*(FACE_SIZE[f[5]]||1))}px "${f[5]}",var(--display)`};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= Paisaje de señal procedural =================
+   36 crestas de onda en perspectiva. Cada sección cambia la "especie" de la señal:
+   0 maletín: seno suave · 1 instrumentos: sierra · 2 efectos: escalonada (bitcrush)
+   3 juguetes: rebotes · 4 cápsulas: puntos · 5 bolsa: ondas cálidas · 6 licencia: casi plana */
+const Field=(()=>{
+  const cv=$('#field'),c=cv.getContext('2d');let W=0,H=0,dpr=1,t=0,raf=0,vel=0,lastY=scrollY,mx=.5,my=.5,visible=true;
+  const SPEC=[
+    {w:[1,0,0,0],a:[61,139,255],b:[201,208,217],amp:.9,speed:.35},
+    {w:[.5,.5,0,0],a:[61,139,255],b:[140,194,255],amp:1,speed:.5},
+    {w:[.2,0,.8,0],a:[255,77,77],b:[255,210,74],amp:.9,speed:.6},
+    {w:[.2,0,0,.8],a:[255,47,180],b:[255,178,31],amp:1.1,speed:.7},
+    {w:[.3,0,0,0,1],a:[168,255,31],b:[61,155,255],amp:.8,speed:.4},
+    {w:[1,0,0,0],a:[255,122,26],b:[255,176,102],amp:.7,speed:.3},
+    {w:[1,0,0,0],a:[89,217,142],b:[61,139,255],amp:.35,speed:.2}];
+  const cur={w:[1,0,0,0,0],a:[61,139,255],b:[201,208,217],amp:.9,speed:.35},tgt=JSON.parse(JSON.stringify(cur));
+  let tint=null;
+  function size(){dpr=Math.min(1.5,devicePixelRatio||1);W=cv.width=Math.round(innerWidth*dpr);H=cv.height=Math.round(innerHeight*dpr)}
+  const L=(a,b,k)=>a+(b-a)*k;
+  function setMode(i){const s=SPEC[i]||SPEC[0];tgt.w=[0,1,2,3,4].map(k=>s.w[k]||0);tgt.a=s.a;tgt.b=s.b;tgt.amp=s.amp;tgt.speed=s.speed;if(RM)draw()}
+  function setTint(hex){tint=hex?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)):null}
+  function wave(x,z,tt){return Math.sin(x*6.1+tt+z*4.2)*.5+Math.sin(x*13.7-tt*1.3+z*7.1)*.25+Math.sin(x*2.3+tt*.6-z*2)*.6}
+  function draw(){
+    const k=.04;cur.w=cur.w.map((v,i)=>L(v,tgt.w[i],k));cur.amp=L(cur.amp,tgt.amp,k);cur.speed=L(cur.speed,tgt.speed,k);
+    const ta=tint||tgt.a;cur.a=cur.a.map((v,i)=>L(v,ta[i],k));cur.b=cur.b.map((v,i)=>L(v,tgt.b[i],k));
+    vel*=.92;t+=.016*cur.speed*(1+vel*.04);
+    c.fillStyle='#08090c';c.fillRect(0,0,W,H);
+    const rows=34,cols=90,top=H*.36,amp=(H*.11)*cur.amp*(1+Math.min(vel,40)*.02);
+    const [w0,w1,w2,w3,w4]=cur.w;
+    for(let j=0;j<rows;j++){
+      const z=j/(rows-1),y0=top+Math.pow(z,1.6)*(H*.72),spread=.55+z*.65,a=amp*(.25+z*.95);
+      c.beginPath();
+      for(let i=0;i<=cols;i++){
+        const u=i/cols,x=W/2+(u-.5)*W*spread*1.6;
+        let f=wave(u,z,t);
+        const bump=Math.exp(-((u-mx)**2)/(.012+.02*z))*(.6+my*.8);
+        let y=f*w0;
+        y+=w1*(((u*5+t*.4+z)%1)*2-1)*.9;                        // sierra
+        y+=w2*Math.round(f*3)/3;                                   // escalones
+        y+=w3*(-Math.abs(Math.sin(u*9+t*2+z*3))*1.4+.6);           // rebotes
+        y+=w4*f*.4;
+        y=y0-(y+bump*(.4+w0))*a*.5;
+        i?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.lineTo(W*2,H*2);c.lineTo(-W,H*2);c.closePath();
+      c.fillStyle='#08090c';c.fill();
+      const col=cur.a.map((v,i)=>Math.round(L(v,cur.b[i],z)));
+      const alpha=(.07+.32*z)*(1-w4*.7);
+      c.strokeStyle=`rgba(${col},${alpha})`;c.lineWidth=(1+z*1.2)*dpr;c.stroke();
+      if(w4>.05){c.fillStyle=`rgba(${col},${(.2+.5*z)*w4})`;for(let i=0;i<=cols;i+=3){const u=i/cols,x=W/2+(u-.5)*W*spread*1.6,f=wave(u,z,t);const y=y0-f*a*.5;c.beginPath();c.arc(x,y,(1+z*2.4)*dpr,0,7);c.fill()}}
+    }
+    const g=c.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,'rgba(8,9,12,1)');g.addColorStop(1,'rgba(8,9,12,0)');c.fillStyle=g;c.fillRect(0,0,W,H*.5);
+  }
+  // The decorative field is not visible behind the case on the first screen;
+  // do not waste canvas GPU/CPU budget while the playable 3D scene is loading.
+  function loop(){if(visible&&scrollY>innerHeight*0.9&&!document.body.classList.contains('immOn'))draw();raf=requestAnimationFrame(loop)}
+  size();addEventListener('resize',()=>{size();if(RM)draw()});
+  addEventListener('scroll',()=>{vel+=Math.abs(scrollY-lastY)*.15;lastY=scrollY},{passive:true});
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight},{passive:true});
+  document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+  if(RM)draw();else loop();
+  return {setMode,setTint};
+})();
+
+/* Sections: cambian el paisaje, iluminan la navegación y revelan contenido */
+const secs=[...document.querySelectorAll('[data-field]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const m=+e.target.dataset.field;Field.setMode(m);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id));const c=getComputedStyle(e.target).getPropertyValue('--sec');if(c)document.querySelector('.top').style.setProperty('--sec',c)}})},{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>io.observe(s));
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
+
+/* ---- Sonido del maletín (se activa con el primer clic o con el botón) ---- */
+const CaseSfx=(()=>{let on=false,ctx=null;const btn=$('#sndBtn');
+  const unlock=()=>{if(on)return;try{ctx=UA.init();on=true;btn.setAttribute('aria-pressed','true');btn.textContent='🔊 Sonido'}catch(e){}};
+  btn.onclick=()=>{if(on){on=false;btn.setAttribute('aria-pressed','false');btn.textContent='🔈 Sound'}else unlock()};
+  addEventListener('pointerdown',unlock,{once:true});addEventListener('keydown',unlock,{once:true});
+  const noise=(t,dur,f0,f1,q,g)=>{const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ctx.createBufferSource();n.buffer=b;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const G=ctx.createGain();G.gain.setValueAtTime(g,t);G.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f);f.connect(G);G.connect(UA.bus.master);n.start(t)};
+  const tone=(t,f,dur,g,type='sine')=>{const o=ctx.createOscillator(),G=ctx.createGain();o.type=type;o.frequency.value=f;G.gain.setValueAtTime(g,t);G.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(G);G.connect(UA.bus.master);o.start(t);o.stop(t+dur)};
+  return{play(k,back){if(!on||!ctx)return;const t=ctx.currentTime+.01;
+    if(k==='latch'){noise(t,.06,3000,1800,3,.25);tone(t,2400,.05,.06,'square');tone(t+.02,180,.08,.2,'triangle')}
+    if(k==='lid'){noise(t,.7,back?2600:400,back?400:2600,2,.12);tone(t,back?220:110,.5,.05,'sawtooth')}
+    if(k==='thud'){tone(t,70,.35,.4,'sine');noise(t,.12,600,200,1,.15)}
+    if(k==='chime'){noise(t,1.1,3500,9000,3,.05)}
+    if(k==='zoom'){noise(t,.4,300,3000,4,.08)}}};
+})();
+/* Prepare the full 3D scene after the first paint; start earlier when the visitor engages.
+   Keep the original scene and interaction code unchanged. */
+const UNFIRE_SCENE=(()=>{
+  const frame=document.getElementById('malFrame');
+  const pin=document.getElementById('heroPin');
+  let started=false,skipUntil=0,ready=false,waiting=[],generation=0;
+  const deviceProfile=()=>{
+    const width=Math.round(window.visualViewport?.width||innerWidth||360);
+    const height=Math.round(window.visualViewport?.height||innerHeight||640);
+    const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+    const mem=Number(navigator.deviceMemory||0),cores=Number(navigator.hardwareConcurrency||0);
+    // iOS/iPadOS WebKit clamps hardwareConcurrency to 2-4: core count must not force every iPhone/iPad to compact.
+    const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const minSide=Math.min(width,height);
+    const compact=touch&&(apple?minSide<390:(minSide<=390||(mem&&mem<=4)||(cores&&cores<=4)));
+    return {width,height,touch,tier:compact?'compact':touch?'balanced':'desktop'};
+  };
+  let profile=deviceProfile();window.__UNFIRE_DEVICE_PROFILE=profile;
+  const recalibrate=()=>{profile=deviceProfile();window.__UNFIRE_DEVICE_PROFILE=profile;document.documentElement.dataset.gameTier=profile.tier;};
+  recalibrate();addEventListener('resize',recalibrate,{passive:true});
+  if(window.visualViewport)visualViewport.addEventListener('resize',recalibrate,{passive:true});
+  const help=document.createElement('div');help.id='unfireGameHelp';
+  help.style.cssText='display:none;position:absolute;z-index:30;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(91vw,330px);padding:13px;border:1px solid #83cfff;border-radius:16px;background:#081528f5;color:#eef7ff;text-align:center;font:600 12px/1.5 system-ui;box-shadow:0 12px 30px #000a';
+  help.innerHTML='If the game does not appear, try the compatible mode.<div style="display:flex;justify-content:center;gap:8px;margin-top:9px"><button id="unfireGameRetry" type="button" style="padding:10px;border:1px solid #8fd0ff;border-radius:12px;background:#174b80;color:white">RETRY</button><a href="maletin/index.html?v=20261110en2&quality=compact" style="padding:10px;border:1px solid #8fd0ff;border-radius:12px;color:white;text-decoration:none">PLAY DIRECTLY</a></div>';
+  pin.appendChild(help);
+  help.querySelector('#unfireGameRetry').onclick=()=>{help.style.display='none';start(true);};
+  const fail=()=>{pin.classList.add('scene-error');pin.classList.remove('scene-ready');help.style.display='block';
+    dispatchEvent(new Event('unfire:scene-error'));
+  };
+  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&a.hash!=='#hero'&&a.hash!=='#top')skipUntil=performance.now()+1900;
+  },true);
+  function showWhenReady(id){
+    let tries=0;
+    const test=()=>{
+      if(id!==generation||ready)return;
+      try{if(frame.contentWindow && frame.contentWindow.__mal && frame.contentWindow.__mal.S){
+          ready=true;pin.classList.add('scene-ready');pin.classList.remove('scene-error');help.style.display='none';frame.style.pointerEvents='auto';frame.style.clipPath='none';
+          const callbacks=waiting.splice(0);callbacks.forEach(fn=>{try{fn()}catch(e){console.error('UNFIRE open:',e)}});
+          return;
+        }}catch(e){}
+      if(++tries<500)setTimeout(test,100);
+      else fail();
+    };
+    test();
+  }
+  function start(retry=false){
+    if(started&&!retry)return;
+    started=true;ready=false;const id=++generation;
+    const src=new URL(frame.dataset.src,location.href);
+    src.searchParams.set('quality',retry?'compact':profile.tier);
+    if(retry)src.searchParams.set('_reload',String(Date.now()));
+    frame.addEventListener('load',()=>showWhenReady(id),{once:true});
+    frame.src=src.href;
+    // Mobile Safari may not fire iframe load if WebGL initialization fails.
+    setTimeout(()=>{if(id===generation&&!ready)showWhenReady(id)},3000);
+  }
+  function onReady(fn){if(ready){fn();return;}waiting.push(fn);start();}
+  const hero=document.getElementById('hero');
+  const nearHero=()=>{const r=hero.getBoundingClientRect();return r.top<innerHeight*1.1 && r.bottom>0};
+  // Play on demand: nothing heavy downloads until the visitor presses Play
+  // (or the case itself). After that, the original resume behaviour applies.
+  const armed=()=>hero.classList.contains('armed');
+  function engage(e){if(!armed()||performance.now()<skipUntil)return;if(nearHero()&&(e.type!=='pointerdown'||hero.contains(e.target)))start()}
+  ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,engage,{passive:true}));
+  addEventListener('scroll',()=>{if(armed()&&performance.now()>=skipUntil&&scrollY>20&&nearHero())start()},{passive:true});
+  addEventListener('pageshow',()=>{if(armed()&&scrollY>20&&nearHero())start()},{once:true});
+  // Pages opened in background resume the full 3D when their tab becomes visible.
+  document.addEventListener('visibilitychange',()=>{if(armed()&&!document.hidden&&nearHero())start()});
+  addEventListener('focus',()=>{if(armed()&&!document.hidden&&nearHero())start()});
+  return{start,onReady,isReady:()=>ready};
+})();
+/* ================= Maletín 3D (iframe con inmersión) ================= */
+const Snd={mal:false,ui(){const open=[...document.querySelectorAll('#sheet,#hyper,#synth')].some(x=>x.open);const b=$('#stopAll');if(b)b.classList.toggle('on',this.mal||open)},
+  stopMal(){try{$('#malFrame').contentWindow.postMessage({unfire:1,stop:1},'*')}catch(e){}},
+  all(){this.stopMal();document.querySelectorAll('#sheet,#hyper,#synth').forEach(x=>x.open&&x.close());this.mal=false;this.ui()}};
+(()=>{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){if(['sheet','hyper','synth'].includes(this.id)){Snd.stopMal();document.querySelectorAll('#sheet,#hyper,#synth').forEach(x=>x!==this&&x.open&&x.close())}const r=sm.call(this);Snd.ui();return r};
+  document.addEventListener('close',()=>setTimeout(()=>Snd.ui(),0),true);addEventListener('pagehide',()=>Snd.all());document.addEventListener('visibilitychange',()=>{if(document.hidden)Snd.all()})})();
+const Mal=(()=>{const fr=$('#malFrame'),hero=$('#hero'),hc=$('#heroCopy');let lp=0,snap=0;let anim=0,passUntil=0,parked=0,loadingIntent=false,caseLocal=false,webReturn=false;
+  // A single tap starts the game; Safari uses viewport immersion when native
+  // element fullscreen is unavailable (most iPhones).
+  const immersive=()=>{
+    webReturn=false;
+    $('#heroPin').classList.remove('web-return');
+    caseLocal=true;$('#heroPin').classList.add('imm');
+    document.body.classList.add('immOn');
+    document.documentElement.classList.add('immOn');
+    fr.style.pointerEvents='auto';fr.style.clipPath='none';
+    try{fr.contentWindow.postMessage({unfire:1,vis:true},location.origin);}catch(_){}
+  };
+  const fullscreenFromGesture=()=>{
+    const pin=$('#heroPin');
+    if(document.fullscreenElement||document.webkitFullscreenElement)return;
+    // Native fullscreen requires a user gesture and is unavailable for ordinary
+    // HTML elements in Safari on iPhone. The CSS viewport fallback is automatic.
+    const fn=pin.requestFullscreen||pin.webkitRequestFullscreen;
+    if(typeof fn!=='function')return;
+    try{const p=fn.call(pin,{navigationUI:'hide'});p?.catch?.(()=>{});}catch(_){}
+  };
+  const enterGame=()=>{
+    // Start the actual lid motion only after the fullscreen enlargement is complete.
+    immersive();
+    try{fr.contentWindow.postMessage({unfire:1,entryStart:true,vis:true},location.origin);}catch(_){}
+  };
+  let entryTransition=false;
+  const open=(D=1100)=>{
+    if(entryTransition||caseLocal)return;
+    hero.classList.add('armed');
+    if($('#heroPin').classList.contains('scene-error')){loadingIntent=false;UNFIRE_SCENE.start(true);}
+    else UNFIRE_SCENE.start();
+    entryTransition=true;
+    const pin=$('#heroPin'),before=pin.getBoundingClientRect();
+    // Browser fullscreen must be requested while the real user's click is active.
+    immersive();
+    fullscreenFromGesture();
+    const after=pin.getBoundingClientRect();
+    // Mobile-only authentic studio ident. Prepare game concurrently; send
+    // entryStart only after ident (or Skip), never when returning to a save.
+    const mobileIntro=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+    let introReady=!mobileIntro||!window.UNFIRE_GAME_INTRO;
+    if(!introReady){
+      try{window.UNFIRE_GAME_INTRO.play(pin).then(()=>{introReady=true;begin();},()=>{introReady=true;begin();});}
+      catch(_){introReady=true;}
+    }
+    const begin=()=>{
+      if(!entryTransition||!introReady)return;
+      if(!UNFIRE_SCENE.isReady()){
+        if(!loadingIntent){
+          loadingIntent=true;
+          UNFIRE_SCENE.onReady(()=>{loadingIntent=false;begin();});
+        }
+        return;
+      }
+      entryTransition=false;parked=0;
+      // Lid and camera start during the fullscreen zoom, not after it.
+      enterGame();
+    };
+    // Mobile Safari: do not animate a transformed fullscreen WebGL iframe layer.
+    // The real 3D lid motion and captured first-frame fade remain unchanged.
+    const touchGPU=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+    if(!touchGPU&&pin.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      const dx=before.left+before.width/2-after.left-after.width/2;
+      const dy=before.top+before.height/2-after.top-after.height/2;
+      const sx=Math.min(.90,Math.max(.2,before.width/Math.max(1,after.width)));
+      const sy=Math.min(.84,Math.max(.2,before.height/Math.max(1,after.height)));
+      try{
+        const movement=pin.animate([
+          {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,borderRadius:'22px'},
+          {transform:'translate(0px,0px) scale(1)',borderRadius:'0px'}
+        ],{duration:Math.max(800,Math.min(1250,D)),easing:'cubic-bezier(.2,.76,.16,1)',fill:'both'});
+        movement.finished.then(()=>movement.cancel(),()=>{});
+      }catch(_){}
+    }
+    begin();
+  };
+  const resumeGame=()=>{
+    // Re-enter the existing scene: no forced lid reset or loss of mission state.
+    immersive();fullscreenFromGesture();
+    try{fr.contentWindow.postMessage({unfire:1,vis:true,entryResume:true},location.origin);}catch(e){}
+  };
+  document.getElementById('unfireReturnPlay').addEventListener('click',resumeGame);
+  const y1o=()=>hero.offsetTop+(hero.offsetHeight-innerHeight)*.62;const gate=(dy)=>{if(webReturn)return false;if(!hero.classList.contains('armed'))return false;if(anim)return true;const y=scrollY,Y=y1o();if(dy>0&&y<Y-6&&y>hero.offsetTop-120){open(1300);return true}return false};addEventListener('wheel',e=>{if(gate(e.deltaY))e.preventDefault()},{passive:false});
+  const prog=()=>{const r=hero.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
+  function tick(){if(caseLocal||webReturn)return;if(parked&&scrollY<=hero.offsetTop+8)parked=0;const v=parked?0:prog();try{const rb=hero.getBoundingClientRect();fr.contentWindow.postMessage({unfire:1,vis:caseLocal||rb.bottom>90,...(caseLocal?{}:{p:Math.min(1,v*1.5)})},'*')}catch(e){}hc.style.opacity=1-Math.min(1,v*3.2);
+    const cross=(x)=>(lp<x&&v>=x)||(lp>x&&v<=x);if(cross(.06)||cross(.1))CaseSfx.play('latch');if(cross(.2))CaseSfx.play('lid',v<lp);if(cross(.5)&&v>lp)CaseSfx.play('thud');if(cross(.54)&&v>lp)CaseSfx.play('chime');lp=v}
+  addEventListener('scroll',tick,{passive:true});fr.addEventListener('load',()=>{tick();setTimeout(tick,600)});
+  addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||e.metaKey||e.ctrlKey)return;try{fr.contentWindow.postMessage({unfire:1,kd:e.key},'*')}catch(_){}});addEventListener('keyup',e=>{try{fr.contentWindow.postMessage({unfire:1,ku:e.key},'*')}catch(_){}});
+  addEventListener('message',e=>{
+    if(e.source!==fr.contentWindow||e.origin!==location.origin)return;
+    const d=e.data||{};if(!d.unfire)return;if(d.entryRequest){if(!webReturn)Mal.open(1050);return;}if(d.scroll&&!caseLocal&&!webReturn&&!Mal.gate(d.scroll))window.scrollBy(0,d.scroll);if(d.pass&&!caseLocal&&!webReturn){passUntil=performance.now()+500;fr.style.pointerEvents='none'}if(d.buy&&typeof Bag!=='undefined')Bag.add(d.buy);if(!webReturn&&(d.caseState==='closed'||d.caseState==='open')){
+      caseLocal=true;
+      $('#heroPin').classList.add('imm');
+      document.body.classList.add('immOn');
+      document.documentElement.classList.add('immOn');
+      fr.style.pointerEvents='auto';
+      fr.style.clipPath='none';
+    }
+    if(!webReturn&&'immersive' in d&&(!caseLocal||d.immersive)){
+      $('#heroPin').classList.toggle('imm',!!d.immersive);
+      document.body.classList.toggle('immOn',!!d.immersive);
+      document.documentElement.classList.toggle('immOn',!!d.immersive);
+    }
+    if(d.exitGame){caseLocal=false;Mal.exitGame();}
+    if(d.openCase)Mal.open(1300);
+    if(d.closeCase){caseLocal=true;try{fr.contentWindow.postMessage({unfire:1,legacyCaseClose:1},'*')}catch(_){}}
+if(d.lv!=null)document.documentElement.style.setProperty('--lv',d.lv);if(d.rect){Mal.rect(d)}if('playing' in d){Snd.mal=d.playing;Snd.ui()}
+    if(d.open==='fx'){const f=FX.find(x=>x[0]===d.id);if(f)openFx(f)}if(d.open==='archer')document.querySelector('[data-archer]').click();if(d.open==='hyper')document.querySelector('[data-hyper]').click();if(d.open==='synth')document.querySelector('[data-synth]').click()});
+  function rect(d){const pad=28;if(caseLocal){fr.style.clipPath='none';fr.style.pointerEvents='auto';return;}if(performance.now()<passUntil)return;fr.style.pointerEvents='auto';
+    if(d.zoom||matchMedia('(pointer:fine)').matches||matchMedia('(pointer:coarse)').matches){fr.style.clipPath='none';return}const W=fr.clientWidth,H=fr.clientHeight,[x0,y0,x1,y1]=d.rect;fr.style.clipPath=`inset(${Math.max(0,y0-pad)}px ${Math.max(0,W-x1-pad)}px ${Math.max(0,H-y1-pad)}px ${Math.max(0,x0-pad)}px round 24px)`}
+  addEventListener('unfire:scene-error',()=>{
+    loadingIntent=false;
+    if(entryTransition){
+      entryTransition=false;caseLocal=false;
+      $('#heroPin').classList.remove('imm');
+      document.body.classList.remove('immOn');
+      document.documentElement.classList.remove('immOn');
+    }
+  });
+  // Same-origin 3D case click calls this function directly (keeps user gesture).
+  window.__UNFIRE_ENTER_CASE=()=>open(1050);fr.style.pointerEvents='auto';
+  // First tap on the real-case captured frame keeps the same immersive flow.
+  // The real WebGL lid waits for readiness; no separate 2D ABRIR button.
+  document.getElementById('unfirePlay').addEventListener('click',e=>{e.preventDefault();open(1050);});
+  const firstFrame=document.getElementById('unfireCaseFirstFrame');
+  firstFrame.addEventListener('click',e=>{e.preventDefault();if(!document.documentElement.classList.contains('no-webgl'))open(1050);});
+  firstFrame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!document.documentElement.classList.contains('no-webgl'))open(1050);}});
+  function shut(){caseLocal=true;$('#heroPin').classList.add('imm');document.body.classList.add('immOn');document.documentElement.classList.add('immOn');fr.style.pointerEvents='auto';fr.style.clipPath='none';}
+  function exitGame(){
+    caseLocal=false;webReturn=true;parked=1;
+    let exited=Promise.resolve();
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      try{exited=Promise.resolve((document.exitFullscreen||document.webkitExitFullscreen)?.call(document)).catch(()=>{});}catch(_){}}
+    $('#heroPin').classList.remove('imm');
+    $('#heroPin').classList.add('web-return');
+    document.body.classList.remove('immOn');document.documentElement.classList.remove('immOn');
+    fr.style.pointerEvents='none';fr.style.clipPath='none';
+    // Directly reveal the actual product website. Going back to the hero
+    // displays the re-entry portal, not another autoplaying WebGL session.
+    exited.finally(()=>requestAnimationFrame(()=>{
+      const target=document.getElementById('instrumentos');
+      if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+    }));
+  }
+  return{tick,open,rect,shut,gate,exitGame};})();
+/* ================= Precios en la página ================= */
+document.querySelectorAll('[data-p]').forEach(el=>{const k=el.dataset.p;el.textContent=k==='saveAll'?eur(PRICES.hyper+PRICES.fx20+PRICES.synth-PRICES.todo):eur(PRICES[k])});
+$('[data-price="hyper"]').innerHTML=`Planned launch offer<small>future price: ${eur(PRICES.hyper)}</small>`;
+
+
+/* ================= Efectos (rack) ================= */
+const fxGrid=$('#fxGrid'),lcd=$('#rackLcd');
+FX.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='card';b.id='fx-'+f[0];b.dataset.cat=f[7];b.style.setProperty('--led',f[4]);
+  const free=STARTER.includes(f[0]);
+  b.innerHTML=`<span class="led"></span><div class="shot"><img src="img/fx-${f[0]}-s.webp" alt="UNFIRE interface: ${f[1]}" width="560" height="363" loading="lazy"></div><div class="meta"><span class="name"></span><span class="type">${f[2]}</span></div><p class="motif">${f[3]}</p><div class="row"><span class="${free?'free':''}">${free?'Always free':eur(PRICES.fx)}</span><span>▶ Demo</span></div>`;
+  face(b.querySelector('.name'),f,21);b.onclick=()=>openFx(f);
+  b.addEventListener('pointerenter',()=>{Field.setTint(f[4]);lcd.textContent=`${f[1]} · ${f[2].toUpperCase()}`});
+  b.addEventListener('pointerleave',()=>Field.setTint(null));fxGrid.append(b)});
+const filt=(box,cats,grid,sel,attr)=>cats.forEach(([k,l],i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',i?'false':'true');
+  b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');grid.querySelectorAll(sel).forEach(c=>c.hidden=!(k==='all'||c.dataset[attr]===k));if(grid===fxGrid)lcd.textContent=`FX20 · ${l.toUpperCase()} · ${[...grid.querySelectorAll(sel)].filter(c=>!c.hidden).length} UNIDADES`};box.append(b)});
+filt($('#fxFilters'),[['all','All'],['din','Dynamics'],['color','Color'],['filt','Filter and EQ'],['esp','Space'],['mod','Modulation'],['tex','Texture']],fxGrid,'.card','cat');
+
+/* ================= Transformables por familia ================= */
+const shelves=$('#shelves');
+MFAM.forEach(([k,label,sub])=>{const list=MUTS.filter(m=>m[2]===k);const sh=document.createElement('div');sh.className='shelf';
+  sh.innerHTML=`<h3>${label} <small>${list.length} · ${sub}</small></h3><div class="row5"></div>`;const row=sh.querySelector('.row5');
+  list.forEach(m=>{const a=document.createElement('a');a.className='card';a.href='/audio/world/#transformables';a.style.setProperty('--led',m[3]);
+    a.innerHTML=`<div class="shot"><img class="a" src="img/mut/${m[0]}-a.webp" alt="${m[1]}" loading="lazy"><img class="b" src="img/mut/${m[0]}-b.webp" alt="" loading="lazy"></div><div class="meta"><span class="name">${m[1]}</span></div><p class="motif">${m[6]}</p><div class="row"><span>${m[4]}</span><span class="free">Free</span></div>`;
+    a.addEventListener('touchstart',()=>a.classList.toggle('flip'),{passive:true});a.addEventListener('pointerenter',()=>Field.setTint(m[3]));a.addEventListener('pointerleave',()=>Field.setTint(null));row.append(a)});
+  shelves.append(sh)});
+
+/* ================= Máquina de cápsulas (física sencilla) ================= */
+['Head','Heart','Shell','Eye','Pufferfish','Beetle','Flower','Rocket','Pocket house','Walking TV','Skull','Snail','Hand','Planet','Owl','Pumpkin','Lava lamp','Mask','Crystal','Cloud'].forEach((n,i)=>{if(CAPS[i])CAPS[i][4]=n+' · '+CAPS[i][4]});
+const capGrid=$('#capGrid');
+CAPS.forEach(c=>{const a=document.createElement('a');a.href='/audio/world/#capsulas';a.onclick=(e)=>{e.preventDefault();current=c;showDev(c);$('#prizeName').textContent=c[1];$('#prizeTxt').textContent=c[4];($('#prizeFr')||$('#prizeImg')).scrollIntoView({behavior:'smooth',block:'center'})};a.target='_blank';a.rel='noopener';a.dataset.fam=c[2];a.style.setProperty('--led',c[3]);
+  a.dataset.capcard=1;a.innerHTML=`<img data-cap="${CAPS.indexOf(c)}" src="${CAPAT.thumb(CAPS.indexOf(c))||capSvg(c[3])}" alt="Capsule ${c[1]}" loading="lazy"><span>${c[1]}</span>`;capGrid.append(a)});
+filt($('#capFilters'),[['all','All · 100'],...Object.entries(FAMS).map(([k,v])=>[k,v[0]+' · '+CAPS.filter(c=>c[2]===k).length])],capGrid,'a','fam');
+const Gacha=(()=>{
+  const cv=$('#globe'),c=cv.getContext('2d'),S=cv.width,R=S/2,r=17;
+  const balls=CAPS.map((cp,i)=>({x:R+(Math.random()-.5)*R,y:R+(Math.random()-.2)*R*.6,vx:0,vy:0,col:cp[3],i,gone:false}));
+  let stir=0,run=false,idle=0;
+  function step(){
+    for(const b of balls){if(b.gone)continue;b.vy+=.35;if(stir>0){b.vx+=(Math.random()-.5)*stir;b.vy-=Math.random()*stir*.9}b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;
+      const dx=b.x-R,dy=b.y-R,d=Math.hypot(dx,dy),m=R-r-8;if(d>m){const nx=dx/d,ny=dy/d;b.x=R+nx*m;b.y=R+ny*m;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.6*vn*nx;b.vy-=1.6*vn*ny}}}
+    for(let i=0;i<balls.length;i++){const a=balls[i];if(a.gone)continue;for(let j=i+1;j<balls.length;j++){const b=balls[j];if(b.gone)continue;const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<4*r*r&&d2>0){const d=Math.sqrt(d2),o=(2*r-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const im=rv*.45;a.vx+=im*nx;a.vy+=im*ny;b.vx-=im*nx;b.vy-=im*ny}}}}
+    stir*=.93;
+  }
+  function draw(){c.clearRect(0,0,S,S);const AT=CAPAT.a;if(AT.complete&&AT.naturalWidth){for(const b of balls){if(b.gone)continue;const q=r/0.8;c.drawImage(AT,(b.i%10)*180,Math.floor(b.i/10)*180,180,180,b.x-q,b.y-q*1.02,q*2,q*2)}return}for(const b of balls){if(b.gone)continue;c.save();c.translate(b.x,b.y);c.rotate((b.i*.7+b.x*.02)%6.28);c.beginPath();c.arc(0,0,r,Math.PI,0);c.fillStyle=b.col;c.fill();c.beginPath();c.arc(0,0,r,0,Math.PI);c.fillStyle='#eef1f5';c.fill();c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r,0,7);c.moveTo(-r,0);c.lineTo(r,0);c.stroke();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(-r*.35,-r*.45,r*.22,0,7);c.fill();c.restore()}}
+  function loop(){step();draw();idle++;if(run||idle<240)requestAnimationFrame(loop);else loopOn=false}
+  let loopOn=false;const kick=()=>{idle=0;if(!loopOn){loopOn=true;requestAnimationFrame(loop)}};
+  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)kick()}).observe(cv);
+  for(let k=0;k<200;k++)step();draw();
+  return{spin(){stir=4.5;kick();const left=balls.filter(b=>!b.gone);if(left.length<10)balls.forEach(b=>{b.gone=false;b.y=R*.5});const pick=left[Math.floor(Math.random()*left.length)];setTimeout(()=>{pick.gone=true;kick()},700);return CAPS[pick.i]}}
+})();
+let rot=0,current=null;const ball=$('#ball');
+$('#crank').onclick=()=>{rot+=360;$('#crank').style.transform=`rotate(${rot}deg)`;ball.classList.remove('out');current=Gacha.spin();
+  setTimeout(()=>{ball.style.setProperty('--c',current[3]);ball.classList.add('out');{const pi=CAPS.indexOf(current),P=$('#prizeImg');P.dataset.cap=pi;P.dataset.o='0';P.src=CAPAT.thumb(pi)||capSvg(current[3]);}$('#prizeImg').alt='Capsule '+current[1];$('#prizeFam').textContent=FAMS[current[2]][0];$('#prizeName').textContent=current[1];$('#prizeTxt').textContent='Tap the capsule to open it.';Field.setTint(current[3])},900)};
+function showDev(c){let fr=$('#prizeFr');if(!fr){fr=document.createElement('iframe');fr.id='prizeFr';fr.title='3D device';fr.style.cssText='width:100%;max-width:360px;aspect-ratio:1;border:0;border-radius:18px;background:#05070d;display:block;margin:8px auto';$('#prizeImg').after(fr)}const n=parseInt(c[0].slice(1))-1;fr.src='maletin/index.html?ver='+n;$('#prizeImg').style.display='none'}
+ball.onclick=()=>{if(!current)return;showDev(current);$('#prizeTxt').innerHTML=`${current[4]}. <a href="/audio/world/#hero">Drag to rotate it · <a href="catalogo/index.html#serie1">view the full catalog</a></a>`;ball.classList.remove('out')};
+
+/* ================= Instrumentos: pestañas ================= */
+document.querySelectorAll('.devtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.devtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-shot]').forEach(s=>s.hidden=s.dataset.shot!==b.dataset.dev)});
+
+/* ================= Diálogos y osciloscopios ================= */
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+const scopeLoop=(cv,getAn,color)=>{const c=cv.getContext('2d'),buf=new Float32Array(1024);let raf;const tick=()=>{const an=getAn();c.clearRect(0,0,cv.width,cv.height);c.strokeStyle='#1d2230';c.lineWidth=1;c.beginPath();c.moveTo(0,cv.height/2);c.lineTo(cv.width,cv.height/2);c.stroke();
+  if(an){an.getFloatTimeDomainData(buf);c.strokeStyle=color;c.lineWidth=2;c.shadowColor=color;c.shadowBlur=8;c.beginPath();for(let i=0;i<buf.length;i++){const x=i/buf.length*cv.width,y=cv.height/2-buf[i]*cv.height*.45;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.shadowBlur=0}raf=requestAnimationFrame(tick)};tick();return()=>cancelAnimationFrame(raf)};
+function knobs(box,names,vals,cb){box.innerHTML='';names.forEach((n,i)=>{const id=box.id+'-'+i;const l=document.createElement('label');l.htmlFor=id;l.innerHTML=`${n}<input type="range" id="${id}" min="0" max="1" step="0.01" value="${vals[i]}">`;l.querySelector('input').oninput=e=>cb(i,+e.target.value);box.append(l)})}
+
+/* Ficha de efecto con demo */
+const sheet=$('#sheet');let stopScope=null,playing=false,tlT=null,sheetItem=null;
+function openFx(f,isArcher){sheet.style.setProperty('--led',f[4]);$('#sheetImg').src=isArcher?'../assets/products/archer-nocturne-app-preview-20261028.webp':`img/fx-${f[0]}.webp`;$('#sheetImg').alt='Interface of '+f[1];
+  $('#sheetType').textContent=isArcher?'UNFIRE AUDIO · Clipper':'UNFIRE · '+f[2];const t=$('#sheetTitle');t.textContent=f[1];if(isArcher)t.style.font='800 34px var(--display)';else face(t,f,38);
+  $('#sheetMotif').textContent=isArcher?'Preview of the next ARCHER interface: Gain, Threshold and Color. The current released editions remain available via the official App Store.':'Theme: '+f[3]+'. Archive-photo collage with illuminated trim.';
+  sheetItem=isArcher?null:'fx-'+f[0];$('#sheetGet').textContent=isArcher?'App Store ↗':'+ Add to bag';
+  $('#sheetPrice').innerHTML=isArcher?'':STARTER.includes(f[0])?'<span style="color:var(--ok)">Always free</span>':`${eur(PRICES.fx)}<small>o los 20 por ${eur(PRICES.fx20)}</small>`;
+  stopDemo();DEMO.load(f[8]);knobs($('#knobs'),f[6],DEF,(i,v)=>DEMO.setParam(i,v));DEF.forEach((v,i)=>DEMO.setParam(i,v));DEMO.setBypass(false);$('#byp').setAttribute('aria-pressed','false');$('#byp').textContent='Bypass';
+  $('#over').hidden=true;$('#tl').style.transform='scaleX(1)';sheet.showModal();stopScope=scopeLoop($('#scope'),()=>DEMO.analyser,f[4])}
+function stopDemo(){DEMO.stop();playing=false;$('#play').textContent='▶ Try';clearInterval(tlT)}
+const onEnd=()=>{stopDemo();$('#over').hidden=false};
+$('#play').onclick=async()=>{if(playing){stopDemo();return}playing=true;$('#play').textContent='■ Stop';$('#over').hidden=true;await DEMO.play($('#src').value,onEnd);
+  clearInterval(tlT);tlT=setInterval(()=>$('#tl').style.transform=`scaleX(${DEMO.remaining()/DEMO.LIMIT})`,250)};
+$('#src').onchange=()=>{if(playing){DEMO.stop();DEMO.play($('#src').value,onEnd)}};
+$('#byp').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Bypass on':'Bypass';DEMO.setBypass(on)};
+sheet.addEventListener('close',()=>{stopDemo();stopScope&&stopScope()});
+const archerStoreUrl=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+  ?'https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610'
+  :'https://apps.apple.com/us/app/archer-by-unfire/id6812968924';
+$('#sheetGet').onclick=()=>{if(!sheetItem){window.open(archerStoreUrl(),'_blank','noopener');return}Bag.add(sheetItem)};
+document.querySelector('[data-archer]').onclick=()=>openFx(['archer','ARCHER','Clipper','','#c9d0d9','',['Gain','Threshold','Atmosphere'],'din','archer'],true);
+
+/* HYPERWAVE completo dentro de la página */
+const hy=$('#hyper');document.querySelector('[data-hyper]').onclick=()=>{$('#hyperFrame').src='hyperwave/index.html';hy.showModal()};
+hy.addEventListener('close',()=>$('#hyperFrame').src='about:blank');
+
+/* Prueba de Unfire Synthesizer */
+const sy=$('#synth');let syn=null,piano=null,engine='analog',sStop=null,sEnd=0,sT=null;const SP={analog:0,fm:5,glass:3,sample:-1};
+$('#engines').innerHTML=[['analog','ANALOG'],['fm','FM'],['glass','GLASS'],['sample','SAMPLE']].map(([k,l])=>`<button type="button" data-eng="${k}" aria-pressed="${k==='analog'}">${l}</button>`).join('');
+$('#engines').onclick=e=>{const b=e.target.closest('[data-eng]');if(!b)return;engine=b.dataset.eng;$('#engines').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(syn&&SP[engine]>=0){syn.preset(SP[engine]);if(engine==='analog')syn.set('wave','saw');applyK()}};
+const SK=[['Tone',.62],['Color',.4],['Shape',.35],['Space',.3]];let kv=SK.map(k=>k[1]);
+const applyK=()=>{if(!syn)return;syn.set('cutoff',kv[0]);syn.set('detune',kv[1]);syn.set('env',kv[2]);syn.set('reverb',kv[3]);syn.set('delay',kv[3]*.6)};
+knobs($('#sknobs'),SK.map(k=>k[0]),kv,(i,v)=>{kv[i]=v;applyK()});
+const kb=$('#kb'),KEYS='awsedftgyhujk',W=[0,2,4,5,7,9,11,12,14,16,17,19,21,23],BLK=[[1,1],[3,2],[6,4],[8,5],[10,6],[13,8],[15,9],[18,11],[20,12],[22,13]];
+W.forEach(n=>{const b=document.createElement('button');b.type='button';b.dataset.n=n;b.textContent=['C','D','E','F','G','A','B'][[0,2,4,5,7,9,11].indexOf(n%12)]+(n<12?4:5);kb.append(b)});
+BLK.forEach(([n,pos])=>{const b=document.createElement('button');b.type='button';b.className='blk';b.dataset.n=n;b.style.left=`calc(100%/14*${pos} - 100%/14*.31)`;b.setAttribute('aria-label','note '+n);kb.append(b)});
+async function startS(){if(!syn){UA.init();syn=VA.create();syn.preset(0);syn.set('wave','saw');applyK();piano=await new UA.Sampler('piano',UA.bus.master).ready}
+  if(!sEnd){sEnd=UA.ctx.currentTime+DEMO.LIMIT;clearInterval(sT);sT=setInterval(()=>{const r=Math.max(0,sEnd-UA.ctx.currentTime);$('#stl').style.transform=`scaleX(${r/DEMO.LIMIT})`;if(!r){$('#sover').hidden=false;held.forEach((v,n)=>up(n));clearInterval(sT)}},250)}}
+const live=()=>sEnd&&UA.ctx&&UA.ctx.currentTime<sEnd;const held=new Map();
+async function down(n){if(held.has(n))return;held.set(n,1);kb.querySelector(`[data-n="${n}"]`)?.classList.add('on');await startS();if(!live()){held.delete(n);kb.querySelector(`[data-n="${n}"]`)?.classList.remove('on');return}
+  const m=60+n;if(engine==='sample'){held.set(n,piano.play(m,UA.ctx.currentTime,{vel:.8}))}else syn.noteOn(m,.85)}
+function up(n){const v=held.get(n);held.delete(n);kb.querySelector(`[data-n="${n}"]`)?.classList.remove('on');if(!syn)return;if(v&&v.stop)v.stop(UA.ctx.currentTime);else syn.noteOff(60+n)}
+kb.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-n]');if(!b)return;e.preventDefault();const n=+b.dataset.n;down(n);const u=()=>{up(n);removeEventListener('pointerup',u);removeEventListener('pointercancel',u)};addEventListener('pointerup',u);addEventListener('pointercancel',u)});
+addEventListener('keydown',e=>{if(!sy.open||e.repeat)return;const i=KEYS.indexOf(e.key.toLowerCase());if(i>=0)down(i)});
+addEventListener('keyup',e=>{if(!sy.open)return;const i=KEYS.indexOf(e.key.toLowerCase());if(i>=0)up(i)});
+document.querySelector('[data-synth]').onclick=()=>{sy.showModal();sStop=scopeLoop($('#sscope'),()=>UA.ctx?UA.bus.out:null,'#3d8bff')};
+sy.addEventListener('close',()=>{[...held.keys()].forEach(up);sStop&&sStop()});
+
+/* ================= La bolsa (carrito) ================= */
+const Bag=(()=>{let items=store.get('unfire.bag',[]).filter(k=>ITEMS[k]);const btn=$('#bagBtn');
+  function render(){$('#bagCount').textContent=items.length;const ul=$('#bagList');ul.innerHTML='';
+    items.forEach(k=>{const [n,p,l]=ITEMS[k];const li=document.createElement('li');li.innerHTML=`<span>${n}</span><span style="display:flex;gap:10px;align-items:center"><span class="sel" style="user-select:none">${eur(p)}</span><button type="button" aria-label="Remove ${n}">✕</button></span>`;li.querySelector('button').onclick=()=>{items=items.filter(x=>x!==k);save()};ul.append(li)});
+    $('#bagEmpty').hidden=items.length>0;$('#bagNormal').textContent=eur(items.reduce((s,k)=>s+ITEMS[k][1],0));
+    const express=checkoutLinkFor(items);
+    // An enabled checkout must never display the demo/promo estimate (possibly 0 EUR)
+    // as the payment total. The provider's final price must match this reviewed catalog price.
+    $('#bagOfferLabel').textContent=express?'Product total':'Launch week';
+    $('#bagLaunch').textContent=eur(express?items.reduce((sum,k)=>sum+ITEMS[k][1],0):items.reduce((sum,k)=>sum+ITEMS[k][2],0));
+    $('#bagGo').disabled=!items.length;
+    $('#bagGo').textContent=express?'Secure express checkout':'Check availability';
+    $('#bagPayMethods').hidden=!express;$('#bagUnreleased').hidden=!!express}
+  function save(){store.set('unfire.bag',items);render()}
+  render();btn.onclick=()=>$('#bag').showModal();
+  return{add(k){if(!Object.prototype.hasOwnProperty.call(ITEMS,k))return;if(!items.includes(k))items.push(k);save();btn.classList.add('bump');setTimeout(()=>btn.classList.remove('bump'),400)}};
+})();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)Bag.add(a.dataset.add)});
+$('#bagGo').onclick=()=>{$('#bag').close();getLic('Your bag')};
+// Express route appears only for a live, individually deliverable product.
+document.querySelectorAll('button[data-add]').forEach(add=>{
+  const k=add.dataset.add;
+  if(!ITEMS[k]||ITEMS[k][1]<=0||!paymentLinkFor(k))return;
+  const fast=document.createElement('button');
+  fast.type='button';fast.className='btn btn-gel';
+  fast.textContent='Express checkout';fast.setAttribute('aria-label','Pay securely: '+ITEMS[k][0]);
+  fast.addEventListener('click',()=>getLic(ITEMS[k][0],[k]));
+  add.insertAdjacentElement('afterend',fast);
+});
+
+/* ================= Licencia ================= */
+const lic=$('#lic');
+let licenseSelection=null;
+function getLic(what,selected=null){licenseSelection=selected;$('#licFor').textContent='License · '+what;$('#agree').checked=false;$('#doGet').disabled=true;$('#getMsg').hidden=true;const payNow=!!checkoutLinkFor(selected||store.get('unfire.bag',[]));$('#doGet').textContent=payNow?'Go to secure checkout':'Continue';$('#waiveRow').hidden=!payNow;$('#waive').checked=false;lic.showModal()}
+const licOk=()=>{$('#doGet').disabled=!$('#agree').checked||(!$('#waiveRow').hidden&&!$('#waive').checked)};$('#agree').onchange=licOk;$('#waive').onchange=licOk;
+$('#doGet').onclick=()=>{
+  const ks=(licenseSelection||store.get('unfire.bag',[])).filter(k=>ITEMS[k]);
+  const url=checkoutLinkFor(ks);
+  if(url&&!$('#waive').checked)return;
+  if(url){
+    // Leave fullscreen/iframes. Stripe handles authentication, wallets, 3DS and receipts.
+    location.assign(url);
+    return;
+  }
+  const it=ks.map(k=>'- '+ITEMS[k][0]+' ('+eur(ITEMS[k][1])+')').join('\n')||'- '+$('#licFor').textContent.replace('License · ','');
+  const body='Hello UNFIRE,\n\nI would like information about the following products:\n'+it+
+    '\n\nThis is an inquiry, not an order or payment.\n\nMy name:\nMy country:\n';
+  location.href='mailto:hello@unfire.technology?subject='+encodeURIComponent('Availability inquiry · UNFIRE AUDIO')+'&body='+encodeURIComponent(body);
+  $('#getMsg').hidden=false;
+};
+$('#readLic').onclick=()=>getLic('Reading');
+
+/* ================= Lanzamiento (fecha real cuando se decida) ================= */
+const LAUNCH=null; /* p. ej. '2026-11-12T18:00:00+01:00' */
+if(LAUNCH){const start=new Date(LAUNCH).getTime(),end=start+7*864e5,cd=$('#countdown');const tick=()=>{const now=Date.now(),f=d=>`${Math.floor(d/864e5)}D ${String(Math.floor(d/36e5)%24).padStart(2,'0')}H ${String(Math.floor(d/6e4)%60).padStart(2,'0')}M`;
+  cd.textContent=now<start?'STARTS IN '+f(start-now):now<end?'FREE ' +f(end-now):'FREE WEEK ENDED'};tick();setInterval(tick,3e4)}
+if(location.hash.startsWith('#fx-')){const f=FX.find(x=>'#fx-'+x[0]===location.hash);if(f)openFx(f)}
+</script>
+<button id="stopAll" type="button" onclick="Snd.all()" aria-label="Stop all audio">■ STOP AUDIO</button>
+<style>#stopAll{position:fixed;left:16px;bottom:16px;z-index:60;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;color:#fff;background:#b0124f;border:1px solid #ff6fa8;border-radius:999px;padding:12px 16px;box-shadow:0 6px 24px #000a;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}#stopAll.on{opacity:1;transform:none;pointer-events:auto}</style>
+<style>.byu{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:700 12px/1 var(--mono,monospace);letter-spacing:.16em;color:#fff;text-decoration:none;opacity:.85}.byu img{height:30px;width:auto}.byu img+img{height:22px}</style>
+<style>
+#bag{border:0;padding:22px 20px 20px;border-radius:34px 34px 22px 22px;background:linear-gradient(180deg,#f4f6fa,#b9c2cf 46%,#8b95a4 54%,#dfe4eb);box-shadow:inset 0 2px #fff,inset 0 -3px 8px #0005,0 30px 80px #000c;color:#0b0f1a;max-width:min(440px,94vw)}
+#bag::before{content:"UNFIRE · CAPSULE MACHINE";display:block;text-align:center;font:700 12px/1 var(--mono,monospace);letter-spacing:.18em;color:#b6ff3b;background:#05080d;border-radius:14px;padding:12px;margin:-4px 0 14px;box-shadow:inset 0 0 18px #3d8bff66;text-shadow:0 0 8px #7f7}
+#bag ul,#bagList{background:linear-gradient(160deg,#0b1222ee,#132447ee);border-radius:18px;padding:10px!important;box-shadow:inset 0 0 0 3px #c9d1dc,inset 0 8px 24px #000a;color:#eaf2ff}
+#bagList li{animation:capDrop .7s cubic-bezier(.3,1.6,.5,1);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px dashed #ffffff22}
+#bagList li span:first-child::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff4fd8 40%,#5a0a4a);box-shadow:0 0 10px #ff4fd8aa}
+@keyframes capDrop{from{transform:translateY(-60px) rotate(-30deg);opacity:0}70%{transform:translateY(6px)}to{transform:none;opacity:1}}
+#bagGo{display:block;width:100%;margin-top:14px;border-radius:999px;border:2px solid #fff;padding:16px;font:800 14px/1 var(--mono,monospace);letter-spacing:.14em;color:#fff;background:radial-gradient(120% 90% at 50% 0,#fff9 0 18%,transparent 45%),linear-gradient(180deg,#ff4fd8,#8a1170);box-shadow:0 0 24px #ff4fd8aa,0 6px 16px #0008;cursor:pointer}
+#bagGo:not(:disabled):active{transform:scale(.97)}
+</style>
+
+
+
+<style>
+:root{--lv:0}
+.hero-copy .byu{position:absolute;top:-6px;right:0;margin:0;padding:8px 12px;border-radius:999px;background:#05070dcc;border:1px solid #ffffff22}
+@media(max-width:700px){.hero-copy .byu{position:static;margin-top:8px}}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:40;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+section h2{position:relative;display:inline-block;transform:rotate(-1.2deg);padding:.15em .5em;background:linear-gradient(180deg,#ffffff12,#ffffff05);box-shadow:0 0 calc(10px + var(--lv)*40px) rgba(61,139,255,calc(.15 + var(--lv)*.6))}
+section h2::before{content:"";position:absolute;left:-10px;top:-8px;width:54px;height:18px;background:#f2c20099;transform:rotate(-8deg);mix-blend-mode:screen}
+section:nth-of-type(even) h2{transform:rotate(1deg)}
+#field{filter:saturate(calc(1 + var(--lv)*1.5)) brightness(calc(1 + var(--lv)*.6))}
+</style>
+<style>
+/* Estilo UNFIRE: armadura espacial (placas con hombreras), cápsula futurista (blanco/azul redondeado), piel de reproductor 2000 (cromo y gel), un punto Tim Burton (costuras y espirales) */
+.card,.panel,dialog,.pricing article,section .plan{border-radius:30px 10px 30px 10px!important;box-shadow:inset 0 1px #ffffff2a,inset 0 -2px 0 #00000055,0 10px 30px #0008}
+.card::after{content:"";position:absolute;right:10px;top:10px;width:46px;height:12px;border-radius:999px;background:linear-gradient(90deg,#b6ff3b,#7bff9e);box-shadow:0 0 10px #b6ff3b88;opacity:.55;pointer-events:none}
+.card{position:relative}
+button,.btn,a.btn{border-radius:999px 14px 999px 14px}
+section{position:relative}
+section::before{content:"";position:absolute;left:8px;top:-14px;width:120px;height:14px;background:repeating-linear-gradient(90deg,#9fb0d0 0 8px,transparent 8px 14px);opacity:.25;transform:rotate(-1deg)}
+h1,h2{text-shadow:0 0 18px rgba(61,139,255,.35)}
+</style>
+<script>/* música: baja al salir del maletín a la web, vuelve al entrar */(()=>{const f=document.getElementById('malFrame'),h=document.getElementById('hero');if(!f||!h||!('IntersectionObserver' in window))return;let last=null;const send=(d)=>{if(d===last)return;last=d;try{f.contentWindow.postMessage({unfireDuck:d},'*')}catch(e){}};new IntersectionObserver((es)=>{es.forEach((e)=>send(e.intersectionRatio<0.35&&!document.body.classList.contains('immOn')))},{threshold:[0,0.35,0.6,1]}).observe(h)})();</script>
+</body></html>
