@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {test}=require('node:test');
-const page=fs.readFileSync(path.join(__dirname,'../../audio/index.html'),'utf8');
+const page=fs.readFileSync(path.join(__dirname,'../../audio/world/index.html'),'utf8');
 const code=page.slice(page.indexOf('const PAY={'),page.indexOf('const eur='));
 assert.ok(code.includes('READY_FOR_SALE'),'Payment gate is required');
 // Evaluate only the pure payment routing functions, never page UI or external URLs.

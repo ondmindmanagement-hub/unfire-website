@@ -11,7 +11,7 @@ assert.equal(brief.includes(forbiddenPunctuation), false, "Media brief must use 
 assert.match(press, /<title>Unfire Audio\. Press and creators\.<\/title>/);
 assert.match(press, /<html lang="en">/);
 assert.doesNotMatch(press, /lang="es"/, "Press page must not expose Spanish locale controls");
-assert.match(press, /href="\.\.\/"/);
+assert.match(press, /href="\/audio\/world\/"/);
 assert.match(press, /mailto:hello@unfire\.technology/);
 assert.match(press, /https:\/\/unfire\.technology\/audio\//);
 assert.match(press, /Public early beta/);

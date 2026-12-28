@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const file=(p)=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const eng=file('audio/maletin/game-engine-v50.js');
 const page=file('audio/maletin/index.html');
-const host=file('audio/index.html');
+const host=file('audio/world/index.html');
 const phys=require('../audio/maletin/nano-physics.js');
 
 test('isolated NANO size-aware physics is loaded before the live game engine',()=>{

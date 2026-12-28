@@ -3,11 +3,11 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const page = fs.readFileSync(path.resolve(__dirname,'../audio/index.html'),'utf8');
+const page = fs.readFileSync(path.resolve(__dirname,'../audio/world/index.html'),'utf8');
 const section = page.slice(page.indexOf('<section id="capsulas"'),page.indexOf('<!-- 5 · Precios:'));
 test('capsule collection uses balanced stage and a meaningful scroll destination',()=>{
  assert.match(section, /class="sechead reveal capsule-head"/);
- assert.match(section,/class="btn btn-blue capsule-collection-link" href="#capGrid"/);
+ assert.match(section,/class="btn btn-blue capsule-collection-link" href="\/audio\/world\/#capGrid"/);
  assert.doesNotMatch(section,/href="#capsulas"[^>]*>▶ Explore all 100 ↓/);
  assert.match(page, /#capsulas \.gacha-wrap\{[^}]*grid-template-columns/);
  assert.match(page, /#capsulas \.gacha-wrap\{[^}]*max-width:1180px/);

@@ -2,7 +2,7 @@ name: Audio mobile compositor safe entry
 on:
   pull_request:
     paths:
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/audio-mobile-safe-entry.test.cjs'
       - '.github/workflows/audio-mobile-safe-entry.yml'
   workflow_dispatch:

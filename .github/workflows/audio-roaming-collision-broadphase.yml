@@ -5,7 +5,7 @@ on:
       - 'audio/maletin/collision-nearby.js'
       - 'audio/maletin/game-engine-v50.js'
       - 'audio/maletin/index.html'
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/audio-roaming-collision-broadphase.test.cjs'
       - 'tests/audio-roaming-prewarm.test.cjs'
       - 'tests/audio-case-hotfix-cache.test.cjs'

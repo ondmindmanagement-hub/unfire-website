@@ -9,7 +9,7 @@ const js = fs.readFileSync(path.join(root,'audio/maletin/expanded-map.js'),'utf8
 const css = fs.readFileSync(path.join(root,'audio/maletin/expanded-map.css'),'utf8');
 const engine = fs.readFileSync(path.join(root,'audio/maletin/game-engine-v50.js'),'utf8');
 const iframe = fs.readFileSync(path.join(root,'audio/maletin/index.html'),'utf8');
-const host = fs.readFileSync(path.join(root,'audio/index.html'),'utf8');
+const host = fs.readFileSync(path.join(root,'audio/world/index.html'),'utf8');
 
 function fixture(w,h,language='en') {
   const draws=[], handlers=new Map(), selectors=new Map(), classNames=new Set();

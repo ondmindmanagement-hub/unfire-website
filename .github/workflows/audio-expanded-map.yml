@@ -6,7 +6,7 @@ on:
       - 'audio/maletin/expanded-map.css'
       - 'audio/maletin/game-engine-v50.js'
       - 'audio/maletin/index.html'
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/expanded-map*.cjs'
       - '.github/workflows/audio-expanded-map.yml'
   workflow_dispatch:

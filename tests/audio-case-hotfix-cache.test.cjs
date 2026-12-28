@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const host=fs.readFileSync('audio/index.html','utf8');
+const host=fs.readFileSync('audio/world/index.html','utf8');
 const frame=fs.readFileSync('audio/maletin/index.html','utf8');
 const engine=fs.readFileSync('audio/maletin/game-engine-v50.js','utf8');
 const collect=(source,pattern)=>[...source.matchAll(pattern)].map(match=>match[1]);

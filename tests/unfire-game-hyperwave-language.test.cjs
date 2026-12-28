@@ -6,7 +6,7 @@ const text=name=>fs.readFileSync(name,'utf8');
 const game=text('audio/maletin/index.html');
 const lang=text('audio/maletin/language-onboarding.js');
 const engine=text('audio/maletin/game-engine-v50.js');
-const host=text('audio/index.html');
+const host=text('audio/world/index.html');
 test('English and Spanish are selected inside existing Settings without a floating button',()=>{
  assert.match(game,/language-onboarding\.js\?v=20261104settings3/);
  assert.match(lang,/const group=document\.createElement\('div'\);group\.id='ufLangSettings'/);

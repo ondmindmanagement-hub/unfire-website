@@ -5,7 +5,7 @@ on:
       - 'audio/maletin/cinema-export.js'
       - 'audio/maletin/game-engine-v50.js'
       - 'audio/maletin/index.html'
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/audio-cinema-export.test.cjs'
       - '.github/workflows/audio-cinema-export.yml'
   workflow_dispatch:

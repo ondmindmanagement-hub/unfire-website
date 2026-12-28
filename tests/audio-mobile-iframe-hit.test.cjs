@@ -3,7 +3,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const html = fs.readFileSync(path.join(__dirname,'../audio/index.html'),'utf8');
+const html = fs.readFileSync(path.join(__dirname,'../audio/world/index.html'),'utf8');
 const start = html.indexOf('function rect(d){');
 const end = html.indexOf("addEventListener('unfire:scene-error'", start);
 assert.ok(start>0 && end>start, 'actual Mal.rect runtime is present');

@@ -2,7 +2,7 @@ name: Unfire product gallery categories
 on:
   pull_request:
     paths:
-      - 'index.html'
+      - 'overview/index.html'
       - 'tests/unfire-gallery-categories.test.cjs'
       - '.github/workflows/product-gallery-categories.yml'
   workflow_dispatch:
@@ -22,4 +22,4 @@ jobs:
         run: |
           python3 -m http.server 8771 --bind 127.0.0.1 > /tmp/unfire-gallery-http.log 2>&1 &
           sleep 2
-          UNFIRE_GALLERY_URL=http://127.0.0.1:8771/ node tests/unfire-gallery-categories.test.cjs
+          UNFIRE_GALLERY_URL=http://127.0.0.1:8771/overview/ node tests/unfire-gallery-categories.test.cjs

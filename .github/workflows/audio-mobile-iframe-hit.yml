@@ -2,7 +2,7 @@ name: Audio mobile iframe hit-test
 on:
   pull_request:
     paths:
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'tests/audio-mobile-iframe-hit.test.cjs'
       - '.github/workflows/audio-mobile-iframe-hit.yml'
   workflow_dispatch:

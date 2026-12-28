@@ -3,7 +3,7 @@ name: Maletin case regression
 on:
   pull_request:
     paths:
-      - 'audio/index.html'
+      - 'audio/world/index.html'
       - 'audio/img/maletin-real-first-frame-desktop.webp'
       - 'audio/img/maletin-real-first-frame-mobile.webp'
       - 'tests/maletin-first-paint.test.cjs'
