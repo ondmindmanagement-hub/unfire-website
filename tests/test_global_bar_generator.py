@@ -27,7 +27,7 @@ class GlobalBarGenerationTests(unittest.TestCase):
         once = bar.render(sample, "/about/")
         twice = bar.render(once, "/about/")
         self.assertEqual(once, twice)
-        self.assertIn('unfire-global-bar-20261122.css?v=3', once)
+        self.assertIn('unfire-global-bar-20261122.css?v=4', once)
         self.assertNotIn('unfire-global-bar-20261122.css?v=1', once)
         self.assertEqual(once.count('data-unfire-global-bar>'), 1)
 

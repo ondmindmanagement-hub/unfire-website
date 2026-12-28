@@ -10,6 +10,7 @@ Usage:
   python3 scripts/build-ecosystem-pages.py --check   exit 1 if pages are out of date
 Only listed=true products are rendered.
 """
+import re
 import html, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -233,6 +234,12 @@ def page_audio(reg):
 PAGES = {"ai-systems/index.html": page_ai, "unfire-audio/index.html": page_audio}
 
 
+def without_bar(h):
+    """The hubs also carry the shared global bar, which scripts/apply-global-bar.py adds and checks."""
+    h = re.sub(r"\n?<!-- unfire-global-bar:start -->[\s\S]*?<!-- unfire-global-bar:end -->\n?", "", h)
+    return re.sub(r"<link\b[^>]*\bdata-unfire-global-bar\b[^>]*>\n?", "", h)
+
+
 def main():
     reg = load()
     check = "--check" in sys.argv
@@ -241,7 +248,7 @@ def main():
         out = fn(reg)
         p = ROOT / rel
         if check:
-            if not p.exists() or p.read_text(encoding="utf-8") != out:
+            if not p.exists() or without_bar(p.read_text(encoding="utf-8")) != out:
                 stale.append(rel)
         else:
             p.parent.mkdir(parents=True, exist_ok=True)

@@ -12,12 +12,12 @@ Usage:
 import html, importlib.util, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS = "/assets/css/unfire-global-bar-20261122.css?v=3"
+CSS = "/assets/css/unfire-global-bar-20261122.css?v=4"
 START, END = "<!-- unfire-global-bar:start -->", "<!-- unfire-global-bar:end -->"
 CSS_TAG = f'<link rel="stylesheet" href="{CSS}" data-unfire-global-bar>'
 
 # Pages with their own copy of the global navigation, or out of scope.
-EXCLUDE_EXACT = {"index.html", "overview/index.html", "audio/index.html", "ai-systems/index.html", "unfire-audio/index.html"}
+EXCLUDE_EXACT = {"index.html", "overview/index.html", "audio/index.html"}
 # The rest of Unfire Audio carries the bar, so every page has a way back. Full-screen instruments and games do not.
 EXCLUDE_PREFIX = ("audio/maletin/", "audio/hyperwave/", "audio/fabrica/", "audio/gracias/", "tests/", "docs/", "research/benchmarks/", "assets/", ".github/", "node_modules/")
 # Pages whose own header is absolutely positioned at the top of the page: the bar is in flow,
@@ -36,7 +36,7 @@ NAV = [(label, "/audio/" if label == "Audio" else url) for label, url in eco.NAV
 REG = json.loads((ROOT / "assets/data/unfire-products.json").read_text(encoding="utf-8"))
 FAMILY_NAV = {"ai-systems": "/ai-systems/", "apps-tools": "/apps/", "audio": "/unfire-audio/",
               "games": "/games/", "research": "/about/", "business": "/enterprise/"}
-SECTION_PREFIX = [("/hyperwave-hardware/", "/unfire-audio/"), ("/enterprise/", "/enterprise/"), ("/pilot/", "/enterprise/"), ("/freelance/", "/enterprise/"),
+SECTION_PREFIX = [("/ai-systems/", "/ai-systems/"), ("/unfire-audio/", "/unfire-audio/"), ("/hyperwave-hardware/", "/unfire-audio/"), ("/enterprise/", "/enterprise/"), ("/pilot/", "/enterprise/"), ("/freelance/", "/enterprise/"),
                   ("/audit/", "/enterprise/"), ("/education/", "/enterprise/"), ("/early-access/", "/enterprise/"),
                   ("/games/", "/games/"), ("/mutants/", "/games/"), ("/contact/", "/contact/"),
                   ("/support/", "/contact/"), ("/apps/", "/apps/")]
@@ -88,12 +88,17 @@ def bar(path, offset=False):
         active = href == cur or (href == "/audio/" and cur == "/unfire-audio/")
         ac = ' aria-current="true"' if active else ""
         return f'<li><a href="{href}"{ac}>{html.escape(label)}</a></li>'
+    # The same switch as the two homes: from any page, one touch to Technology, to Audio or to the map.
+    au = path.startswith(("/audio/", "/unfire-audio/", "/portable-synth/", "/mp3-music-player/"))
+    twin = ('<nav class="ugb-twin" aria-label="Unfire sites">' + "".join(
+        f'<a href="{u}"{" data-on" if on else ""}>{n}</a>' for n, u, on in
+        (("TECHNOLOGY", "/", not au), ("AUDIO", "/audio/", au), ("MAP", "/#map", False))) + "</nav>")
     items = "".join(li(l, h) for l, h in NAV)
     return (f'{START}<div id="unfire-global-bar" data-section="{cur}"{" data-offset-header" if offset else ""}><div class="ugb-in">'
             f'<a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no">'
             f'<img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29">'
             f'<span>Unfire</span></a>'
-            f'<nav class="ugb-links" aria-label="Unfire">' f"<ul>{items}</ul></nav>"
+            f'{twin}<nav class="ugb-links" aria-label="Unfire">' f"<ul>{items}</ul></nav>"
             f'<details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul>{items}</ul></nav></details>'
             f"</div></div>{END}")
 

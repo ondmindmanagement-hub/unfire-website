@@ -59,3 +59,23 @@ body:has(#unfire-global-bar) :is(header,nav):has(> a.brand,> a.logo,> a.home,.uf
 #unfire-global-bar .ugb-menu nav a[aria-current]::after{display:none!important;}
 #unfire-global-bar .ugb-menu>summary{box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.18)!important;}
 #unfire-global-bar .ugb-menu>summary::after{display:none!important;}
+
+/* The house style · 28 Dec 2026: the dark glass of the instruments, its blue line, and the switch between the two homes */
+#unfire-global-bar{background:#05080a!important;box-shadow:inset 0 -1.5px 0 #29a8ff,0 3px 14px -4px #29a8ff66!important;}
+#unfire-global-bar .ugb-in{max-width:1180px!important;}
+#unfire-global-bar .ugb-brand{font:700 15px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.02em!important;text-transform:uppercase!important;}
+#unfire-global-bar .ugb-twin{display:flex!important;flex:none!important;gap:0!important;margin:0!important;padding:0!important;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;transform:none!important;box-shadow:none!important;grid-template-columns:none!important;border:1px solid #39434a!important;border-radius:10px!important;overflow:hidden;background:#05080a!important;}
+#unfire-global-bar .ugb-twin a{display:flex!important;align-items:center;flex:none!important;width:auto!important;margin:0!important;height:32px;min-height:32px!important;padding:0 12px!important;font:700 11px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.05em!important;color:#a9b6be!important;text-decoration:none!important;border:0!important;border-radius:0!important;}
+#unfire-global-bar .ugb-twin a+a{border-left:1px solid #39434a!important;}
+#unfire-global-bar .ugb-twin a:hover{color:#fff!important;}
+#unfire-global-bar .ugb-twin a[data-on]{color:#fff!important;background:linear-gradient(#0c2538,#06111a)!important;box-shadow:inset 0 -2px 0 #29a8ff!important;}
+#unfire-global-bar .ugb-links{justify-content:flex-end;}
+#unfire-global-bar .ugb-links ul{gap:20px!important;}
+#unfire-global-bar .ugb-links a{font-weight:600!important;color:#a9b6be!important;}
+#unfire-global-bar .ugb-links a[aria-current]{color:#fff!important;box-shadow:inset 0 -2px 0 #36f06e!important;}
+#unfire-global-bar .ugb-menu{margin-left:0;}
+#unfire-global-bar .ugb-menu nav{background:#05080a!important;border-color:#39434a!important;}
+#unfire-global-bar a:focus-visible,#unfire-global-bar .ugb-menu>summary:focus-visible{outline:2px solid #29a8ff!important;outline-offset:2px;}
+@media (max-width:1040px){#unfire-global-bar .ugb-links{display:none!important;}#unfire-global-bar .ugb-menu{display:block!important;}#unfire-global-bar .ugb-twin{margin-left:auto!important;}}
+@media (max-width:560px){#unfire-global-bar .ugb-in{width:calc(100% - 28px)!important;gap:8px!important;}#unfire-global-bar .ugb-twin a{padding:0 9px!important;letter-spacing:.02em!important;}}
+@media (max-width:374px){#unfire-global-bar .ugb-brand span{display:none!important;}}

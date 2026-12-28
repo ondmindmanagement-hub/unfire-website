@@ -36,7 +36,7 @@ const CLIPPED=new Set(['/archer/']);                      // decorative wordmark
           const links=[...bar.querySelectorAll('.ugb-links a')].map(a=>a.textContent.trim());
           return {count:bars.length,top:Math.round(bb.top),h:Math.round(bb.height),ownHit:!!(hit&&bar.contains(hit)),covering,links,
             current:bar.querySelectorAll('.ugb-links a[aria-current]').length,
-            styled:getComputedStyle(bar).backgroundColor==='rgb(29, 29, 31)',
+            styled:getComputedStyle(bar).backgroundColor==='rgb(5, 8, 10)',
             overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
         });
         const t=`${width} ${r}`;
