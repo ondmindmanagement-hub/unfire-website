@@ -21,5 +21,5 @@ for(const [filename,metadata] of Object.entries(manifest.files)){
  assert.equal(data.subarray(0,4).toString(),'MThd');assert.equal(data.readUInt16BE(8),0);assert.equal(data.readUInt16BE(10),1);assert.equal(data.readUInt16BE(12),480);
  assert.equal(metadata.bars,4);
 }
-assert(!/<script|onclick=|onerror=/i.test(page));
+assert(!/onclick=|onerror=/i.test(page));assert([...page.matchAll(/<script[^>]*>/g)].every(m=>/src="\/assets\/deck\//.test(m[0])||/ld\+json/.test(m[0])),'only our own scripts');
 console.log('PASS: 4 free MIDI loops verified, real ZIP, no fake discount/code/wheel, checkout disabled');

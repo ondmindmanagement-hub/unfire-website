@@ -1,26 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
-<script id="ufAdaptiveBoot">(function(){
-  try {
-    var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-    var memory=Number(navigator.deviceMemory||0), cores=Number(navigator.hardwareConcurrency||0);
-    var unknown=!memory&&!cores&&Math.min(innerWidth,innerHeight)<400;
-    if(coarse&&((memory>0&&memory<=4)||(cores>0&&cores<=4)||unknown))
-      document.documentElement.classList.add('uf-load-pending');
-    // A network failure must never leave a permanent overlay.
-    setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
-  } catch(e) {}
-})();</script>
-<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261023adaptive1">
-<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261023adaptive1"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
 <title>Power Energy Prices — Electricity prices and daily cost on iPhone</title>
 <meta name="description" content="Power Energy Prices is a free iPhone app to check electricity price references for your market, set your daily consumption and see an estimated daily cost. No account, no personal data collected.">
 <link rel="canonical" href="https://unfire.technology/apps/power/">
-<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Power Energy Prices — Electricity prices, made clearer">
 <meta property="og:description" content="Price references, your consumption and an estimated daily cost, in one calm iPhone screen.">
@@ -29,148 +15,76 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Power Energy Prices","operatingSystem":"iOS 18.0 or later","applicationCategory":"UtilitiesApplication","description":"Check electricity price references for your market, adjust daily consumption and see an estimated daily electricity cost.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://apps.apple.com/app/id6815880143","url":"https://unfire.technology/apps/power/","image":"https://unfire.technology/assets/products/apps-2026/power-icon-512.webp","softwareVersion":"1.0.1","publisher":{"@type":"Organization","name":"Unfire","url":"https://unfire.technology"}}</script>
-<style>
-:root{--bg:#fff;--ink:#0b0b0b;--ink-2:#5e5e5e;--line:#e3e3e3;--volt:#c6ff1a;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}img{display:block;max-width:100%;height:auto}
-.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.mono{font-family:var(--mono)}
-mark{background:linear-gradient(transparent 58%,var(--volt) 58%);color:inherit;padding:0 .06em}
-/* header */
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 0;font:500 13px/1 var(--mono)}
-.top .l{display:flex;gap:10px;align-items:center;text-decoration:none}
-.top .l img{width:26px;height:26px;border-radius:7px}
-.top .c{color:var(--ink-2)}
-.top nav{justify-self:end;display:flex;gap:22px}
-.top nav a{text-decoration:none;color:var(--ink-2)}.top nav a:hover{color:var(--ink)}
-/* hero grid */
-.hero{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:28px}
-.hero .idx{grid-column:1/4;font:500 12px/1.6 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
-.hero h1{grid-column:4/13;margin:0;font-weight:800;font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.055em}
-.hero h1 span{display:block}
-.hero .unit{grid-column:4/9;margin-top:44px;font-size:clamp(18px,1.6vw,21px);color:#262626;max-width:30ch}
-.hero .act{grid-column:9/13;margin-top:44px;align-self:end}
-.store{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--ink);color:#fff;text-decoration:none;padding:20px 22px;font-weight:700;font-size:16px;transition:background .15s ease}
-.store:hover{background:#222}.store i{font-style:normal;font-family:var(--mono);font-weight:400;color:var(--volt)}
-.act .lab{display:inline-block;margin-top:18px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--volt)}
-.act .labnote{font-size:11.5px!important}
-.act p{margin:12px 0 0;font:400 12.5px/1.6 var(--mono);color:var(--ink-2)}
-/* showcase */
-.show{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(70px,9vw,130px);border-top:1px solid var(--line)}
-.show .phone{grid-column:2/6;margin-top:-1px;padding:48px 0 0}
-.phone .frame{border:1px solid #d7d7d7;border-radius:48px;padding:10px;background:#f4f4f4}
-.phone img{border-radius:39px;border:1px solid #ececec}
-.phone p{font:400 12px/1.5 var(--mono);color:var(--ink-2);margin:14px 0 0;text-align:center}
-.rows{grid-column:7/13;padding-top:48px}
-.row{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:26px 0;border-bottom:1px solid var(--line)}
-.row:first-child{border-top:2px solid var(--ink)}
-.row b{font:500 13px/1.8 var(--mono)}
-.row h2{font-size:clamp(24px,2.2vw,30px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
-.row p{margin:0;color:var(--ink-2);max-width:42ch}
-/* equation */
-.eq{margin-top:clamp(80px,10vw,150px);background:var(--ink);color:#fff}
-.eq .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(56px,7vw,96px) 0}
-.eq .k{grid-column:1/4;font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#9a9a9a}
-.eq .f{grid-column:4/13;font-weight:700;font-size:clamp(30px,4.6vw,66px);line-height:1.02;letter-spacing:-.04em;margin:0}
-.eq .f em{font-style:normal;color:var(--volt)}
-.eq .f small{display:block;margin-top:26px;font:400 15px/1.6 var(--mono);letter-spacing:0;color:#b9b9b9;max-width:60ch}
-/* facts */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink);margin-top:clamp(70px,9vw,120px)}
-.facts div{padding:24px 20px 30px 0;border-top:2px solid var(--ink)}
-.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
-.facts dt{font:500 12px/1.6 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
-.facts dd{margin:8px 0 0;font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1}
-.note{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:40px 0 0}
-.note p{grid-column:4/11;margin:0;color:var(--ink-2);font-size:15px}
-footer{margin-top:clamp(70px,9vw,120px);padding:28px 0 44px;border-top:1px solid var(--line);font:400 13px/1.6 var(--mono);color:var(--ink-2)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-a:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
-@media (max-width:900px){
- .top{grid-template-columns:1fr auto}.top .c,.top nav a:not([href="/support/"]){display:none}.top .l{white-space:nowrap}
- .hero .idx,.hero h1,.hero .unit,.hero .act,.show .phone,.rows,.eq .k,.eq .f,.note p{grid-column:1/-1}
- .hero .idx{margin-bottom:18px}.hero .act{margin-top:28px}
- .show .phone{width:min(280px,72vw);justify-self:center}
- .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}
- .eq .k{margin-bottom:16px}
-}
-@media (prefers-reduced-motion:reduce){.store{transition:none}}
-</style>
-<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+<link rel="stylesheet" href="/assets/deck/deck.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/apps/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
+<a class="skip vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/apps/">ALL SOFTWARE</a><a href="/bolt/">BOLT</a><a href="/archer/">ARCHER</a><a href="/apps/unfire-control/">CONTROL</a><a href="/apps/power/" aria-current="true">POWER</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page" id="main" tabindex="-1"><div class="text">
+<div class="hero" id="top"><div><p>iPhone app<br>Utilities<br>Free</p>
+<h1>Electricity prices, <mark>made clearer.</mark></h1>
+<p>Pick your market, see the price reference, set what you use in a day. Power tells you roughly what that day of electricity costs.</p>
+<div class="go-row">
 
-<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
-  <div class="uf-load-card">
-    <span class="uf-load-emblem" aria-hidden="true"></span>
-    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
-    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing the experience…</span>
-  </div>
+<a href="https://apps.apple.com/app/id6815880143" class="get">Get it on the App Store <i>→</i></a>
 </div>
-<header class="wrap top">
-  <a class="l" href="/apps/"><img src="/assets/products/apps-2026/power-icon-256.webp" width="26" height="26" alt="">Power Energy Prices</a>
-  <span class="c">by Unfire</span>
-  <nav aria-label="Power"><a href="#how">How it works</a><a href="/support/">Support</a><a href="/privacy.html">Privacy</a></nav>
-</header>
-<main>
-  <section class="wrap hero">
-    <p class="idx">iPhone app<br>Utilities<br>Free</p>
-    <h1><span>Electricity</span><span>prices,</span><span><mark>made clearer.</mark></span></h1>
-    <p class="unit">Pick your market, see the price reference, set what you use in a day. Power tells you roughly what that day of electricity costs.</p>
+<p>Requires iOS 18 or later. No account. No personal data collected.</p>
+<div class="go-row">
+<a href="/apps/power-web/" class="key">Try Power Web Lab →</a>
+</div>
+<p class="small">Power Web Lab is a separate, experimental browser simulator. It requires user-supplied hourly electricity prices and does not show live tariffs or reproduce the iPhone app.</p>
+<span id="how"></span></div><div class="sky" data-shape="windows" data-dragon="/assets/deck/img/dragon.webp"><canvas aria-hidden="true"></canvas></div></div>
+<nav class="index" aria-label="On this page"><a href="#choose-your-market">Choose your market.</a><a href="#read-the-reference">Read the reference.</a><a href="#slide-your-usage">Slide your usage.</a><a href="#understand-the-day">Understand the day.</a></nav>
+<div class="body"><section class="sec"><p>
 
-    <div class="act">
-      <a class="store" href="https://apps.apple.com/app/id6815880143">Get it on the App Store <i>→</i></a>
-      <p>Requires iOS 18 or later. No account. No personal data collected.</p>
-      <a class="lab" href="/apps/power-web/">Try Power Web Lab →</a>
-      <p class="labnote">Power Web Lab is a separate, experimental browser simulator. It requires user-supplied hourly electricity prices and does not show live tariffs or reproduce the iPhone app.</p>
-    </div>
-  </section>
+<strong>Related research: AI4Climate 2026 · Top 60 Selected Project</strong>
+ Power Energy Prices — AI Energy Response Layer · Certificate dated <time datetime="2026-10-28">28 Oct 2026</time>. This selection concerns the research entry, not the iPhone app. 
+</p>
+<div class="go-row"><a href="/achievements/#power-selection" class="key">See recognition and source details →</a></div>
+<figure>
+<img src="/assets/products/apps-2026/power-iphone-600.webp" srcset="/assets/products/apps-2026/power-iphone-600.webp 600w,/assets/products/apps-2026/power-iphone-1000.webp 1000w" sizes="(max-width:900px) 280px, 30vw" width="600" height="1304" alt="Power on iPhone: location set to Spain, a market selector, a price reference in euros per kilowatt-hour and a daily usage slider" loading="lazy">
+<p>Actual App Store screenshot · iPhone · version 1.0.1</p>
+</figure></section>
+<section class="sec" id="choose-your-market"><p class="eye">
 
-  <aside class="wrap" aria-label="Recognition for related research" style="border:1px solid #c9dfd3;background:#f2f9f5;border-radius:12px;padding:14px 17px;max-width:960px;font-size:13px;line-height:1.6;color:#1e4537;margin-top:20px;margin-bottom:36px">
-      <strong style="display:block;font-size:13px">Related research: AI4Climate 2026 · Top 60 Selected Project</strong>
-      <span>Power Energy Prices — AI Energy Response Layer · Certificate dated <time datetime="2026-10-28">28 Oct 2026</time>. This selection concerns the research entry, not the iPhone app.</span>
-      <div style="margin-top:5px"><a href="/achievements/#power-selection" style="color:#195b46;text-underline-offset:3px">See recognition and source details →</a></div>
-    </aside>
-
-  <section class="wrap show" id="how">
-    <figure class="phone">
-      <div class="frame"><img src="/assets/products/apps-2026/power-iphone-600.webp" srcset="/assets/products/apps-2026/power-iphone-600.webp 600w,/assets/products/apps-2026/power-iphone-1000.webp 1000w" sizes="(max-width:900px) 280px, 30vw" width="600" height="1304" alt="Power on iPhone: location set to Spain, a market selector, a price reference in euros per kilowatt-hour and a daily usage slider" loading="lazy"></div>
-      <p>Actual App Store screenshot · iPhone · version 1.0.1</p>
-    </figure>
-    <div class="rows">
-      <div class="row"><b>01</b><div><h2>Choose your market.</h2><p>Set your country or market, and Power shows the pricing data available for it.</p></div></div>
-      <div class="row"><b>02</b><div><h2>Read the reference.</h2><p>One price, large and legible, instead of a page of tables.</p></div></div>
-      <div class="row"><b>03</b><div><h2>Slide your usage.</h2><p>Adjust your daily consumption and watch the estimate change with it.</p></div></div>
-      <div class="row"><b>04</b><div><h2>Understand the day.</h2><p>See what a day of electricity roughly costs at that rate, without doing the maths.</p></div></div>
-    </div>
-  </section>
-
-  <section class="eq" aria-label="How the estimate works">
-    <div class="wrap">
-      <p class="k">The idea</p>
-      <p class="f">Price reference <em>×</em> your daily kWh <em>=</em> an estimated daily cost.
+<b>01</b></p>
+<h2>Choose your market.</h2>
+<p>Set your country or market, and Power shows the pricing data available for it.</p></section>
+<section class="sec" id="read-the-reference"><p class="eye">
+<b>02</b></p>
+<h2>Read the reference.</h2>
+<p>One price, large and legible, instead of a page of tables.</p></section>
+<section class="sec" id="slide-your-usage"><p class="eye">
+<b>03</b></p>
+<h2>Slide your usage.</h2>
+<p>Adjust your daily consumption and watch the estimate change with it.</p></section>
+<section class="sec" id="understand-the-day"><p class="eye">
+<b>04</b></p>
+<h2>Understand the day.</h2>
+<p>See what a day of electricity roughly costs at that rate, without doing the maths.</p>
+<p>The idea</p>
+<p>Price reference <em>×</em> your daily kWh <em>=</em> an estimated daily cost.
         <small>An estimate is a reference, not a bill or a supplier quote. Taxes, fixed charges, contracts and tariffs vary. Data availability and update frequency depend on the region and source.</small></p>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <dl class="facts">
-      <div><dt>Price</dt><dd>Free</dd></div>
-      <div><dt>Device</dt><dd>iPhone</dd></div>
-      <div><dt>Requires</dt><dd>iOS 18+</dd></div>
-      <div><dt>Data collected</dt><dd>None</dd></div>
-    </dl>
-    <div class="note"><p>Check the App Store listing for current markets and features. Questions or a market request: <a href="mailto:hello@unfire.technology?subject=Power%20Energy%20Prices">hello@unfire.technology</a>.</p></div>
-  </section>
-</main>
-<footer><div class="wrap">
-  <span>© 2026 Unfire · Independent technology initiative</span>
-  <nav aria-label="Legal"><a href="/apps/">All apps</a><a href="/support/">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Sales Terms</a><a href="/software-license.html">License</a><a href="/refunds.html">Refunds</a></nav>
-</div></footer>
+<dl>
+<div><dt>Price</dt><dd>Free</dd></div>
+<div><dt>Device</dt><dd>iPhone</dd></div>
+<div><dt>Requires</dt><dd>iOS 18+</dd></div>
+<div><dt>Data collected</dt><dd>None</dd></div>
+</dl>
+<p>Check the App Store listing for current markets and features. Questions or a market request: <a href="mailto:hello@unfire.technology?subject=Power%20Energy%20Prices">hello@unfire.technology</a>.</p></section><section class="sec"><p class="small">© 2026 Unfire · Independent technology initiative All apps Support Privacy Sales Terms License Refunds</p><p class="small"><a href="/apps/">All apps</a> · <a href="/support/">Support</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Sales Terms</a> · <a href="/software-license.html">License</a> · <a href="/refunds.html">Refunds</a></p></section></div>
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
+<script src="/assets/deck/atlas.js" defer></script>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ async function run(type,name){
    assert.equal(await page.locator("h1").count(),1);
    assert.equal(await page.locator("h1").isVisible(),true);
    assert.equal(await page.locator("main").count(),1);
-   assert.equal(await page.locator('a[href="/audio/"]').count(),1);
+   assert.ok(await page.locator('a[href="/audio/"]').count()>=1);
    assert.equal(await page.locator('meta[name="robots"][content="noindex,nofollow"]').count(),1);
    // Load intentionally lazy images before asserting decode success; WebKit does not request them until they enter view.
    await page.evaluate(()=>{document.querySelectorAll('img[loading="lazy"]').forEach(img=>{img.loading="eager"});});
@@ -41,7 +41,7 @@ async function run(type,name){
    assert.deepEqual(failed,[],name+" "+size.name+" asset loading");
    assert.ok(!requests.some(x=>/\/(?:maletin|game-engine|peerjs|tracker|analytics)\//i.test(x)), "Unexpected game engine or tracker load");
    // Verify the gallery while actually scrolled into view; WebKit paints offscreen images lazily even after decoding.
-   await page.locator(".capture-grid").scrollIntoViewIfNeeded();
+   await page.locator('img[src*="captures"]').first().scrollIntoViewIfNeeded();
    await page.waitForTimeout(160);
    await page.screenshot({path:path.join(dest,name+"-"+size.name+"-gallery.png"),animations:"disabled"});
    await page.evaluate(()=>window.scrollTo(0,0));

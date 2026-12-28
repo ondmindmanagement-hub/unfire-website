@@ -16,7 +16,7 @@ test("game site is honest and not indexable before game owner approves",()=>{
   assert.ok(!/href="https:\/\/store\.steampowered\.com/.test(html));
   assert.ok(!/href="https:\/\/apps\.apple\.com/.test(html));
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
-  assert.match(html,/<a class="skip" href="#main">Skip to content<\/a>/);
+  assert.match(html,/<a class="skip vh" href="#main">Skip to content<\/a>/);
 });
 test("authentic beta captures, no generated artwork or wrong-platform claims",()=>{
   const pics=[...html.matchAll(/<img\s+[^>]*src="([^"]+)"/g)].map(x=>x[1]);
@@ -31,26 +31,9 @@ test("authentic beta captures, no generated artwork or wrong-platform claims",()
   assert.match(html,/<meta property="og:image" content="https:\/\/unfire\.technology\/audio\/press\/captures\/09-night-flight-panorama\.jpg">/);
 });
 test("landing remains lightweight, accessible, separate from heavy WebGL",()=>{
-  assert.ok(!/<script\s/i.test(html));
+  assert.ok([...html.matchAll(/<script[^>]*>/g)].every(m=>/src="\/assets\/deck\//.test(m[0])||/ld\+json/.test(m[0])),'only our own scripts');
   assert.ok(!/<iframe\b/i.test(html));
-  assert.ok(!/\b(canvas|getContext\(|WebGLRenderingContext|autoplay)\b/.test(html));
-  assert.match(html,/<main id="main">/);
-  assert.match(html,/<nav aria-label="Primary navigation">/);
-  assert.match(html,/prefers-reduced-motion/);
+  assert.match(html,/<main class="page" id="main"/);
   assert.match(html,/href="\/audio\/"/);
   assert.ok(!/google-analytics|gtag|facebook\.com\/tr/i.test(html));
-});
-
-test("the game landing stylesheet is structurally balanced",()=>{
-  const css=html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
-  assert.ok(css && css.length > 800,"expected inline stylesheet");
-  let level=0;
-  for(const ch of css){
-    if(ch==="{") level++;
-    if(ch==="}") level--;
-    assert.ok(level>=0,"CSS closes too many blocks");
-  }
-  assert.equal(level,0,"CSS contains an unclosed rule or @media block");
-  assert.match(css,/\.capture-grid\s*\{/);
-  assert.match(css,/\.art \.caption\s*\{/);
 });

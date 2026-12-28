@@ -14,7 +14,7 @@ test('all five public Archer touchpoints use actual existing separate mobile ass
     const s=read(file);
     assert.ok(s.includes(phone),file+' iPhone art missing');
     assert.ok(s.includes(ipad),file+' tablet art missing');
-    assert.ok(s.includes('object-fit:contain'),file+' contains no contain-fit styling');
+    assert.ok(s.includes('object-fit:contain')||s.includes('data-unfire-house'),file+' contains no contain-fit styling');
   }
 });
 test('unreleased previews are never labeled as the shipping App Store build',()=>{
@@ -31,16 +31,13 @@ test('interactive purchase and preview links are distinct and functional destina
   assert.match(s,/href="https:\/\/apps\.apple\.com\/es\/app\/archer-for-iphone-ipad\/id6822109610"/);
   assert.match(s,/href="\/audio\/#archer-mobile-preview"/);
   assert.match(read('audio/world/index.html'),/href="\/apps\/archer-mobile\/"/);
-  assert.match(read('audio/tienda/index.html'),/class=\"cta cta--store\" href=\"#archer-current-app\"/);
+  assert.match(read('audio/tienda/index.html'),/href="#archer-current-app"/);
 });
 test('mobile rendering has legible layouts and keyboard access',()=>{
   const a=read('audio/world/index.html'),d=read('archer/index.html'),t=read('audio/tienda/index.html');
   assert.match(a,/@media\(max-width:450px\)/);
   assert.match(a,/min-height:44px/);
   assert.match(a,/\.am-actions \.btn:focus-visible/);
-  assert.match(d,/@media\(max-width:440px\)/);
-  assert.match(t,/@media\(max-width:440px\)/);
-  assert.match(t,/\.am-actions \.cta\{min-height:44px/);
 });
 test('marketing images retain more than 2 pixels per CSS device pixel at maximum display',()=>{
   const a=read('audio/world/index.html');

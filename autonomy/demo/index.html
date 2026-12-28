@@ -1,29 +1,39 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
+
 <title>Fictional incident review lab | Unfire Autonomy</title>
 <meta name="description" content="An inspectable, deterministic, synthetic-only illustration of human-reviewed operational incident handling. Not generative AI or a customer deployment.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://unfire.technology/autonomy/demo/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root{color-scheme:dark;--bg:#090b0f;--panel:#14171d;--line:#363c45;--fg:#f1f4f7;--muted:#a7b0bd;--aqua:#8be6de}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.63 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif}a{color:var(--aqua)}a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}
+<link rel="stylesheet" href="/assets/deck/shell.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<style>@scope(.own){
+:scope{color-scheme:dark;--bg:#090b0f;--panel:#14171d;--line:#363c45;--fg:#f1f4f7;--muted:#a7b0bd;--aqua:#8be6de}
+*{box-sizing:border-box}:scope{margin:0;background:var(--bg);color:var(--fg);font:16px/1.63 -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif}a{color:var(--aqua)}a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}
 header{border-bottom:1px solid var(--line);padding:20px 0;font-weight:650}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px}
-main{padding:70px 0 85px}.eyebrow{color:var(--aqua);text-transform:uppercase;font-size:.74rem;letter-spacing:.13em}h1{font-size:clamp(2.3rem,6vw,4.3rem);line-height:1.1;letter-spacing:-.035em;margin:18px 0}h2{font-size:1.2rem;margin:0 0 14px}p{color:var(--muted)}.intro{max-width:780px;font-size:1.1rem}
+.own-main{padding:70px 0 85px}.eyebrow{color:var(--aqua);text-transform:uppercase;font-size:.74rem;letter-spacing:.13em}h1{font-size:clamp(2.3rem,6cqw,4.3rem);line-height:1.1;letter-spacing:-.035em;margin:18px 0}h2{font-size:1.2rem;margin:0 0 14px}p{color:var(--muted)}.intro{max-width:780px;font-size:1.1rem}
 .layout{display:grid;grid-template-columns: minmax(260px,.9fr) minmax(320px,1.1fr);gap:22px;margin-top:45px}.panel{padding:25px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.picker{display:flex;flex-direction:column;gap:8px}
 button{width:100%;text-align:left;border:1px solid #39424b;color:var(--fg);padding:13px 15px;border-radius:11px;background:#1b2027;cursor:pointer;font:inherit}button:hover,button[aria-pressed="true"]{border-color:var(--aqua);background:#1a3232}
 .small{font-size:.85rem}.record{background:#0d1115;border:1px solid #344049;padding:19px;border-radius:12px;margin-bottom:15px;word-break:break-word}
 dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;margin:0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
 .value{font-weight:750;color:#d2e6e3}code{background:#0d1115;padding:2px 4px}footer{padding:30px 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:45px 0}}
-</style>
-<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
-</head><body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/ai-systems/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/" aria-current="true">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/" aria-current="true">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
-
+@media(max-width:760px){.layout{grid-template-columns:1fr}.own-main{padding:45px 0}}
+}</style>
+<script src="/assets/deck/first.js"></script>
+</head>
+<body>
+<a class="skip vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/ai-systems/">AI SYSTEMS</a><a href="/autonomy/">AUTONOMY</a><a href="/research/">RESEARCH</a><a href="/bolt/">BOLT</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page tool" id="main" tabindex="-1"><div class="own ">
 <header><div class="wrap"><span>UNFIRE / AUTONOMY</span><a href="/autonomy/">Back to overview</a></div></header>
-<main class="wrap">
+<div class="wrap own-main" role="region" aria-label="Content">
 <div class="eyebrow">Synthetic-only / local demonstration / version 1</div>
 <h1>Incident triage, with explicit human boundaries.</h1>
 <p class="intro">Choose a fictional operational incident and inspect a deterministic classification and decision gate. This page runs locally in your browser. It does not contact external APIs, process customer records, use a live language model or take action in an ERP.</p>
@@ -39,9 +49,16 @@ dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;margin:0}dt{
 <p><strong>Tested offline:</strong> the eight built-in scenarios and an unknown-action check passed developer assertions at publication. These are only controlled software assertions, not an external audit. <a href="evaluator.js">View the evaluator source</a>.</p>
 <p>We can discuss a separate, fixed-scope paid feasibility study once a buyer specifies a real process, responsible owner and authorized budget. <a href="mailto:hello@unfire.technology?subject=Unfire%20Autonomy%20%7C%20Incident%20workflow%20enquiry">Email a non-confidential enquiry</a>.</p>
 </section>
-</main><footer><div class="wrap">© 2026 Unfire · Independent founder-led R&amp;D initiative · No customer endorsement or production claims. <a href="/public-record/">Public record</a></div></footer>
-<script src="evaluator.js"></script>
-<script>
+</div><footer><div class="wrap">© 2026 Unfire · Independent founder-led R&amp;D initiative · No customer endorsement or production claims. <a href="/public-record/">Public record</a></div></footer>
+
+
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
+<script src="evaluator.js"></script><script>
 (function(){
 'use strict';
 var api=window.UnfireTriage;
@@ -60,4 +77,7 @@ function render(index){
 api.cases.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=c.id+' — '+c.description.slice(0,58);b.addEventListener('click',function(){render(i);});choices.append(b);});render(0);
 })();
 </script>
-</body></html>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
+</body>
+</html>

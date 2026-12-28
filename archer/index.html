@@ -1,26 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
-<script id="ufAdaptiveBoot">(function(){
-  try {
-    var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-    var memory=Number(navigator.deviceMemory||0), cores=Number(navigator.hardwareConcurrency||0);
-    var unknown=!memory&&!cores&&Math.min(innerWidth,innerHeight)<400;
-    if(coarse&&((memory>0&&memory<=4)||(cores>0&&cores<=4)||unknown))
-      document.documentElement.classList.add('uf-load-pending');
-    // A network failure must never leave a permanent overlay.
-    setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
-  } catch(e) {}
-})();</script>
-<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261023adaptive1">
-<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261023adaptive1"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
 <title>ARCHER — Audio clipper for Mac, iPhone and iPad · Unfire Audio</title>
 <meta name="description" content="ARCHER is a real-time audio clipper with three controls: Gain, Threshold and Atmosphere. Standalone and Audio Unit on Mac, standalone and AUv3 on iPhone and iPad. Local processing, no account.">
 <link rel="canonical" href="https://unfire.technology/archer/">
-<meta name="theme-color" content="#05070d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ARCHER — Gain. Threshold. Atmosphere.">
 <meta property="og:description" content="A real-time audio clipper for Mac, iPhone and iPad from Unfire Audio.">
@@ -29,191 +15,71 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ARCHER Audio Clipper","operatingSystem":"macOS 12.0 or later, Apple silicon","applicationCategory":"MultimediaApplication","applicationSubCategory":"Music","description":"Real-time audio clipping effect with Gain, Threshold and Atmosphere. Standalone app and Audio Unit effect.","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD"},"downloadUrl":"https://apps.apple.com/app/id6812968924","url":"https://unfire.technology/archer/","publisher":{"@type":"Organization","name":"Unfire","url":"https://unfire.technology"}},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Archer for iPhone & iPad","operatingSystem":"iOS 18.0 or later, iPadOS 18.0 or later","applicationCategory":"MultimediaApplication","applicationSubCategory":"Music","description":"Audio clipper with Gain, Threshold and Atmosphere as a standalone app and an Audio Unit v3 effect.","offers":{"@type":"Offer","price":"1.99","priceCurrency":"USD"},"downloadUrl":"https://apps.apple.com/app/id6822109610","url":"https://unfire.technology/archer/#iphone","publisher":{"@type":"Organization","name":"Unfire","url":"https://unfire.technology"}}]</script>
-<style>
-:root{--night:#05070d;--deep:#0b1020;--ink:#e9edf5;--dim:#8a93a8;--line:#1d2436;--chrome:linear-gradient(180deg,#ffffff 0%,#c9d1de 30%,#6f7a8f 52%,#e6ebf2 70%,#9aa5b8 100%);--ice:#9cc4ff;--disp:Unbounded,system-ui,sans-serif;--body:"Space Grotesk",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}img{display:block;max-width:100%;height:auto}
-.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
-.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* nav */
-.nav{position:absolute;inset:0 0 auto;z-index:5}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
-.nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 12px/1 var(--disp);letter-spacing:.24em}
-.nav .brand img{width:30px;height:30px;border-radius:8px}
-.nav nav{display:flex;gap:28px;font-size:14px}
-.nav nav a{text-decoration:none;color:var(--dim)}.nav nav a:hover{color:var(--ink)}
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-content:center;padding:120px 0 80px;isolation:isolate;
- background:radial-gradient(60% 50% at 50% 58%,#1b2a52 0%,rgba(11,16,32,0) 70%),radial-gradient(120% 80% at 50% 120%,#0b1430 0%,var(--night) 60%)}
-.word{position:absolute;left:50%;top:clamp(70px,9vh,110px);transform:translateX(-50%);z-index:-1;margin:0;white-space:nowrap;
- font:800 clamp(90px,22vw,340px)/.8 var(--disp);letter-spacing:-.04em;opacity:.16;user-select:none}
-.win{position:relative;width:min(980px,100%,calc((100svh - 330px) * 1.41));min-width:min(100%,420px);margin:0 auto;transform:perspective(1800px) rotateX(9deg);transform-origin:50% 100%}
-.win img{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(80,130,255,.45),0 30px 60px -30px #000}
-.win::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:42%;background:linear-gradient(180deg,rgba(156,196,255,.14),transparent);filter:blur(30px);transform:scaleY(.6);transform-origin:top}
-.hero-copy{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:clamp(36px,6vh,72px)}
-.hero h1{margin:0;font:300 clamp(30px,4vw,56px)/1.05 var(--disp);letter-spacing:-.02em;max-width:18ch}
-.hero h1 b{font-weight:800}
-.buy{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;padding:15px 22px;border-radius:14px;min-width:200px;transition:transform .15s ease,background .15s ease}
-.btn small{font:500 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
-.btn span{font-weight:500;font-size:17px}
-.btn.solid{background:var(--chrome);color:#0a0e18}.btn.solid small{opacity:.7}
-.btn.ghost{border:1px solid #33405e;background:rgba(255,255,255,.02)}
-.btn:hover{transform:translateY(-2px)}
-.cap{margin:22px 0 0;font-size:12.5px;color:var(--dim)}
-/* controls */
-.controls{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
-.controls header{display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid var(--line);padding-bottom:28px}
-.controls h2{margin:0;font:800 clamp(34px,5vw,72px)/.95 var(--disp);letter-spacing:-.03em}
-.controls header p{margin:0;max-width:34ch;color:var(--dim)}
-.knobs{display:grid;grid-template-columns:repeat(3,1fr)}
-.knob{padding:44px 36px 10px 0}
-.knob+.knob{padding-left:36px;border-left:1px solid var(--line)}
-.knob .dial{width:96px;height:96px;border-radius:50%;position:relative;margin-bottom:34px;background:conic-gradient(from 225deg,var(--ice) 0 var(--v),#1a2238 var(--v) 75%,transparent 75%);-webkit-mask:radial-gradient(circle,transparent 38px,#000 39px);mask:radial-gradient(circle,transparent 38px,#000 39px)}
-.knob h3{margin:0 0 6px;font:500 13px/1 var(--disp);letter-spacing:.28em}
-.knob .big{font:800 clamp(40px,4.4vw,64px)/1 var(--disp);letter-spacing:-.03em;margin:0 0 18px}
-.knob p{margin:0;color:var(--dim);max-width:30ch}
-/* platforms */
-.plat{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--deep),var(--night) 70%)}
-.plat .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);padding:clamp(80px,10vw,140px) 0}
-.card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,40px);background:rgba(255,255,255,.015)}
-.card .k{font:500 11px/1 var(--disp);letter-spacing:.24em;color:var(--ice);text-transform:uppercase}
-.card h2{font:800 clamp(28px,3.2vw,44px)/1 var(--disp);margin:16px 0 18px;letter-spacing:-.03em}
-.card ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;color:#c4cbda}
-.card li{padding-left:22px;position:relative}.card li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--ice)}
-.card .price{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:22px}
-.card .price b{font:800 34px/1 var(--disp)}.card .price span{font-size:13px;color:var(--dim)}
-.macshot{margin-top:28px}.macshot img{border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.phone{display:grid;grid-template-rows:auto 1fr;gap:26px}
-.phone .shot{justify-self:center;width:min(260px,70vw);border-radius:40px;padding:9px;background:linear-gradient(160deg,#4a5368,#11151f);box-shadow:0 30px 70px -30px rgba(80,130,255,.5)}
-.phone .shot img{border-radius:32px}
-.figcap{font-size:12px;color:var(--dim);margin:10px 0 0;text-align:center}
-/* Distinct unreleased 1.0.3 mobile visual preview; the current App Store version remains described above. */
-.next-mobile{padding:clamp(52px,7vw,104px) 0;background:radial-gradient(ellipse at 79% 60%,#15497650,transparent 55%),#050b16;border-top:1px solid #263e5c}
-.next-mobile .shell{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(22px,5vw,70px);align-items:center;padding:clamp(24px,4vw,48px);border:1px solid #62b8fda3;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 15% 0%,#1c406644,transparent 65%),linear-gradient(137deg,#0b1b30,#050c17 75%);box-shadow:0 28px 60px #0009,inset 0 0 0 1px #97c5e52a}
-.next-mobile .shell:before{content:"";position:absolute;inset:auto -15% -62% 3%;height:75%;border-top:2px solid #3faefd9c;border-radius:50%;transform:rotate(-14deg);box-shadow:0 -4px 27px #2383dc8a;pointer-events:none}
-.next-mobile .copy{position:relative;z-index:1;min-width:0}.next-mobile .k{font:600 11px/1.45 var(--disp);letter-spacing:.14em;color:#9bd7ff;text-transform:uppercase}.next-mobile h2{font:800 clamp(30px,3.5vw,44px)/1.12 var(--disp);letter-spacing:-.03em;margin:14px 0}.next-mobile p{color:#bfcfe4;max-width:460px;margin:12px 0 0;line-height:1.65}.next-mobile .footnote{font-size:11px;line-height:1.6;color:#a4b8d3}
-.next-mobile .buttons{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:23px}.next-mobile .buttons a{display:inline-flex;min-height:44px;align-items:center;padding:11px 22px;border-radius:999px;font:600 14px/1.3 var(--body);text-decoration:none;box-shadow:0 6px 18px #0009}.next-mobile .buttons .blue{background:linear-gradient(#9bd2ff,#3187ed 52%,#235ddd);color:#fff}.next-mobile .buttons .orange{background:linear-gradient(#ffd09d,#ff9a32 52%,#f2730b);color:#1b1109}.next-mobile a:focus-visible{outline:3px solid #d8f4ff;outline-offset:4px}
-.next-mobile .devices{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(13px,2vw,24px);min-width:0;padding:0 0 8px}.next-mobile .devices:after{content:"";position:absolute;inset:auto 3% 0;height:2px;background:linear-gradient(90deg,transparent,#7edaff,transparent);box-shadow:0 0 21px 6px #279ded77;z-index:-1}
-.next-mobile .device{position:relative;display:block;flex:none;overflow:hidden;padding:5px;border:1px solid #a2c6d8;background:linear-gradient(145deg,#acccdf,#172c44 26%,#030916 70%,#9dbbd1);box-shadow:0 24px 40px #000b,0 0 22px #2277be63,inset 0 0 0 2px #071322}
-.next-mobile .device.iphone{width:clamp(105px,14vw,164px);aspect-ratio:640/1317;border-radius:26px}.next-mobile .device.ipad{width:clamp(220px,30vw,380px);aspect-ratio:1280/894;border-radius:19px}.next-mobile .device img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#050c18}.next-mobile .device.iphone img{border-radius:20px}.next-mobile .device.ipad img{border-radius:13px}.next-mobile .device.iphone:before{content:"";position:absolute;z-index:2;top:6px;left:50%;width:32%;height:8px;transform:translateX(-50%);background:#020610;border-radius:0 0 9px 9px}
-@media(max-width:850px){.next-mobile .shell{grid-template-columns:1fr}.next-mobile .devices{margin:16px auto 0;width:100%}}
-@media(max-width:440px){.next-mobile .shell{padding:24px 17px}.next-mobile .device.iphone{width:min(34%,127px)}.next-mobile .device.ipad{width:min(62%,230px)}.next-mobile .buttons a{width:100%;justify-content:center}}
-/* more */
-.more{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
-.more .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.more a{display:block;text-decoration:none;border-top:1px solid #33405e;padding-top:18px}
-.more a b{display:block;font:500 15px/1.3 var(--disp);margin-bottom:6px}
-.more a span{color:var(--dim);font-size:14px}
-.more a:hover b{color:var(--ice)}
-footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--dim);font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-@media (max-width:900px){
- .nav nav a:not(:last-child){display:none}
- .hero-copy{grid-template-columns:1fr}.win{transform:none}
- .knobs{grid-template-columns:1fr}.knob,.knob+.knob{padding:36px 0;border-left:0;border-top:1px solid var(--line)}
- .controls header{flex-direction:column;align-items:start}
- .plat .wrap{grid-template-columns:1fr}.more .wrap{grid-template-columns:1fr 1fr}
-}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-</style>
-<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+<link rel="stylesheet" href="/assets/deck/deck.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/unfire-audio/" data-offset-header><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
-
-<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
-  <div class="uf-load-card">
-    <span class="uf-load-emblem" aria-hidden="true"></span>
-    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
-    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing the experience…</span>
-  </div>
+<a class="skip vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/archer/" aria-current="true">ARCHER</a><a href="/archer/faq/">FAQ</a><a href="/archer/logic-pro/">LOGIC PRO</a><a href="/archer/press/">PRESS</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page" id="main" tabindex="-1"><div class="text">
+<div class="hero" id="top"><div><figure>
+<img src="/assets/products/apps-2026/archer-mac-window-1-1100.webp" width="1100" height="779" alt="ARCHER on macOS: chrome interface with Gain, Threshold and Atmosphere dials and an input-output meter">
+</figure>
+<h1>Clip the peaks. <b>Keep the life.</b></h1>
+<p>Real ARCHER window, cropped from the Mac App Store screenshot.</p>
+<div class="go-row">
+<a href="https://apps.apple.com/app/id6812968924" class="get"><small>Mac App Store</small><p>ARCHER for Mac</p></a>
+<a href="https://apps.apple.com/app/id6822109610" class="key"><small>App Store</small><p>iPhone &amp; iPad</p></a>
+</div></div><div class="sky" data-shape="windows" data-dragon="/assets/deck/img/dragon.webp"><canvas aria-hidden="true"></canvas></div></div>
+<nav class="index" aria-label="On this page"><a href="#three-dials-nothing-else">Three dials. Nothing else.</a><a href="#archer-audio-clipper">ARCHER Audio Clipper</a><a href="#archer-for-iphone-ipad">Archer for iPhone &amp; iPad</a><a href="#archer-mobile">ARCHER Mobile.</a></nav>
+<div class="body"><section class="sec" id="three-dials-nothing-else"><span id="controls"></span>
+<h2>Three dials.<br> Nothing else.</h2>
+<p>ARCHER is a real-time clipper for producers, musicians and mix engineers who would rather listen than scroll through parameters.</p>
+<div class="cards">
+<div class="card"><h3>GAIN</h3><p>Drive.</p><p>Sets the input level before the clipping stage. Push it to decide how hard the signal hits.</p></div>
+<div class="card"><h3>THRESHOLD</h3><p>Ceiling.</p><p>Sets where clipping begins, so you choose exactly how far the peaks are allowed to go.</p></div>
+<div class="card"><h3>ATMOSPHERE</h3><p>Character.</p><p>Shapes the colour of the clipping, from discreet to clearly audible, without extra menus.</p></div>
 </div>
-<header class="nav"><div class="wrap">
-  <a class="brand" href="/audio/"><span class="uf-sub-label">Archer</span></a>
-  <nav aria-label="ARCHER"><a href="#controls">Controls</a><a href="#mac">Mac</a><a href="#iphone">iPhone &amp; iPad</a><a href="/archer/faq/">Help</a></nav>
-</div></header>
-<main>
-  <section class="hero">
-    <p class="word chrome" aria-hidden="true">ARCHER</p>
-    <div class="wrap">
-      <figure class="win" style="margin:0 auto">
-        <img src="/assets/products/apps-2026/archer-mac-window-1-1100.webp" width="1100" height="779" alt="ARCHER on macOS: chrome interface with Gain, Threshold and Atmosphere dials and an input-output meter" fetchpriority="high">
-      </figure>
-      <div class="hero-copy">
-        <div>
-          <h1>Clip the peaks. <b>Keep the life.</b></h1>
-          <p class="cap">Real ARCHER window, cropped from the Mac App Store screenshot.</p>
-        </div>
-        <div class="buy">
-          <a class="btn solid" href="https://apps.apple.com/app/id6812968924"><small>Mac App Store</small><span>ARCHER for Mac</span></a>
-          <a class="btn ghost" href="https://apps.apple.com/app/id6822109610"><small>App Store</small><span>iPhone &amp; iPad</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap controls" id="controls">
-    <header><h2>Three dials.<br><span class="chrome">Nothing else.</span></h2><p>ARCHER is a real-time clipper for producers, musicians and mix engineers who would rather listen than scroll through parameters.</p></header>
-    <div class="knobs">
-      <article class="knob"><div class="dial" style="--v:52%" aria-hidden="true"></div><h3>GAIN</h3><p class="big">Drive.</p><p>Sets the input level before the clipping stage. Push it to decide how hard the signal hits.</p></article>
-      <article class="knob"><div class="dial" style="--v:34%" aria-hidden="true"></div><h3>THRESHOLD</h3><p class="big">Ceiling.</p><p>Sets where clipping begins, so you choose exactly how far the peaks are allowed to go.</p></article>
-      <article class="knob"><div class="dial" style="--v:63%" aria-hidden="true"></div><h3>ATMOSPHERE</h3><p class="big">Character.</p><p>Shapes the colour of the clipping, from discreet to clearly audible, without extra menus.</p></article>
-    </div>
-  </section>
-
-  <section class="plat">
-    <div class="wrap">
-      <article class="card" id="mac">
-        <span class="k">macOS</span>
-        <h2>ARCHER Audio Clipper</h2>
-        <ul><li>Standalone app and Audio Unit effect in compatible hosts</li><li>Input and output metering with the transfer curve</li><li>Local processing, no account required</li><li>macOS 12 or later, Apple silicon (M1 or later)</li></ul>
-        <div class="price"><b>$9.99</b><span>US Mac App Store price. Check your local store.</span></div>
-        <a class="btn solid" href="https://apps.apple.com/app/id6812968924"><small>Mac App Store</small><span>Get ARCHER for Mac</span></a>
-        <figure class="macshot" style="margin:28px 0 0"><img src="/assets/products/apps-2026/archer-mac-window-2-1100.webp" width="1100" height="771" alt="Second ARCHER Mac screenshot showing the three dials with values" loading="lazy"></figure>
-      </article>
-      <article class="card phone" id="iphone">
-        <div>
-          <span class="k">iOS &amp; iPadOS</span>
-          <h2>Archer for iPhone &amp; iPad</h2>
-          <ul><li>Standalone app and Audio Unit v3 effect</li><li>Optional microphone input, starts muted to avoid feedback</li><li>iOS 18 or iPadOS 18 or later</li></ul>
-          <div class="price"><b>$1.99</b><span>US App Store price.</span></div>
-          <a class="btn ghost" href="https://apps.apple.com/app/id6822109610"><small>App Store</small><span>Get Archer for iPhone</span></a>
-        </div>
-        <figure style="margin:0"><div class="shot"><img src="/assets/products/apps-2026/archer-iphone-600.webp" width="600" height="1304" alt="Archer on iPhone: Gain, Threshold and Atmosphere stacked vertically, with the microphone shown muted" loading="lazy"></div><p class="figcap">iPhone capture of the store build (simulator).</p></figure>
-      </article>
-    </div>
-  </section>
-
-  <section class="next-mobile" id="next-preview" aria-labelledby="next-mobile-title"><div class="wrap shell">
-  <div class="copy"><span class="k">Unfire Audio / iPhone &amp; iPad</span><h2 id="next-mobile-title">ARCHER Mobile.</h2>
-    <p>Made for touch. This unreleased development interface brings Gain, Threshold and Color together with a nocturnal blue-and-chrome design.</p>
-    <div class="buttons"><a class="blue" href="/audio/#archer-mobile-preview">Explore the mobile interface ↗</a><a class="orange" href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer">Current iPhone &amp; iPad app ↗</a></div>
-    <p class="footnote">Real cropped iOS simulator previews from an unreleased 1.0.3 build. The iPad image is a real landscape capture of the development build, not a final App Store iPad screenshot. Not the current App Store version.</p>
-  </div>
-  <div class="devices" aria-label="Development previews displayed in distinct iPhone and iPad frames">
-    <span class="device iphone"><img src="/assets/products/archer-mobile-iphone-ui-20261029.webp" width="640" height="1317" alt="ARCHER future iPhone interface preview with Gain, Threshold and Color" loading="lazy" decoding="async"></span>
-    <span class="device ipad"><img src="/assets/products/archer-mobile-ipad-landscape-20261122.webp" width="1280" height="894" alt="ARCHER running on iPad in landscape, with the Gain, Threshold and Color controls" loading="lazy" decoding="async"></span>
-  </div>
-</div></section>
-<section class="more" aria-label="More about ARCHER">
-    <div class="wrap">
-      <a href="/archer/logic-pro/"><b>Using Logic Pro</b><span>The Audio Unit workflow, step by step.</span></a>
-      <a href="/archer/faq/"><b>Help &amp; installation</b><span>Common questions and support.</span></a>
-      <a href="/archer/press/"><b>Press</b><span>Review information and assets.</span></a>
-      <a href="https://www.audiopluginguy.com/news-unfire-has-released-archer-by-unfair-a-compact-clipping-tool-for-producers-and-mix-engineers-for-macos"><b>Coverage</b><span>Featured by Audio Plugin Guy.</span></a>
-    </div>
-  </section>
-</main>
-<footer><div class="wrap">
-  <span>© 2026 Unfire Audio · <a href="mailto:hello@unfire.technology?subject=ARCHER">hello@unfire.technology</a></span>
-  <nav aria-label="Legal"><a href="/audio/">Unfire Audio</a><a href="/apps/">All apps</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Sales Terms</a><a href="/software-license.html">License</a><a href="/refunds.html">Refunds</a></nav>
-</div></footer>
+<span id="mac"></span>
+<p>macOS</p></section>
+<section class="sec" id="archer-audio-clipper"><h2>ARCHER Audio Clipper</h2>
+<ul><li>Standalone app and Audio Unit effect in compatible hosts</li><li>Input and output metering with the transfer curve</li><li>Local processing, no account required</li><li>macOS 12 or later, Apple silicon (M1 or later)</li></ul>
+<p><b>$9.99</b> US Mac App Store price. Check your local store.</p>
+<a href="https://apps.apple.com/app/id6812968924" class="key"><small>Mac App Store</small><p>Get ARCHER for Mac</p></a>
+<figure><img src="/assets/products/apps-2026/archer-mac-window-2-1100.webp" width="1100" height="771" alt="Second ARCHER Mac screenshot showing the three dials with values" loading="lazy"></figure>
+<span id="iphone"></span>
+<p>iOS &amp; iPadOS</p></section>
+<section class="sec" id="archer-for-iphone-ipad"><h2>Archer for iPhone &amp; iPad</h2>
+<ul><li>Standalone app and Audio Unit v3 effect</li><li>Optional microphone input, starts muted to avoid feedback</li><li>iOS 18 or iPadOS 18 or later</li></ul>
+<p><b>$1.99</b> US App Store price.</p>
+<a href="https://apps.apple.com/app/id6822109610" class="key"><small>App Store</small><p>Get Archer for iPhone</p></a>
+<figure><img src="/assets/products/apps-2026/archer-iphone-600.webp" width="600" height="1304" alt="Archer on iPhone: Gain, Threshold and Atmosphere stacked vertically, with the microphone shown muted" loading="lazy"><p>iPhone capture of the store build (simulator).</p></figure>
+<span id="next-preview"></span>
+<p>Unfire Audio / iPhone &amp; iPad</p></section>
+<section class="sec" id="archer-mobile"><h2 id="next-mobile-title">ARCHER Mobile.</h2>
+<p>Made for touch. This unreleased development interface brings Gain, Threshold and Color together with a nocturnal blue-and-chrome design.</p>
+<div class="go-row"><a href="/audio/#archer-mobile-preview" class="key">Explore the mobile interface ↗</a><a href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer" class="key">Current iPhone &amp; iPad app ↗</a></div>
+<p class="small">Real cropped iOS simulator previews from an unreleased 1.0.3 build. The iPad image is a real landscape capture of the development build, not a final App Store iPad screenshot. Not the current App Store version.</p>
+<img src="/assets/products/archer-mobile-iphone-ui-20261029.webp" width="640" height="1317" alt="ARCHER future iPhone interface preview with Gain, Threshold and Color" loading="lazy" decoding="async">
+<img src="/assets/products/archer-mobile-ipad-landscape-20261122.webp" width="1280" height="894" alt="ARCHER running on iPad in landscape, with the Gain, Threshold and Color controls" loading="lazy" decoding="async">
+<div class="go-row">
+<a href="/archer/logic-pro/" class="key"><b>Using Logic Pro</b><p>The Audio Unit workflow, step by step.</p></a>
+<a href="/archer/faq/" class="key"><b>Help &amp; installation</b><p>Common questions and support.</p></a>
+<a href="/archer/press/" class="key"><b>Press</b><p>Review information and assets.</p></a>
+<a href="https://www.audiopluginguy.com/news-unfire-has-released-archer-by-unfair-a-compact-clipping-tool-for-producers-and-mix-engineers-for-macos" class="key"><b>Coverage</b><p>Featured by Audio Plugin Guy.</p></a>
+</div></section><section class="sec"><p class="small">© 2026 Unfire Audio · hello@unfire.technology Unfire Audio All apps Privacy Sales Terms License Refunds</p><p class="small"><a href="mailto:hello@unfire.technology?subject=ARCHER">hello@unfire.technology</a> · <a href="/audio/">Unfire Audio</a> · <a href="/apps/">All apps</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Sales Terms</a> · <a href="/software-license.html">License</a> · <a href="/refunds.html">Refunds</a></p></section></div>
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
+<script src="/assets/deck/atlas.js" defer></script>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
 </body>
 </html>

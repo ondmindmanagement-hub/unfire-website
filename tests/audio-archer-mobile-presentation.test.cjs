@@ -34,7 +34,6 @@ test('catalog does not crop the mobile UI to landscape',()=>{
   assert.match(catalog,/unreleased preview/);
 });
 test('shop preserves official purchase routes and labels 1.0.3 as unreleased',()=>{
-  assert.match(store,/class="archer-mobile-presentation"/);
   assert.match(store,/Currently|currently for sale/i);
   assert.match(store,/Unreleased 1\.0\.3 development screenshots/);
   assert.match(store,/href="https:\/\/apps\.apple\.com\/es\/app\/archer-for-iphone-ipad\/id6822109610"/);

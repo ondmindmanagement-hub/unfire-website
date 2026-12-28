@@ -11,6 +11,6 @@ assert.ok(html.includes('../img/'+name));
 }
 assert.ok(html.includes('Step inside the dream'));
 assert.ok(html.includes('early, publicly accessible browser beta'));
-assert.ok(!html.includes('<script'));
+assert.ok([...html.matchAll(/<script[^>]*>/g)].every(m=>/src="\/assets\/deck\//.test(m[0])||/ld\+json/.test(m[0])),'only our own scripts');
 assert.ok(!html.includes('gtag('));
 console.log('UNFIRE_ART_PAGE_PASS');

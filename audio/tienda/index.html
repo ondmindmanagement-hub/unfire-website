@@ -1,72 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
 <title>Official Store · Unfire Audio</title>
 <meta name="description" content="Play Unfire Audio free and discover ARCHER for Mac, iPhone and iPad, alongside BOLT. Released products are available exclusively through their verified App Store listings.">
 <link rel="canonical" href="https://unfire.technology/audio/tienda/">
-<style>
-:root{color-scheme:dark;--blue:#78bfff;--lime:#b6ff3b;--muted:#a6b5cc;--line:#2a3951}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 52% -10%,#172d50 0,#070b13 52%,#05070b 100%);color:#f2f6ff;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-a{color:inherit}a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}header{max-width:1100px;margin:auto;padding:22px 22px 8px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.22em;font-size:14px}.brand img{width:36px;height:36px;border-radius:50%}nav{display:flex;flex-wrap:wrap;gap:18px;color:#c7d8f6;font-size:13px}nav a{text-decoration:none}nav a:hover{color:#fff}
-main{max-width:1100px;margin:auto;padding:26px 22px 80px}.eyebrow{text-transform:uppercase;letter-spacing:.24em;color:var(--lime);font-size:11px;font-weight:700}h1{font-weight:740;letter-spacing:-.055em;font-size:clamp(40px,7.5vw,80px);line-height:1.04;margin:16px 0 24px;max-width:880px}h2{font-size:clamp(25px,3vw,38px);line-height:1.15;letter-spacing:-.035em;margin:0 0 8px}p{margin:10px 0;color:var(--muted)}.intro{font-size:clamp(16px,2vw,20px);max-width:700px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.cta{min-height:43px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 18px;border-radius:999px;background:#dbeafe;color:#061527;text-decoration:none;font-weight:750;line-height:1.3;font-size:13px;border:1px solid #ecf6ff;transition:transform .16s,background .16s}.cta:hover{transform:translateY(-2px);background:#fff}.cta.secondary{background:transparent;color:#dceeff;border-color:#416a9e}.cta.secondary:hover{background:#193150}.cta.off{background:transparent;border-color:#3c4556;color:#9faabd;cursor:default}
-.hero{padding:38px 0 52px;border-bottom:1px solid var(--line)}.feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:28px;align-items:center}.figure{border:1px solid #3a577d;border-radius:25px;overflow:hidden;min-height:230px;display:grid;place-items:center;background:radial-gradient(ellipse,#244477,#0b1322 65%)}.figure img{max-width:92%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 15px 35px #000b)}
-section{padding:52px 0 8px}.section-lead{max-width:680px;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#151e30,#0a101c 70%);padding:22px;display:flex;flex-direction:column;min-height:265px}.card h3{font-size:24px;letter-spacing:-.035em;line-height:1.12;margin:12px 0}.card p{font-size:13px;flex:1}.pill{font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;max-width:max-content;color:var(--lime)}.pill.soft{color:#85b8f2}.card .actions{margin-top:14px}.card .cta{font-size:12px}.card.card-archer{border-color:#466996}.card.card-bolt{border-color:#3a537e}
-.archer-next{margin-top:20px;border:0;border-radius:0;background:transparent;overflow:visible}.archer-next .archer-next-copy{padding:clamp(20px,4vw,34px)}.archer-next figure{margin:0 0 16px}.archer-next img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;background:transparent}.archer-next figcaption{color:#a3b9d0;font-size:12px;padding:10px 3px}.archer-next p{max-width:770px}.note{border:1px solid #314360;border-radius:16px;padding:18px 20px;margin-top:28px;background:#0b1422;color:#c1cde0;font-size:13px}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 22px 50px;font-size:12px;color:#9fb0c7;max-width:1100px;margin:auto}footer a{color:#bfd6f9}
-.archer-mobile-presentation{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(20px,4vw,40px);align-items:center;overflow:hidden;border:1px solid #6abbfa88;border-radius:27px;margin-top:22px;padding:clamp(23px,3.4vw,40px);background:radial-gradient(ellipse at 89% 75%,#1e6eae47,transparent 60%),linear-gradient(145deg,#0f2038,#050d19 80%);box-shadow:0 28px 60px #0009,inset 0 0 0 1px #6bbffd23}
-.archer-mobile-presentation:before{content:"";position:absolute;pointer-events:none;left:4%;right:-22%;bottom:-45%;height:64%;border-top:2px solid #48b5ff9f;box-shadow:0 -9px 32px #147edd55;border-radius:50%;transform:rotate(-12deg)}
-.archer-mobile-presentation h3{font-size:clamp(29px,3.5vw,43px);letter-spacing:-.035em;line-height:1.12;margin:11px 0 13px;color:#f6f9ff}.archer-mobile-presentation p{max-width:450px;line-height:1.7;color:#bed0e3}.archer-mobile-presentation .am-legal{font-size:11px;color:#a8b9d1;margin-top:17px}
-.archer-mobile-presentation .am-actions{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin:24px 0 0}
-.archer-mobile-presentation .am-actions .cta{min-height:44px;box-shadow:0 7px 20px #0009}
-.archer-mobile-presentation .am-actions .cta--preview{background:linear-gradient(180deg,#9acfff,#4098fd 47%,#1a61d9 60%,#438fff);border-color:#84c9ff;color:#fff}
-.archer-mobile-presentation .am-actions .cta--store{background:linear-gradient(180deg,#ffcb98,#ff9635 48%,#f97804 62%,#ff9d35);border-color:#ffba76;color:#17100b}
-.archer-mobile-presentation .am-devices{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,2vw,25px);min-height:365px;padding-bottom:7px}
-.archer-mobile-presentation .am-devices:after{content:"";position:absolute;inset:auto 5% 0;height:2px;z-index:-1;background:linear-gradient(90deg,transparent,#77d6ffb0,transparent);box-shadow:0 0 19px 6px #1b91ed55}
-.archer-mobile-presentation .am-frame{position:relative;display:block;padding:5px;background:linear-gradient(145deg,#a5cfe6 0%,#1b3451 18%,#050b17 42%,#111f32 72%,#84afcb 100%);border:1px solid #9cc1d3;box-shadow:0 21px 37px #000b,0 0 25px #237dd345,inset 0 0 0 2px #020915;overflow:hidden;flex:none}
-.archer-mobile-presentation .am-frame--iphone{width:clamp(120px,13vw,163px);aspect-ratio:640/1317;height:auto;border-radius:25px}
-.archer-mobile-presentation .am-frame--ipad{width:clamp(240px,28vw,360px);aspect-ratio:1280/894;height:auto;border-radius:19px}
-.archer-mobile-presentation .am-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:inherit;background:#050b17}
-.archer-mobile-presentation .am-frame--iphone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#03050a;width:32%;height:8px;border-radius:0 0 8px 8px;z-index:2}
-@media(max-width:800px){.archer-mobile-presentation{grid-template-columns:1fr}.archer-mobile-presentation .am-devices{min-height:320px}.archer-mobile-presentation .am-frame--iphone{height:auto}.archer-mobile-presentation .am-frame--ipad{height:auto}}
-@media(max-width:440px){.archer-mobile-presentation{padding:22px 16px}.archer-mobile-presentation .am-devices{gap:12px;min-height:270px}.archer-mobile-presentation .am-frame--iphone{width:min(33%,126px);height:auto}.archer-mobile-presentation .am-frame--ipad{width:min(62%,240px);height:auto}.archer-mobile-presentation .am-actions .cta{width:100%}}
-@media(max-width:800px){.feature{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:20px}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.card{min-height:0}.feature{gap:16px}.figure{min-height:180px}.hero{padding-bottom:33px}section{padding-top:35px}h1{margin:12px 0 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
-</style><link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+<link rel="stylesheet" href="/assets/deck/deck.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/unfire-audio/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
-<header>
-<a class="brand" href="../"><img src="../img/logo-unfire-256.webp" width="36" height="36" alt=""><span translate="no">UNFIRE</span></a>
-<nav aria-label="Navigation"><a href="/audio/world/">Free game</a><a href="../catalogo/">Full catalog</a><a href="../compatibilidad/">Compatibility</a><a href="../legal/">Legal information</a></nav>
-</header><main>
-<div class="hero"><span class="eyebrow">A free universe. Optional creative tools.</span><div class="feature"><div>
+<a class="skip vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/audio/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/">TECHNOLOGY</a><a href="/audio/" aria-current="true">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/audio/#portable">PORTABLE SYNTH</a><a href="/audio/#mp3">MP3 PLAYER</a><a href="/audio/tienda/" aria-current="true">SHOP</a><a href="/audio/press/">PRESS</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page" id="main" tabindex="-1"><div class="text">
+<div class="hero" id="top"><div><p class="eye">A free universe. Optional creative tools.</p>
 <h1>Play free.<br>Create your own way.</h1>
-<p class="intro">Explore the world of <span translate="no">Unfire Audio</span> at no cost. Choose only the applications you want to use; purchasing software is not required to play the game.</p>
-<div class="actions"><a class="cta" href="/audio/world/" aria-label="Open the free Unfire Audio game">Play the free game ↗</a><a class="cta secondary" href="#disponibles">View released products ↓</a></div></div>
-<div class="figure"><img src="../img/unfire-case-preview.svg" alt="Unfire Audio case with a blue emblem"></div></div></div>
-<section id="halloween"><span class="eyebrow">Halloween special · Free gift</span><h2>Four free MIDI sequences.</h2><p class="section-lead">An actual gift for everyone: no purchase, registration or giveaway entry required. Use the MIDI sequences in your own tracks before you try ARCHER.</p><div class="actions"><a class="cta secondary" href="../halloween/">Download the free pack ↗</a></div></section>
-<section id="disponibles"><span class="eyebrow">Available on official stores</span><h2>Released software</h2><p class="section-lead">The links below open verified App Store product listings. <strong>Unfire does not process payments on this website.</strong> Check current prices, terms and availability in your country’s App Store.</p>
-<div class="grid">
-<article class="card card-archer"><span class="pill">Paid application · Mac</span><h3><span translate="no">ARCHER</span></h3><p>Clipping and saturation for music production on Mac. Get the currently released edition from its official Mac App Store listing.</p><div class="actions"><a class="cta" href="https://apps.apple.com/es/app/archer-by-unfire/id6812968924" target="_blank" rel="noopener noreferrer">Get ARCHER for Mac ↗</a></div></article>
-<article class="card card-archer" id="archer-current-app"><span class="pill">Paid application · iPhone / iPad</span><h3><span translate="no">ARCHER</span> Mobile</h3><p>The separate edition for iPhone and iPad. Check its current compatibility on the official listing.</p><div class="actions"><a class="cta" href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer">View on the App Store ↗</a></div></article>
-<article class="card card-bolt"><span class="pill">Paid application · Mac</span><h3><span translate="no">BOLT</span></h3><p>Trusted AI Bridge: review and approve proposed AI changes with human oversight. A separate application from the game.</p><div class="actions"><a class="cta" href="https://apps.apple.com/es/app/bolt-trusted-ai-bridge/id6814615903" target="_blank" rel="noopener noreferrer">View BOLT on the Mac App Store ↗</a></div></article>
+<p>Explore the world of Unfire Audio at no cost. Choose only the applications you want to use; purchasing software is not required to play the game.</p>
+<div class="go-row"><a href="/games/y2k-robots/" aria-label="Open the free Unfire Audio game" class="get">Play the free game ↗</a><a href="#disponibles" class="key">View released products ↓</a></div></div><div class="sky" data-shape="wheel" data-dragon="/assets/deck/img/dragon.webp"><canvas aria-hidden="true"></canvas></div></div>
+<nav class="index" aria-label="On this page"><a href="#four-free-midi-sequences">Four free MIDI sequences.</a><a href="#released-software">Released software</a><a href="#the-next-look-of-archer">The next look of ARCHER.</a><a href="#free-application">Free application</a><a href="#next-step-the-game-as-a-free-plugin">Next step: the game as a free plugin</a></nav>
+<div class="body"><section class="sec"><img src="../img/unfire-case-preview.svg" alt="Unfire Audio case with a blue emblem"></section>
+<section class="sec" id="four-free-midi-sequences"><span id="halloween"></span>
+<p class="eye">Halloween special · Free gift</p>
+<h2>Four free MIDI sequences.</h2>
+<p>An actual gift for everyone: no purchase, registration or giveaway entry required. Use the MIDI sequences in your own tracks before you try ARCHER.</p>
+<div class="go-row"><a href="../halloween/" class="key">Download the free pack ↗</a></div></section>
+<section class="sec" id="released-software"><span id="disponibles"></span>
+<p class="eye">Available on official stores</p>
+<h2>Released software</h2>
+<p>The links below open verified App Store product listings. <strong>Unfire does not process payments on this website.</strong> Check current prices, terms and availability in your country’s App Store.</p>
+<div class="cards">
+<div class="card"><p>Paid application · Mac</p><h3>ARCHER</h3><p>Clipping and saturation for music production on Mac. Get the currently released edition from its official Mac App Store listing.</p><div class="go-row"><a href="https://apps.apple.com/es/app/archer-by-unfire/id6812968924" target="_blank" rel="noopener noreferrer" class="key">Get ARCHER for Mac ↗</a></div></div>
+<div id="archer-current-app" class="card"><p>Paid application · iPhone / iPad</p><h3>ARCHER Mobile</h3><p>The separate edition for iPhone and iPad. Check its current compatibility on the official listing.</p><div class="go-row"><a href="https://apps.apple.com/es/app/archer-for-iphone-ipad/id6822109610" target="_blank" rel="noopener noreferrer" class="key">View on the App Store ↗</a></div></div>
+<div class="card"><p>Paid application · Mac</p><h3>BOLT</h3><p>Trusted AI Bridge: review and approve proposed AI changes with human oversight. A separate application from the game.</p><div class="go-row"><a href="https://apps.apple.com/es/app/bolt-trusted-ai-bridge/id6814615903" target="_blank" rel="noopener noreferrer" class="key">View BOLT on the Mac App Store ↗</a></div></div>
 </div></section>
-<section id="archer-nuevo" aria-labelledby="archer-nuevo-titulo"><span class="eyebrow">Upcoming update · Authentic preview</span><div class="archer-next"><div class="archer-next-copy"><h2 id="archer-nuevo-titulo">The next look of ARCHER.</h2><p>A new nocturnal interface with blue highlights, featuring Gain, Threshold and Color with values displayed beneath each control. This is an authentic capture from a local development build.</p><p><strong>ARCHER 1.0.3 has not yet been released on the App Store.</strong> The current Mac, iPhone and iPad releases remain available through the official links above.</p><div class="actions"><a class="cta secondary" href="/archer/#next-preview">View ARCHER presentation ↗</a></div></div><figure><img src="/assets/products/archer-nocturne-app-preview-20261028.webp" alt="Authentic ARCHER preview with blue nocturnal background, moon and three metallic controls: Gain, Threshold and Color" loading="lazy" decoding="async" width="1120" height="743"><figcaption>Authentic local capture from October 28, 2026. The interface shown is not the version currently released on Apple’s stores.</figcaption></figure></div>
-<div class="archer-mobile-presentation" aria-labelledby="archer-mobile-store-title">
-  <div><span class="eyebrow">iPhone &amp; iPad · Separate interface</span><h3 id="archer-mobile-store-title">ARCHER Mobile</h3>
-  <p>Gain, Threshold and Color in a focused development preview, with properly proportioned iPhone and iPad display frames. The iPad image is a real landscape capture of the development build, not a final tablet screenshot.</p>
-  <div class="am-actions"><a class="cta cta--preview" href="/archer/#next-preview">Explore the mobile interface ↗</a><a class="cta cta--store" href="#archer-current-app" title="Jump to the current iPhone and iPad App Store listing above">Current iPhone &amp; iPad app ↑</a></div>
-  <p class="am-legal">Unreleased 1.0.3 development screenshots. The version currently for sale in the App Store may look different.</p></div>
-  <div class="am-devices" aria-label="ARCHER Mobile iPhone and iPad development preview gallery">
-    <span class="am-frame am-frame--iphone"><img src="/assets/products/archer-mobile-iphone-ui-20261029.webp" width="640" height="1317" alt="Authentic ARCHER Mobile iPhone preview with three vertically stacked controls" loading="lazy" decoding="async"></span>
-    <span class="am-frame am-frame--ipad"><img src="/assets/products/archer-mobile-ipad-landscape-20261122.webp" width="1280" height="894" alt="ARCHER running on iPad in landscape, with the Gain, Threshold and Color controls" loading="lazy" decoding="async"></span>
-  </div>
-</div></section>
-<section><span class="eyebrow">Also available</span><h2>Free application</h2><div class="grid"><article class="card"><span class="pill soft">Free · iPhone</span><h3><span translate="no">Power Energy Prices</span></h3><p>Check electricity prices and estimate energy costs using data sources available in each market.</p><div class="actions"><a class="cta secondary" href="https://apps.apple.com/es/app/power-energy-prices/id6815880143" target="_blank" rel="noopener noreferrer">View free application ↗</a></div></article></div></section>
-<section id="futuro"><span class="eyebrow">In development · No sales or reservations</span><h2>Next step: the game as a free plugin</h2><p class="section-lead">A DAW edition of the game is being designed, with possible future connections for transport, MIDI, instruments, effects and robots. <strong>There is no released AU/VST3 download for this edition yet.</strong></p>
-<div class="grid"><article class="card"><span class="pill soft">Coming later · Free</span><h3>Unfire Audio DAW</h3><p>A planned plugin edition of the interactive world. Platform and DAW compatibility will be verified before release.</p><div class="actions"><span class="cta off" aria-label="The game plugin is not available yet">Not available yet</span></div></article>
-<article class="card"><span class="pill soft">Demos · Not available for purchase</span><h3>FX20 and other devices</h3><p>Explore the effects, instruments, robots and game objects in the catalog. Commercial editions still require finished packages and installation testing.</p><div class="actions"><a class="cta secondary" href="../catalogo/">Explore catalog ↗</a></div></article>
-<article class="card"><span class="pill soft">Future architecture</span><h3>Game ↔ DAW</h3><p>The goal is to exchange tempo, transport, MIDI and instrument states without interrupting audio or requiring any purchase to play.</p><div class="actions"><a class="cta secondary" href="../">Enter the universe ↗</a></div></article></div>
-<div class="note">There is no direct checkout, subscription or payment on this page. Purchases are handled exclusively by the linked platforms. No immediate access to prototypes or future deliveries is promised. Applicable seller and tax obligations remain in force.</div></section>
-</main><footer><span translate="no">UNFIRE</span> · Software products and experiences. <a href="../legal/">Terms and legal information</a> · <a href="../compatibilidad/">Compatibility</a> · <a href="/audio/world/">Back to game</a>.</footer></body></html>
+<section class="sec" id="the-next-look-of-archer"><span id="archer-nuevo"></span>
+<p class="eye">Upcoming update · Authentic preview</p>
+<h2 id="archer-nuevo-titulo">The next look of ARCHER.</h2>
+<p>A new nocturnal interface with blue highlights, featuring Gain, Threshold and Color with values displayed beneath each control. This is an authentic capture from a local development build.</p>
+<p><strong>ARCHER 1.0.3 has not yet been released on the App Store.</strong> The current Mac, iPhone and iPad releases remain available through the official links above.</p>
+<div class="go-row"><a href="/archer/#next-preview" class="key">View ARCHER presentation ↗</a></div>
+<figure><img src="/assets/products/archer-nocturne-app-preview-20261028.webp" alt="Authentic ARCHER preview with blue nocturnal background, moon and three metallic controls: Gain, Threshold and Color" loading="lazy" decoding="async" width="1120" height="743"><figcaption>Authentic local capture from October 28, 2026. The interface shown is not the version currently released on Apple’s stores.</figcaption></figure>
+<p class="eye">iPhone &amp; iPad · Separate interface</p>
+<h3 id="archer-mobile-store-title">ARCHER Mobile</h3>
+<p>Gain, Threshold and Color in a focused development preview, with properly proportioned iPhone and iPad display frames. The iPad image is a real landscape capture of the development build, not a final tablet screenshot.</p>
+<div class="go-row"><a href="/archer/#next-preview" class="key">Explore the mobile interface ↗</a><a href="#archer-current-app" title="Jump to the current iPhone and iPad App Store listing above" class="key">Current iPhone &amp; iPad app ↑</a></div>
+<p class="small">Unreleased 1.0.3 development screenshots. The version currently for sale in the App Store may look different.</p>
+<img src="/assets/products/archer-mobile-iphone-ui-20261029.webp" width="640" height="1317" alt="Authentic ARCHER Mobile iPhone preview with three vertically stacked controls" loading="lazy" decoding="async">
+<img src="/assets/products/archer-mobile-ipad-landscape-20261122.webp" width="1280" height="894" alt="ARCHER running on iPad in landscape, with the Gain, Threshold and Color controls" loading="lazy" decoding="async"></section>
+<section class="sec" id="free-application"><p class="eye">Also available</p>
+<h2>Free application</h2>
+<p>Free · iPhone</p>
+<h3>Power Energy Prices</h3>
+<p>Check electricity prices and estimate energy costs using data sources available in each market.</p>
+<div class="go-row"><a href="https://apps.apple.com/es/app/power-energy-prices/id6815880143" target="_blank" rel="noopener noreferrer" class="key">View free application ↗</a></div></section>
+<section class="sec" id="next-step-the-game-as-a-free-plugin"><span id="futuro"></span>
+<p class="eye">In development · No sales or reservations</p>
+<h2>Next step: the game as a free plugin</h2>
+<p>A DAW edition of the game is being designed, with possible future connections for transport, MIDI, instruments, effects and robots. <strong>There is no released AU/VST3 download for this edition yet.</strong></p>
+<div class="cards"><div class="card"><p>Coming later · Free</p><h3>Unfire Audio DAW</h3><p>A planned plugin edition of the interactive world. Platform and DAW compatibility will be verified before release.</p><p>Not available yet</p></div>
+
+<div class="card"><p>Future architecture</p><h3>Game ↔ DAW</h3><p>The goal is to exchange tempo, transport, MIDI and instrument states without interrupting audio or requiring any purchase to play.</p><div class="go-row"><a href="../" class="key">Enter the universe ↗</a></div></div></div>
+<p class="small">There is no direct checkout, subscription or payment on this page. Purchases are handled exclusively by the linked platforms. No immediate access to prototypes or future deliveries is promised. Applicable seller and tax obligations remain in force.</p></section><section class="sec"><p class="small">UNFIRE · Software products and experiences. Terms and legal information · Compatibility · Back to game .</p><p class="small"><a href="../legal/">Terms and legal information</a> · <a href="../compatibilidad/">Compatibility</a></p></section></div>
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/audio/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
+<script src="/assets/deck/atlas.js" defer></script>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
+</body>
+</html>

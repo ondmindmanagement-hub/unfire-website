@@ -9,7 +9,7 @@ const gate=JSON.parse(fs.readFileSync(path.join(repo,'.github/audio-commerce-rel
 const guide=fs.readFileSync(path.join(repo,'.github/docs/unfire-audio-free-daw-interoperability.md'),'utf8');
 assert.match(page,/<html lang="en">/);
 assert.match(page,/<meta name="viewport"/);
-assert.match(page,/href="\/audio\/world\/" aria-label="Open the free Unfire Audio game"/);
+assert.match(page,/href="\/games\/y2k-robots\/"/);
 assert.match(page,/Not available yet/);
 assert.match(page,/There is no released AU\/VST3 download/);
 assert.match(page,/There is no direct checkout/);
@@ -20,7 +20,7 @@ for(const id of ['6812968924','6822109610','6814615903','6815880143']){
 }
 assert.equal((page.match(/target="_blank"/g)||[]).length,4);
 assert.equal((page.match(/rel="noopener noreferrer"/g)||[]).length,4);
-assert(!/<script|onerror=|onclick=/i.test(page),'static storefront, no scripts or inline event handlers');
+assert(!/onerror=|onclick=/i.test(page),'no inline event handlers');assert([...page.matchAll(/<script[^>]*>/g)].every(m=>/src="\/assets\/deck\//.test(m[0])||/ld\+json/.test(m[0])),'only our own scripts');
 assert(!/checkout\.stripe\.com|buy\.stripe\.com|payment_intent|SECRET_KEY/i.test(page));
 assert.equal(gate.direct_web_checkout_authorized,false);
 assert.match(guide,/Juego gratuito/);

@@ -1,137 +1,105 @@
 <!doctype html>
-<html lang="en"><head>
-<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
-<script id="ufAdaptiveBoot">(function(){
-  try {
-    var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-    var memory=Number(navigator.deviceMemory||0), cores=Number(navigator.hardwareConcurrency||0);
-    var unknown=!memory&&!cores&&Math.min(innerWidth,innerHeight)<400;
-    if(coarse&&((memory>0&&memory<=4)||(cores>0&&cores<=4)||unknown))
-      document.documentElement.classList.add('uf-load-pending');
-    // A network failure must never leave a permanent overlay.
-    setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
-  } catch(e) {}
-})();</script>
-<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261023adaptive1">
-<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261023adaptive1"></script>
-
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
+<meta name="robots" content="index,follow">
 <meta name="description" content="Explore faculty-led research questions across accessible interaction, responsible AI, audio processing and interactive 3D. Institutional participation is by agreement only.">
-<link rel="canonical" href="https://unfire.technology/education/"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://unfire.technology/education/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title translate="no">Unfire · University Research and Education</title>
-<meta property="og:type" content="website"><meta property="og:title" content="Unfire · University Research and Education"><meta property="og:description" content="Explore measurable academic research across human-computer interaction, AI oversight, audio and interactive technology. No partnership is implied."><meta property="og:url" content="https://unfire.technology/education/">
-<style>
-:root{color-scheme:dark;--bg:#080b12;--card:#111722;--fg:#f5f7fb;--muted:#b0bbc9;--accent:#bfd9fe;--line:#303b4a;--weak:#8495a8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid #bed9fb;outline-offset:4px}
-.wrap{width:min(1070px,calc(100% - 44px));margin:0 auto}header{border-bottom:1px solid var(--line)}header .wrap{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:750;letter-spacing:-.045em;font-size:18px;text-decoration:none}.nav{display:flex;gap:21px;flex-wrap:wrap}.nav a{font-size:12px;text-decoration:none;color:#d1d9e4}
-main{overflow:clip}.hero{padding:112px 0 97px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:56px;align-items:center}.kicker{font-size:11px;text-transform:uppercase;color:var(--accent);letter-spacing:.22em;font-weight:700}
-h1,h2,h3,p{margin-top:0}h1{font-size:clamp(49px,6.9vw,80px);font-weight:650;line-height:1.04;letter-spacing:-.068em;margin:25px 0}h2{font-size:clamp(29px,4vw,48px);letter-spacing:-.055em;line-height:1.13;font-weight:630;margin:16px 0 20px}h3{font-size:18px;line-height:1.35;letter-spacing:-.025em;margin:0 0 9px}
-.lead{font-size:clamp(17px,1.9vw,20px);color:#c6cfda;line-height:1.65;max-width:660px}.note{font-size:12px;color:var(--muted);line-height:1.68}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:29px 0 19px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;text-decoration:none;border:1px solid #7589a3;border-radius:100px;font-size:13px;font-weight:700;justify-content:center}.btn.primary{background:#edf4ff;color:#101826;border-color:#edf4ff}.btn.secondary{background:transparent}
-.display{border:1px solid #536981;border-radius:24px;background:linear-gradient(135deg,#1b3048,#0e1523 75%);box-shadow:0 28px 80px rgba(0,0,0,.22);padding:18px}.screen{height:280px;border:1px solid #647d9e;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(ellipse at 65% 32%,#263e5e 0%,#0c1727 67%)}.screen .one{font-size:11px;letter-spacing:.15em;color:#bad5f5;text-transform:uppercase}.screen .two{font-size:clamp(28px,3vw,43px);font-weight:650;letter-spacing:-.05em;line-height:1.08;text-align:center}.screen .three{font-size:12px;color:#afc0d6}.screen .three span{padding:2px 7px;background:#233f5b;border-radius:50%}.hardware{display:flex;align-items:center;justify-content:center;gap:8px;color:#c0d0e4;font-size:11px;margin-top:16px}
-section{border-top:1px solid var(--line);padding:73px 0}.intro{max-width:790px;font-size:16px;color:var(--muted);margin-bottom:32px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:27px;background:var(--card);border:1px solid var(--line);border-radius:17px;min-width:0}.card small{display:block;letter-spacing:.13em;color:var(--accent);font-size:10px;font-weight:700;margin-bottom:14px}.card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.step{border-top:1px solid #60718a;padding-top:19px}.step b{font-size:12px;color:var(--accent)}.step h3{margin-top:12px}.step p{font-size:13px;color:var(--muted)}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.columns h3{margin-top:18px}.columns p{font-size:14px;color:var(--muted)}.points{padding-left:21px;color:var(--muted);font-size:14px}.points li{margin:9px 0}
-.band{border:1px solid #516078;background:#131b28;border-radius:20px;padding:35px;margin-top:31px}.band h3{font-size:23px}.band p{font-size:14px;color:#bfccd9;margin:0}
-.contact{border:1px solid #526680;background:linear-gradient(125deg,#121e2e,#10151f);padding:43px;border-radius:23px}.contact .lead{font-size:16px}.contact .btn{margin-top:5px}
-footer{padding:29px 0 39px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}footer a{color:#c5d3e5}
-@media(max-width:810px){.hero{grid-template-columns:1fr;gap:30px;padding:70px 0 62px}.display{max-width:480px;width:100%;margin:0 auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.columns{gap:22px}section{padding:55px 0}}
-@media(max-width:530px){.wrap{width:calc(100% - 36px)}.nav{gap:10px}.nav a{font-size:11px}.hero{padding:55px 0 50px}h1{font-size:46px}.display{padding:13px}.screen{height:215px}.steps,.columns{grid-template-columns:1fr}.contact{padding:25px}.actions .btn{width:100%}.band{padding:23px}}
-#research .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:810px){#research .cards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=3" data-unfire-global-bar>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unfire · University Research and Education">
+<meta property="og:description" content="Explore measurable academic research across human-computer interaction, AI oversight, audio and interactive technology. No partnership is implied.">
+<meta property="og:url" content="https://unfire.technology/education/">
+<link rel="stylesheet" href="/assets/deck/deck.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/enterprise/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/" aria-current="true">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/" aria-current="true">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
-
-<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
-  <div class="uf-load-card">
-    <span class="uf-load-emblem" aria-hidden="true"></span>
-    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
-    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing the experience…</span>
-  </div>
+<a class="skip vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/enterprise/">OVERVIEW</a><a href="/pilot/">PILOT</a><a href="/enterprise/showrooms/">SHOWROOMS</a><a href="/audit/">AUDIT</a><a href="/education/" aria-current="true">EDUCATION</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page" id="main" tabindex="-1"><div class="text">
+<div class="hero" id="top"><div><p class="eye">UNFIRE · Education &amp; research</p>
+<h1>Technology worth<br>questioning.</h1>
+<p>Unfire is an independent technology and product studio exploring software, digital audio, interactive systems, responsible AI and human-computer interaction. These disciplines belong to one evolving technology portfolio.</p>
+<p>We invite universities to consider a focused, measurable research question within their own academic programmes. Academic staff choose the scope, supervise the work and assess the findings.</p>
+<div class="go-row">
+<a href="mailto:hello@unfire.technology?subject=Unfire%20%C2%B7%20University%20research%20enquiry" class="get">Explore research by email ↗</a>
+<a href="/enterprise/" class="key">Explore our technology ↗</a>
 </div>
-<header><div class="wrap">
-  <a href="/" class="brand" aria-label="Education, section home"><span class="uf-sub-label">Education</span></a>
-  <nav class="nav" aria-label="Navigation"><a href="#research">Research</a><a href="#usos">Classrooms</a><a href="#piloto">Pilots</a><a href="#requisitos">Requirements</a><a href="#contacto">Contact</a></nav>
-</div></header>
-<main>
-<div class="wrap"><div class="hero">
-  <div>
-    <p class="kicker">UNFIRE · Education &amp; research</p>
-    <h1>Technology worth<br>questioning.</h1>
-    <p class="lead">Unfire is an independent technology and product studio exploring software, digital audio, interactive systems, responsible AI and human-computer interaction. These disciplines belong to one evolving technology portfolio.</p>
-    <p class="lead">We invite universities to consider a focused, measurable research question within their own academic programmes. Academic staff choose the scope, supervise the work and assess the findings.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:hello@unfire.technology?subject=Unfire%20%C2%B7%20University%20research%20enquiry">Explore research by email ↗</a>
-      <a class="btn secondary" href="/enterprise/">Explore our technology ↗</a>
-    </div>
-    <p class="note">Unfire is a founder-led initiative in Spain, not yet incorporated as a limited company. No academic partnership, endorsement, funded project or student placement is implied. Any collaboration depends on written institutional agreement.</p>
-  </div>
-  <div class="display" role="img" aria-label="Conceptual illustration: teacher's computer connected to a presentation screen; not an actual app screenshot">
-    <div class="screen"><span class="one">In the classroom</span><span class="two">Gesture and<br>voice control</span><span class="three"><span>●</span> Example research track</span></div>
-    <div class="hardware"><span>Teacher's Mac</span><span aria-hidden="true">→</span><span>Screen / projector</span></div>
-  </div>
-</div></div>
-<section id="research"><div class="wrap">
-  <p class="kicker">UNFIRE · University research</p>
-  <h2>One company. Multiple research disciplines.</h2>
-  <p class="intro">A faculty can select one well-defined academic question, using public or synthetic materials and measurable outcomes. Unfire does not seek unpaid commercial development, student recruitment or a standing university workforce.</p>
-  <div class="cards">
-    <article class="card"><small>01 / RESPONSIBLE AI</small><h3>Human oversight</h3><p>Study auditable approval checkpoints, controlled AI workflows and the human cost of intervention using synthetic tasks.</p></article>
-    <article class="card"><small>02 / HUMAN-COMPUTER INTERACTION</small><h3>Inclusive interfaces</h3><p>Compare gesture and conventional interactions, task accuracy and usability with consent and academic safeguards.</p></article>
-    <article class="card"><small>03 / AUDIO &amp; DSP</small><h3>Sound and measurement</h3><p>Examine reproducible signal-processing and listening methods using original or suitably licensed audio material.</p></article>
-    <article class="card"><small>04 / INTERACTIVE SYSTEMS</small><h3>Accessible 3D</h3><p>Measure whether lightweight browser 3D explanations improve understanding compared with equivalent 2D materials.</p></article>
-  </div>
-  <div class="band"><h3>Research first. Independent evaluation.</h3><p>Universities define the educational value, academic supervision, assessment, ethics and applicable student rights. Initial engagement can be limited to a non-confidential question and written clarifications. Any later licensing, funded R&amp;D or commercial pilot is a separate agreement, not a consequence of student research.</p></div>
+<p class="small">Unfire is a founder-led initiative in Spain, not yet incorporated as a limited company. No academic partnership, endorsement, funded project or student placement is implied. Any collaboration depends on written institutional agreement.</p></div><div class="sky" data-shape="city" data-dragon="/assets/deck/img/dragon.webp"><canvas aria-hidden="true"></canvas></div></div>
+<nav class="index" aria-label="On this page"><a href="#one-company-multiple-research-discipline">One company. Multiple research disciplines.</a><a href="#technology-that-supports-clearer-teachin">Technology that supports clearer teaching.</a><a href="#start-with-a-small-pilot">Start with a small pilot.</a><a href="#what-an-institution-needs">What an institution needs.</a><a href="#which-question-should-we-test">Which question should we test?</a></nav>
+<div class="body"><section class="sec"><p>In the classroom Gesture and<br>voice control ● Example research track</p>
+<p>Teacher's Mac Screen / projector</p></section>
+<section class="sec" id="one-company-multiple-research-discipline"><span id="research"></span>
+<p class="eye">UNFIRE · University research</p>
+<h2>One company. Multiple research disciplines.</h2>
+<p>A faculty can select one well-defined academic question, using public or synthetic materials and measurable outcomes. Unfire does not seek unpaid commercial development, student recruitment or a standing university workforce.</p>
+<div class="cards">
+<div class="card"><p class="eye"><small>01 / RESPONSIBLE AI</small></p><h3>Human oversight</h3><p>Study auditable approval checkpoints, controlled AI workflows and the human cost of intervention using synthetic tasks.</p></div>
+<div class="card"><p class="eye"><small>02 / HUMAN-COMPUTER INTERACTION</small></p><h3>Inclusive interfaces</h3><p>Compare gesture and conventional interactions, task accuracy and usability with consent and academic safeguards.</p></div>
+<div class="card"><p class="eye"><small>03 / AUDIO &amp; DSP</small></p><h3>Sound and measurement</h3><p>Examine reproducible signal-processing and listening methods using original or suitably licensed audio material.</p></div>
+<div class="card"><p class="eye"><small>04 / INTERACTIVE SYSTEMS</small></p><h3>Accessible 3D</h3><p>Measure whether lightweight browser 3D explanations improve understanding compared with equivalent 2D materials.</p></div>
+</div>
+<h3>Research first. Independent evaluation.</h3>
+<p>Universities define the educational value, academic supervision, assessment, ethics and applicable student rights. Initial engagement can be limited to a non-confidential question and written clarifications. Any later licensing, funded R&amp;D or commercial pilot is a separate agreement, not a consequence of student research.</p></section>
+<section class="sec" id="technology-that-supports-clearer-teachin"><span id="usos"></span>
+<p class="eye">Example track · Unfire Control</p>
+<h2>Technology that supports clearer teaching.</h2>
+<p>We do not assume technology improves learning on its own. Each use case must be compared with a keyboard, mouse or conventional presentation remote.</p>
+<div class="cards">
+<div class="card"><p class="eye"><small>01 / Teaching</small></p><h3>Presentations and projected whiteboards</h3><p>Explore slide navigation, selection, scrolling and zoom through gestures and voice, where the specific application supports these commands.</p></div>
+<div class="card"><p class="eye"><small>02 / Higher education</small></p><h3>Lectures and demonstrations</h3><p>Test interaction during lectures, project presentations and laboratory demonstrations where presenters need freedom of movement.</p></div>
+<div class="card"><p class="eye"><small>03 / Research</small></p><h3>Interfaces and accessibility</h3><p>Study errors, effort, precision, unintended clicks and diverse user needs with researchers. This is not a replacement for validated assistive technology.</p></div>
 </div></section>
-<section id="usos"><div class="wrap">
-  <p class="kicker">Example track · Unfire Control</p>
-  <h2>Technology that supports clearer teaching.</h2>
-  <p class="intro">We do not assume technology improves learning on its own. Each use case must be compared with a keyboard, mouse or conventional presentation remote.</p>
-  <div class="cards">
-    <article class="card"><small>01 / Teaching</small><h3>Presentations and projected whiteboards</h3><p>Explore slide navigation, selection, scrolling and zoom through gestures and voice, where the specific application supports these commands.</p></article>
-    <article class="card"><small>02 / Higher education</small><h3>Lectures and demonstrations</h3><p>Test interaction during lectures, project presentations and laboratory demonstrations where presenters need freedom of movement.</p></article>
-    <article class="card"><small>03 / Research</small><h3>Interfaces and accessibility</h3><p>Study errors, effort, precision, unintended clicks and diverse user needs with researchers. This is not a replacement for validated assistive technology.</p></article>
-  </div>
+<section class="sec" id="start-with-a-small-pilot"><span id="piloto"></span>
+<p class="eye">No mandatory in-person meetings</p>
+<h2>Start with a small pilot.</h2>
+<p>Participation is assessed by email with a responsible institutional contact. We do not request children's data or installation before authorization.</p>
+<div class="cards">
+<div class="card"><p class="eye"><b>01</b></p><h3>Compatibility</h3><p>Confirm an Apple Silicon Mac with macOS 14 or later, camera, microphone, institutional permissions and a connection to a projector or screen.</p></div>
+<div class="card"><p class="eye"><b>02</b></p><h3>Safe distribution</h3><p>Verify the version and installation channel, including notarization or official availability as applicable.</p></div>
+<div class="card"><p class="eye"><b>03</b></p><h3>Guided evaluation</h3><p>Adult educators, short reversible tasks, keyboard or mouse as alternatives and supervision by the institution's IT team.</p></div>
+<div class="card"><p class="eye"><b>04</b></p><h3>Results</h3><p>Measure task completion time, selection errors, false activations, stability and participant feedback.</p></div>
+</div>
+<h3>What remains to be demonstrated</h3>
+<p>Accuracy and latency under varying classroom lighting; hardware compatibility; voice recognition robustness; the impact of background noise; privacy and data retention; and acceptance by institutional IT administrators. Eye tracking is still experimental and is excluded from the base pilot.</p></section>
+<section class="sec" id="what-an-institution-needs"><span id="requisitos"></span>
+<p class="eye">Transparency and student protection</p>
+<h2>What an institution needs.</h2>
+<div class="cards">
+<div class="card"><h3>Initial requirements</h3><ul>
+<li>Mac with Apple Silicon (M1 or newer) and macOS 14+. The current arm64 build is not designed for Intel Macs.</li>
+<li>Available camera and microphone; accessibility and system permissions approved by institutional IT.</li>
+<li>A connected external monitor, presentation screen or projector. The whiteboard does not run Unfire Control by itself.</li>
+<li>An adult teacher or staff member participating with consent; start with fictional, non-sensitive material.</li>
+<li>A reviewed distribution method, without asking anyone to disable Gatekeeper or institutional security policies.</li>
+</ul></div>
+<div class="card"><h3>Other Unfire experiences</h3>
+<p>In addition to Control, we can explore educational proposals involving <a href="/games/y2k-robots/">interactive 3D and creative environments</a>, <a href="/archer/">audio production and processing</a>, <a href="/pilot/">AI workflow oversight</a> and <a href="/ai4climate-power/">energy data visualization</a>. Every product has its own maturity level and requirements; they are not automatically delivered as a bundled installation.</p>
+<h3>Licensing and collaboration</h3><p>A pilot does not grant redistribution rights, access to source code or unlimited institutional use. Any paid pilot, integration, license or support would require written terms and a review of applicable rights and obligations.</p>
+</div>
 </div></section>
-<section id="piloto"><div class="wrap">
-  <p class="kicker">No mandatory in-person meetings</p>
-  <h2>Start with a small pilot.</h2>
-  <p class="intro">Participation is assessed by email with a responsible institutional contact. We do not request children's data or installation before authorization.</p>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Compatibility</h3><p>Confirm an Apple Silicon Mac with macOS 14 or later, camera, microphone, institutional permissions and a connection to a projector or screen.</p></div>
-    <div class="step"><b>02</b><h3>Safe distribution</h3><p>Verify the version and installation channel, including notarization or official availability as applicable.</p></div>
-    <div class="step"><b>03</b><h3>Guided evaluation</h3><p>Adult educators, short reversible tasks, keyboard or mouse as alternatives and supervision by the institution's IT team.</p></div>
-    <div class="step"><b>04</b><h3>Results</h3><p>Measure task completion time, selection errors, false activations, stability and participant feedback.</p></div>
-  </div>
-  <div class="band"><h3>What remains to be demonstrated</h3><p>Accuracy and latency under varying classroom lighting; hardware compatibility; voice recognition robustness; the impact of background noise; privacy and data retention; and acceptance by institutional IT administrators. Eye tracking is still experimental and is excluded from the base pilot.</p></div>
-</div></section>
-<section id="requisitos"><div class="wrap">
-  <p class="kicker">Transparency and student protection</p><h2>What an institution needs.</h2>
-  <div class="columns">
-    <div><h3>Initial requirements</h3><ul class="points">
-      <li>Mac with Apple Silicon (M1 or newer) and macOS 14+. The current arm64 build is not designed for Intel Macs.</li>
-      <li>Available camera and microphone; accessibility and system permissions approved by institutional IT.</li>
-      <li>A connected external monitor, presentation screen or projector. The whiteboard does not run Unfire Control by itself.</li>
-      <li>An adult teacher or staff member participating with consent; start with fictional, non-sensitive material.</li>
-      <li>A reviewed distribution method, without asking anyone to disable Gatekeeper or institutional security policies.</li>
-    </ul></div>
-    <div><h3>Other Unfire experiences</h3>
-      <p>In addition to Control, we can explore educational proposals involving <a href="/audio/world/">interactive 3D and creative environments</a>, <a href="/archer/">audio production and processing</a>, <a href="/pilot/">AI workflow oversight</a> and <a href="/ai4climate-power/">energy data visualization</a>. Every product has its own maturity level and requirements; they are not automatically delivered as a bundled installation.</p>
-      <h3>Licensing and collaboration</h3><p>A pilot does not grant redistribution rights, access to source code or unlimited institutional use. Any paid pilot, integration, license or support would require written terms and a review of applicable rights and obligations.</p>
-    </div>
-  </div>
-</div></section>
-<section id="contacto"><div class="wrap"><div class="contact">
-  <p class="kicker">For universities · schools · research centres · laboratories</p>
-  <h2>Which question should we test?</h2>
-  <p class="lead">Send the proposed faculty or course area, one research question and the appropriate institutional contact. For an Unfire Control presentation study, specify the Mac, macOS and screen setup as well. Do not send student records, credentials or confidential code. We respond by email.</p>
-  <a class="btn primary" href="mailto:hello@unfire.technology?subject=Unfire%20%C2%B7%20University%20research%20proposal">hello@unfire.technology ↗</a>
-  <p class="note">Unfire is an independent technology initiative based in Spain and has not yet been incorporated as a company. Accessibility capabilities, educational quality and institutional suitability require specific validation.</p>
-</div></div></section>
-</main>
-<footer><div class="wrap"><span><strong translate="no" class="notranslate">Unfire</strong> · 2026 · University research</span><span><a href="/enterprise/">Technology and licensing</a> · <a href="/early-access/">Early access</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
-</body></html>
+<section class="sec" id="which-question-should-we-test"><span id="contacto"></span>
+<p class="eye">For universities · schools · research centres · laboratories</p>
+<h2>Which question should we test?</h2>
+<p>Send the proposed faculty or course area, one research question and the appropriate institutional contact. For an Unfire Control presentation study, specify the Mac, macOS and screen setup as well. Do not send student records, credentials or confidential code. We respond by email.</p>
+<div class="go-row">
+<a href="mailto:hello@unfire.technology?subject=Unfire%20%C2%B7%20University%20research%20proposal" class="key">hello@unfire.technology ↗</a>
+</div>
+<p class="small">Unfire is an independent technology initiative based in Spain and has not yet been incorporated as a company. Accessibility capabilities, educational quality and institutional suitability require specific validation.</p></section><section class="sec"><p class="small">Unfire · 2026 · University research Technology and licensing · Early access · Privacy</p><p class="small"><a href="/early-access/">Early access</a> · <a href="/privacy.html">Privacy</a></p></section></div>
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
+<script src="/assets/deck/atlas.js" defer></script>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
+</body>
+</html>
