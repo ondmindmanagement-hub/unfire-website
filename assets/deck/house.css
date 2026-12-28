@@ -17,3 +17,4 @@
 html:not(.on) .page{padding:0 24px}
 .embed .bar,.embed .foot,.on.embed .bay{display:none!important}.on.embed .case{display:block;padding:0;background:#000}.on.embed .glass{height:100%;grid-template-rows:minmax(0,1fr)!important;border-radius:0;box-shadow:none}
 .text .hero img{max-height:min(190px,22vh);margin:0 0 18px}.text .key small,.text .get small{margin-right:8px;color:var(--dim)}.text table{overflow-wrap:normal}.text td{overflow-wrap:break-word}
+.skip:focus{position:fixed;left:14px;top:14px;z-index:60;width:auto;height:auto;clip-path:none;padding:12px 18px;border-radius:12px;background:#05080a;color:#fff;font-weight:700}

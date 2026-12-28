@@ -16,7 +16,7 @@ test("game site is honest and not indexable before game owner approves",()=>{
   assert.ok(!/href="https:\/\/store\.steampowered\.com/.test(html));
   assert.ok(!/href="https:\/\/apps\.apple\.com/.test(html));
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
-  assert.match(html,/<a class="vh" href="#main">Skip to content<\/a>/);
+  assert.match(html,/<a class="skip vh" href="#main">Skip to content<\/a>/);
 });
 test("authentic beta captures, no generated artwork or wrong-platform claims",()=>{
   const pics=[...html.matchAll(/<img\s+[^>]*src="([^"]+)"/g)].map(x=>x[1]);
