@@ -24,7 +24,7 @@ test("both browser routes are linked with clear modes",()=>{
   assert.ok(studio.includes('name="robots" content="noindex,nofollow"'),"Experimental page must remain noindex");
 });
 test("studio assets are relative, private and deployed with same origin",()=>{
-  for(const asset of ["./engine.js","./audio.js","./app.js","./style.css"])
+  for(const asset of ["./engine.js","./audio.js","./app.js"])
     assert.ok(studio.includes(asset),"Missing studio asset "+asset);
   for(const src of [model,audio,app]){
     assert.ok(!/\bfetch\s*\(|\bXMLHttpRequest\s*\(|\bWebSocket\s*\(|\bnavigator\.sendBeacon\s*\(/.test(src),"Unexpected network code");

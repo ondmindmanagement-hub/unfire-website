@@ -1,0 +1,1 @@
+try{if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed');document.documentElement.classList.add('on','house');if(sessionStorage.getItem('unfire-travel'))document.documentElement.classList.add('arriving')}catch(e){}

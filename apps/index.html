@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
 <script id="ufAdaptiveBoot">(function(){
   try {
     var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
@@ -13,65 +16,433 @@
     setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
   } catch(e) {}
 })();</script>
-<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261023adaptive1">
-<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261023adaptive1"></script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
-<meta name="theme-color" content="#090b12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://unfire.technology/apps/">
-<title translate="no">Apps & Product Families — Unfire</title>
+<title translate="no">Apps &amp; Product Families — Unfire</title>
 <meta name="description" content="Explore Unfire's software families: audio tools, intelligent workflows, interaction technology and everyday utilities. Explore apps by use and device, with individual release statuses and verified product links.">
-<style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#141925;--line:#2c3447;--text:#f7f9fc;--muted:#a7afc0;--accent:#91bdfa}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.wrap{width:min(1130px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px}.brand{font-size:22px;font-weight:700;letter-spacing:0.008em;text-decoration:none}.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover,.family-link:hover{color:#fff}main{padding-bottom:100px}.hero{padding:115px 0 77px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:var(--accent)}h1{font-size:clamp(54px,8vw,100px);line-height:1.02;letter-spacing:0.008em;font-weight:620;margin:19px 0 21px;max-width:900px}h2{font-size:clamp(29px,4vw,47px);line-height:1.12;letter-spacing:0.008em;margin:0 0 12px;font-weight:610}p{margin:0;color:var(--muted)}.lead{font-size:clamp(17px,2.4vw,22px);max-width:675px}.subnav{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 0}.subnav a{font-size:12px;text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:#d5dce8}.subnav a:hover{background:#1e2738}.family{padding:56px 0 59px;border-top:1px solid var(--line);scroll-margin-top:30px}.family-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}.family-head p{max-width:580px}.tag{font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:15px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{min-height:244px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:30px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(140deg,#1a2130,#111722 70%);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:#67768e}.card .name{font-size:24px;font-weight:620;letter-spacing:0.008em;line-height:1.18}.card .platform{font-size:12px;font-weight:600;color:#9cadd0;margin-top:9px;letter-spacing:.045em}.card .copy{margin-top:16px;font-size:14px;line-height:1.7;max-width:400px}.card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{font-size:11px;color:#a3b6d7}.family-link{font-size:12px;font-weight:650;color:#c8dfff;text-decoration:none}.future{margin-top:26px;padding:22px 26px;background:#111621;border:1px solid #263047;border-radius:18px;font-size:13px;color:var(--muted)}.future strong{font-weight:650;color:#dfe7f4}.footline{border-top:1px solid var(--line);padding:36px 0 65px;font-size:12px;color:var(--muted)}.footline .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}.footline a{text-decoration:none;color:#d8dfe9}.footline a:hover{text-decoration:underline}@media(max-width:660px){.wrap{width:calc(100% - 34px)}header .wrap{padding:18px 0}.hero{padding:75px 0 57px}.cards{grid-template-columns:1fr}.family{padding:45px 0}.family-head{display:block}.family-head p{margin-top:10px}.card{padding:25px;min-height:230px}h1{font-size:clamp(48px,12vw,72px)}}
-.catalog-tools{border:1px solid var(--line);border-radius:26px;padding:31px 34px;margin:0 0 40px;background:linear-gradient(140deg,#171d2a,#0d121b)}.catalog-tools-header{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:24px}.catalog-tools-header h2{margin-bottom:0;font-size:clamp(25px,3.1vw,36px)}.catalog-tools-header p{max-width:430px;font-size:13px}.catalog-filter-row{display:flex;align-items:flex-start;gap:22px;padding:12px 0}.filter-label{color:#9da8ba;font-size:12px;letter-spacing:.02em;min-width:75px;padding-top:8px;font-weight:650}.filter-buttons{display:flex;flex-wrap:wrap;gap:8px}.filter-button{color:#d0d8e8;background:#101725;border:1px solid #35425a;border-radius:999px;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:36px;padding:8px 13px;cursor:pointer}.filter-button:hover{background:#273244;border-color:#64758d}.filter-button:focus-visible{outline:2px solid #9dc5ff;outline-offset:3px}.filter-button.is-active{color:#081326;background:#bad7ff;border-color:#bad7ff}.catalog-count{font-size:12px;font-weight:650;color:#dce8fc;margin-top:17px}.catalog-note{font-size:11px;margin-top:8px;max-width:760px}.card[hidden],.family[hidden]{display:none!important}@media(max-width:700px){.catalog-tools{padding:24px 20px}.catalog-tools-header{display:block}.catalog-tools-header p{margin-top:10px}.catalog-filter-row{display:block;padding:9px 0}.filter-label{display:block;padding:0;margin-bottom:9px}.filter-button{min-height:40px}.catalog-tools{margin-bottom:24px}}
-.catalog-product-name{display:flex;align-items:center;gap:12px;min-width:0}.catalog-product-name img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:none}.catalog-product-name span{min-width:0;overflow-wrap:anywhere}</style>
-
 <meta property="og:title" content="Apps &amp; Product Families — Unfire">
-<meta property="og:description" content="Explore Unfire&#x27;s software families: audio tools, intelligent workflows, interaction technology and everyday utilities. Explore apps by use and device, with individual release statuses and verified product links.">
+<meta property="og:description" content="Explore Unfire's software families: audio tools, intelligent workflows, interaction technology and everyday utilities. Explore apps by use and device, with individual release statuses and verified product links.">
 <meta property="og:url" content="https://unfire.technology/apps/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/css/unfire-display-typography-20261019.css?v=2">
-<link rel="stylesheet" href="/assets/css/unfire-compact-system-20261019.css?v=2">
-<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=4" data-unfire-global-bar>
+<link rel="stylesheet" href="/assets/deck/shell.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<style>@scope(.own){
+:scope{color-scheme:dark;--bg:#090b12;--panel:#141925;--line:#2c3447;--text:#f7f9fc;--muted:#a7afc0;--accent:#91bdfa}*{box-sizing:border-box}:scope{scroll-behavior:smooth}:scope{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.wrap{width:min(1130px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px}.brand{font-size:22px;font-weight:700;letter-spacing:0.008em;text-decoration:none}.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover,.family-link:hover{color:#fff}.own-main{padding-bottom:100px}.hero{padding:115px 0 77px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:var(--accent)}h1{font-size:clamp(54px,8cqw,100px);line-height:1.02;letter-spacing:0.008em;font-weight:620;margin:19px 0 21px;max-width:900px}h2{font-size:clamp(29px,4cqw,47px);line-height:1.12;letter-spacing:0.008em;margin:0 0 12px;font-weight:610}p{margin:0;color:var(--muted)}.lead{font-size:clamp(17px,2.4cqw,22px);max-width:675px}.subnav{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 0}.subnav a{font-size:12px;text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:#d5dce8}.subnav a:hover{background:#1e2738}.family{padding:56px 0 59px;border-top:1px solid var(--line);scroll-margin-top:30px}.family-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}.family-head p{max-width:580px}.tag{font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:15px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{min-height:244px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:30px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(140deg,#1a2130,#111722 70%);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:#67768e}.card .name{font-size:24px;font-weight:620;letter-spacing:0.008em;line-height:1.18}.card .platform{font-size:12px;font-weight:600;color:#9cadd0;margin-top:9px;letter-spacing:.045em}.card .copy{margin-top:16px;font-size:14px;line-height:1.7;max-width:400px}.card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{font-size:11px;color:#a3b6d7}.family-link{font-size:12px;font-weight:650;color:#c8dfff;text-decoration:none}.future{margin-top:26px;padding:22px 26px;background:#111621;border:1px solid #263047;border-radius:18px;font-size:13px;color:var(--muted)}.future strong{font-weight:650;color:#dfe7f4}.footline{border-top:1px solid var(--line);padding:36px 0 65px;font-size:12px;color:var(--muted)}.footline .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}.footline a{text-decoration:none;color:#d8dfe9}.footline a:hover{text-decoration:underline}@media(max-width:660px){.wrap{width:calc(100% - 34px)}header .wrap{padding:18px 0}.hero{padding:75px 0 57px}.cards{grid-template-columns:1fr}.family{padding:45px 0}.family-head{display:block}.family-head p{margin-top:10px}.card{padding:25px;min-height:230px}h1{font-size:clamp(48px,12cqw,72px)}}
+.catalog-tools{border:1px solid var(--line);border-radius:26px;padding:31px 34px;margin:0 0 40px;background:linear-gradient(140deg,#171d2a,#0d121b)}.catalog-tools-header{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:24px}.catalog-tools-header h2{margin-bottom:0;font-size:clamp(25px,3.1cqw,36px)}.catalog-tools-header p{max-width:430px;font-size:13px}.catalog-filter-row{display:flex;align-items:flex-start;gap:22px;padding:12px 0}.filter-label{color:#9da8ba;font-size:12px;letter-spacing:.02em;min-width:75px;padding-top:8px;font-weight:650}.filter-buttons{display:flex;flex-wrap:wrap;gap:8px}.filter-button{color:#d0d8e8;background:#101725;border:1px solid #35425a;border-radius:999px;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:36px;padding:8px 13px;cursor:pointer}.filter-button:hover{background:#273244;border-color:#64758d}.filter-button:focus-visible{outline:2px solid #9dc5ff;outline-offset:3px}.filter-button.is-active{color:#081326;background:#bad7ff;border-color:#bad7ff}.catalog-count{font-size:12px;font-weight:650;color:#dce8fc;margin-top:17px}.catalog-note{font-size:11px;margin-top:8px;max-width:760px}.card[hidden],.family[hidden]{display:none!important}@media(max-width:700px){.catalog-tools{padding:24px 20px}.catalog-tools-header{display:block}.catalog-tools-header p{margin-top:10px}.catalog-filter-row{display:block;padding:9px 0}.filter-label{display:block;padding:0;margin-bottom:9px}.filter-button{min-height:40px}.catalog-tools{margin-bottom:24px}}
+.catalog-product-name{display:flex;align-items:center;gap:12px;min-width:0}.catalog-product-name img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:none}.catalog-product-name span{min-width:0;overflow-wrap:anywhere}
+
+:scope {
+  --unfire-display-tracking: 0.018em;
+}
+:scope  h1,
+:scope  h2,
+:scope  h3,
+:scope  h4,
+:scope  .statement,
+:scope  .big-message,
+:scope  .scale-panel-title,
+:scope  .funding-big,
+:scope  .product h3,
+:scope  .metric strong,
+:scope  [class*="hero-title"],
+:scope  [class*="display-title"] {
+  letter-spacing: var(--unfire-display-tracking) !important;
+  font-kerning: none !important;
+  font-feature-settings: "kern" 0, "liga" 0, "clig" 0 !important;
+  font-variant-ligatures: none !important;
+  word-spacing: normal !important;
+  text-rendering: geometricPrecision;
+  word-break: normal;
+  hyphens: none;
+}
+:scope  h1,
+:scope  h2,
+:scope  .statement,
+:scope  .scale-panel-title,
+:scope  [class*="hero-title"] {
+  text-wrap: balance;
+  max-width: 100%;
+}
+
+@media (max-width: 620px) {
+  :scope { --unfire-display-tracking: 0.014em; }
+  :scope  h1,
+  :scope  h2,
+  :scope  [class*="hero-title"] {
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 370px) {
+  :scope { --unfire-display-tracking: 0.012em; }
+}
+
+
+#unfire-cookie-banner[style*="display: flex"] ~ #ask-unfire-host {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+:scope {
+  --unfire-content-measure: 980px;
+  --unfire-card-radius: 18px;
+}
+:scope { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:scope { font-size: 15px !important; }
+
+.notranslate[translate="no"] { unicode-bidi: isolate; }
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: normal; }
+:scope  h1 {
+  font-size: clamp(2.8rem, 5.8cqw, 5.5rem) !important;
+  line-height: 1.08 !important;
+}
+:scope  h2 {
+  font-size: clamp(1.8rem, 3.7cqw, 3.65rem) !important;
+  line-height: 1.14 !important;
+}
+:scope  h3 {
+  font-size: clamp(1.16rem, 2.1cqw, 1.55rem) !important;
+  line-height: 1.23 !important;
+}
+:scope  .lead,
+:scope  .hero .lead,
+:scope  .hero p.lead {
+  font-size: clamp(1rem, 1.7cqw, 1.25rem) !important;
+  line-height: 1.55 !important;
+}
+:scope  .eyebrow,
+:scope  .hero-kicker,
+:scope  .tag,
+:scope  .label,
+:scope  .product-type {
+  font-size: clamp(10px, .9cqw, 12px) !important;
+}
+header .brand, header .unfire-clean-brand, nav .brand {
+  font-size: clamp(15px, 1.3cqw, 19px) !important;
+}
+header nav a, header .nav a, header .back,
+header .nav-links a, nav .secondary {
+  font-size: clamp(11px, 1cqw, 13px) !important;
+}
+
+.own-main .card,
+.own-main .simple-card,
+.own-main .product,
+.own-main .sector {
+  border-radius: var(--unfire-card-radius) !important;
+}
+.own-main .card, .own-main .simple-card {
+  padding: clamp(18px, 2cqw, 26px) !important;
+}
+.own-main .cards, .own-main .grid, .own-main .three,
+.own-main .work-grid, .own-main .sector-grid {
+  gap: clamp(12px, 1.5cqw, 17px) !important;
+}
+
+.own-main a.button, .own-main .button, .own-main .btn, .own-main .main-email,
+.own-main .subnav a, .own-main .links a, .own-main .hero-actions a {
+  font-size: clamp(12px, 1cqw, 14px) !important;
+}
+.own-main .button, .own-main a.button, .own-main .main-email {
+  padding: 10px 17px !important;
+  min-height: 42px;
+}
+.own-main .hero { padding-top: clamp(66px, 7cqw, 92px) !important; padding-bottom: clamp(53px, 6cqw, 78px) !important; }
+.own-main section.features, .own-main section.family, .own-main section.faq,
+.own-main section.contact-options {
+  padding-top: clamp(44px, 5cqw, 61px) !important;
+  padding-bottom: clamp(45px, 5cqw, 67px) !important;
+}
+.own-main .family-head { margin-bottom: 23px !important; }
+.own-main .card .name { font-size: clamp(19px, 1.8cqw, 23px) !important; }
+.own-main .card .copy { font-size: 13px !important; line-height: 1.58 !important; }
+.own-main .card .platform { font-size: 11px !important; }
+.own-main .card .foot { gap: 12px; }
+
+:scope  #top .uf-hero-title,
+:scope  .own-main .uf-hero-title,
+:scope  .hero h1 {
+  font-size: clamp(3rem, 6cqw, 6.05rem) !important;
+  line-height: 1.03 !important;
+}
+:scope  #apps h2 {
+  font-size: clamp(2.2rem, 4.2cqw, 3.85rem) !important;
+  line-height: 1.12 !important;
+}
+:scope  #apps .uf-gallery-copy h3 {
+  font-size: clamp(1.25rem, 1.9cqw, 1.7rem) !important;
+}
+:scope  #apps.uf-app-showcase {
+  padding-top: clamp(64px, 6.5cqw, 90px) !important;
+  padding-bottom: clamp(68px, 7cqw, 95px) !important;
+}
+:scope  #apps .wrap { max-width: 1060px !important; }
+:scope  #apps .uf-gallery-intro { margin-bottom: 34px !important; }
+:scope  #apps .uf-gallery-grid { gap: 14px !important; }
+:scope  #apps .uf-gallery-card { border-radius: 18px !important; }
+:scope  #apps .uf-gallery-copy { padding: 19px 22px 23px !important; }
+:scope  #apps .uf-gallery-card--mobile .uf-gallery-media {
+  height: 365px !important; padding: 17px 17px 0 !important;
+}
+:scope  #apps .uf-gallery-subtitle { font-size: clamp(14px, 1.4cqw, 17px) !important; }
+:scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
+:scope  #unfire-clean-header-v2 .unfire-clean-inner {
+  min-height: 51px !important;
+}
+:scope  #unfire-clean-header-v2 .unfire-clean-mainbar {
+  height: 51px !important;
+}
+:scope  #unfire-clean-header-v2 .unfire-clean-inner {
+  height: 51px !important;
+}
+:scope  #unfire-clean-header-v2 .unfire-clean-brand {
+  height: 51px !important;
+}
+:scope  #unfire-clean-header-v2 .unfire-clean-nav {
+  height: 51px !important;
+  margin-left: clamp(26px, 4cqw, 50px) !important;
+  gap: clamp(11px, 1.25cqw, 19px) !important;
+}
+:scope  #unfire-clean-header-v2 .unfire-clean-nav a {
+  height: 51px !important; font-size: 11.5px !important;
+}
+
+:scope  > .own-main:not(.wrap) { padding-top: clamp(70px, 7cqw, 94px); padding-bottom: clamp(78px, 8cqw, 112px); }
+:scope  .own-main > section > .wrap,
+:scope  .own-main .hero > .wrap { max-width: var(--unfire-content-measure); }
+:scope  .rule { margin-top: 48px; margin-bottom: 48px; }
+:scope  .row { margin-top: 20px; margin-bottom: 20px; }
+footer { line-height: 1.55; }
+@media (max-width: 850px) {
+  :scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
+  :scope  #unfire-clean-header-v2 .unfire-clean-inner,
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
+    height: auto !important;
+  }
+  :scope  #unfire-clean-header-v2 .unfire-clean-brand { height: 44px !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
+    margin-left: 0 !important; min-height: 39px !important;
+  }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 39px !important; }
+}
+@media (max-width: 620px) {
+  :scope  h1 { font-size: clamp(2.45rem, 10cqw, 3.9rem) !important; }
+  :scope  h2 { font-size: clamp(1.65rem, 6.4cqw, 2.55rem) !important; }
+  :scope  .hero h1, :scope  .own-main .uf-hero-title {
+    font-size: clamp(2.5rem, 10.4cqw, 4rem) !important;
+  }
+  .own-main .hero { padding-top: 59px !important; padding-bottom: 51px !important; }
+  .own-main .card, .own-main .simple-card { padding: 20px !important; }
+  .own-main .card .copy { font-size: 13px !important; }
+  .own-main .button, .own-main a.button, .own-main .main-email { min-height: 44px; }
+  :scope  #apps .uf-gallery-grid { gap: 14px !important; }
+  :scope  #apps .uf-gallery-copy { padding: 18px 19px 22px !important; }
+  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 330px !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
+    height: auto !important; min-height: 80px !important;
+    gap: 0 4px !important;
+  }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 38px !important; font-size: 11px !important; }
+}
+@media (max-width: 380px) {
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { font-size: 10.5px !important; }
+  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 295px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope { scroll-behavior: auto; }
+}
+
+:scope  .own-main .funding-big,
+:scope  .own-main .scale-panel-title,
+:scope  .own-main .statement,
+:scope  .own-main .big-message {
+  font-size: clamp(1.95rem, 4.5cqw, 4rem) !important;
+  line-height: 1.12 !important;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+:scope  .own-main .metric strong {
+  font-size: clamp(2.65rem, 5cqw, 4.5rem) !important;
+  line-height: 1.08 !important;
+}
+:scope  .own-main .uf-hero-copy {
+  font-size: clamp(16px, 1.55cqw, 19px) !important;
+  line-height: 1.55 !important;
+}
+:scope  .own-main .funding-panel {
+  gap: clamp(19px, 2.7cqw, 38px) !important;
+  margin-top: clamp(24px, 3.2cqw, 45px) !important;
+}
+@media (max-width: 900px) {
+  :scope  .own-main .funding-panel { grid-template-columns: minmax(0, 1fr) !important; }
+  :scope  .own-main .funding-big, :scope  .own-main .funding-copy { min-width: 0; }
+}
+
+
+:scope {
+  --unfire-content-measure: 920px;
+  --unfire-card-radius: 15px;
+}
+:scope  { font-size: 14.5px !important; line-height: 1.58; }
+:scope  h1 { font-size: clamp(2.55rem, 4.5cqw, 4.5rem) !important; line-height: 1.08 !important; }
+:scope  h2 { font-size: clamp(1.85rem, 3.25cqw, 3.15rem) !important; line-height: 1.14 !important; }
+:scope  h3 { font-size: clamp(1.12rem, 1.8cqw, 1.45rem) !important; }
+:scope  .lead { font-size: clamp(14px, 1.3cqw, 16.5px) !important; line-height: 1.62 !important; }
+:scope  .own-main .statement,
+:scope  .own-main .funding-big,
+:scope  .own-main .scale-panel-title,
+:scope  .own-main .big-message {
+  font-size: clamp(2rem, 3.45cqw, 3.2rem) !important;
+  line-height: 1.17 !important;
+}
+:scope  .own-main .metric strong { font-size: clamp(2.2rem, 3.7cqw, 3.55rem) !important; }
+:scope  #top .hero {
+  padding-top: clamp(56px, 5.7cqw, 78px) !important;
+  padding-bottom: clamp(54px, 5.8cqw, 79px) !important;
+  min-height: 0 !important;
+}
+:scope  #top .hero .hero-inner { min-height: 0 !important; }
+:scope  #top .hero .uf-hero-title,
+:scope  #top .hero h1 {
+  font-size: clamp(2.7rem, 4.4cqw, 4.35rem) !important;
+  line-height: 1.07 !important;
+  max-width: 950px !important;
+  margin-bottom: 21px !important;
+}
+:scope  #top .hero p,
+:scope  #top .hero .uf-hero-copy {
+  font-size: clamp(15px, 1.3cqw, 17px) !important;
+  line-height: 1.57 !important;
+  max-width: 670px !important;
+}
+:scope  #top .hero-kicker { font-size: 10px !important; margin-bottom: 19px !important; }
+:scope  #top .hero-actions { margin-top: 23px !important; gap: 10px !important; }
+:scope  #top .hero-actions a { column-gap: .3em !important; }
+:scope  #top > #company,
+:scope  #top > #work,
+:scope  #top > #audio,
+:scope  #top > #system,
+:scope  #top > #scale,
+:scope  #top > #funding,
+:scope  #top > #contact,
+:scope  #top > #strategic-expansion {
+  padding-top: clamp(54px, 5.3cqw, 76px) !important;
+  padding-bottom: clamp(57px, 5.5cqw, 82px) !important;
+}
+:scope  #top #company .statement { max-width: 900px !important; }
+:scope  #top #company .lead { margin-top: 25px !important; }
+:scope  #top .three,
+:scope  #top .work-grid,
+:scope  #top .sector-grid,
+:scope  #top .audio-grid { gap: clamp(12px, 1.35cqw, 16px) !important; }
+:scope  .own-main .simple-card,
+:scope  .own-main .product,
+:scope  .own-main .sector,
+:scope  .own-main .card { padding: clamp(17px, 1.75cqw, 23px) !important; }
+:scope  .own-main .product p,
+:scope  .own-main .simple-card p,
+:scope  .own-main .sector p,
+:scope  .own-main .system-row p,
+:scope  .own-main .funding-copy,
+:scope  .own-main .uf-gallery-copy p { font-size: 14px !important; line-height: 1.62 !important; }
+:scope  .own-main .eyebrow,
+:scope  .own-main .hero-kicker,
+:scope  .own-main .product-type { font-size: 10px !important; }
+:scope  .own-main a.button,
+:scope  .own-main .button,
+:scope  .own-main .btn,
+:scope  .own-main .hero-actions a {
+  font-size: 12px !important;
+  min-height: 40px !important;
+  padding: 10px 16px !important;
+}
+:scope  #apps.uf-app-showcase { padding-block: clamp(57px, 6cqw, 78px) !important; }
+:scope  #apps h2 { font-size: clamp(2rem, 3.6cqw, 3.4rem) !important; }
+:scope  #apps .uf-gallery-intro { margin-bottom: 29px !important; }
+:scope  #apps .uf-gallery-grid { gap: 12px !important; }
+:scope  #apps .uf-gallery-card { border-radius: 15px !important; }
+:scope  #apps .uf-gallery-copy { padding: 16px 18px 19px !important; }
+:scope  #apps .uf-gallery-copy h3 { font-size: clamp(17px, 1.7cqw, 23px) !important; }
+:scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 315px !important; padding: 14px 14px 0 !important; }
+:scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
+:scope  #unfire-clean-header-v2 .unfire-clean-inner,
+:scope  #unfire-clean-header-v2 .unfire-clean-brand,
+:scope  #unfire-clean-header-v2 .unfire-clean-nav,
+:scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 48px !important; min-height: 48px !important; }
+:scope  #unfire-clean-header-v2 .unfire-clean-nav a { font-size: 11px !important; }
+:scope  #unfire-clean-header-v2 .unfire-clean-brand { font-size: 14px !important; }
+:scope  footer { font-size: 12.5px; }
+@media (max-width: 850px) {
+  :scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
+  :scope  #unfire-clean-header-v2 .unfire-clean-inner,
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav { height: auto !important; min-height: 0 !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-brand { height: 44px !important; min-height: 44px !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 40px !important; min-height: 40px !important; }
+}
+@media (max-width: 620px) {
+  :scope  h1 { font-size: clamp(2.15rem, 8.4cqw, 3.15rem) !important; }
+  :scope  h2 { font-size: clamp(1.65rem, 6.2cqw, 2.3rem) !important; }
+  :scope  #top .hero .uf-hero-title,
+  :scope  #top .hero h1 { font-size: clamp(2.2rem, 8.8cqw, 3.25rem) !important; }
+  :scope  #top .hero { padding-top: 48px !important; padding-bottom: 50px !important; }
+  :scope  #top .hero p { font-size: 15px !important; }
+  :scope  #top > #company,
+  :scope  #top > #work,
+  :scope  #top > #audio,
+  :scope  #top > #system,
+  :scope  #top > #scale,
+  :scope  #top > #funding,
+  :scope  #top > #contact,
+  :scope  #top > #strategic-expansion { padding-block: 52px !important; }
+  :scope  .own-main .statement,
+  :scope  .own-main .funding-big,
+  :scope  .own-main .scale-panel-title { font-size: clamp(1.8rem, 7.1cqw, 2.5rem) !important; }
+  :scope  .own-main .simple-card,
+  :scope  .own-main .product,
+  :scope  .own-main .sector,
+  :scope  .own-main .card { padding: 18px !important; }
+  :scope  .own-main a.button,
+  :scope  .own-main .button,
+  :scope  .own-main .btn,
+  :scope  .own-main .hero-actions a { min-height: 44px !important; }
+  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 300px !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav { height: auto !important; min-height: 78px !important; }
+  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 39px !important; min-height: 39px !important; }
+}
+}</style>
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/apps/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-twin" aria-label="Unfire sites"><a href="/" data-on>TECHNOLOGY</a><a href="/audio/">AUDIO</a><a href="/#map">MAP</a></nav><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
+<a class="vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/apps/" aria-current="true">ALL SOFTWARE</a><a href="/bolt/">BOLT</a><a href="/archer/">ARCHER</a><a href="/apps/unfire-control/">CONTROL</a><a href="/apps/power/">POWER</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page tool" id="main" tabindex="-1"><div class="own ">
 
-<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
-  <div class="uf-load-card">
-    <span class="uf-load-emblem" aria-hidden="true"></span>
-    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
-    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing the experience…</span>
-  </div>
-</div>
-
-<header><div class="wrap"><a class="brand" href="/"><span class="uf-sub-label">Products</span></a><a class="back" href="/contact/">Contact <span class="notranslate" translate="no">Unfire</span> →</a></div></header>
-<main class="wrap">
+<header hidden style="display:none!important"><div class="wrap"><a class="brand" href="/"><span class="uf-sub-label">Products</span></a><a class="back" href="/contact/">Contact <span class="notranslate" translate="no">Unfire</span> →</a></div></header>
+<div class="wrap own-main" role="region" aria-label="Content">
 <section class="hero"><div class="eyebrow"><span class="notranslate" translate="no">Unfire</span> / Products</div><h1>One ecosystem.<br>Distinct possibilities.</h1><p class="lead">Explore software built around distinct needs, connected by a shared approach to design, capability and reliability. Each family can grow without losing its identity.</p><p style="margin-top:26px"><a href="/early-access/" style="font-size:14px;font-weight:650;color:#c8dfff">Request free early-access evaluation or a research pilot →</a></p><nav class="subnav" aria-label="Product families"><a href="#audio">Audio</a><a href="#intelligence">Development &amp; AI</a><a href="#control">Interaction</a><a href="#energy">Energy</a><a href="#utilities">Everyday tools</a></nav></section>
 <section class="catalog-tools" aria-labelledby="catalog-tools-title">
-  <div class="catalog-tools-header"><div><div class="tag">Explore by purpose</div><h2 id="catalog-tools-title">Find your app.</h2></div><p>One catalogue. Choose the work you do and the device you use. Release status is shown per product.</p></div>
-  <div class="catalog-filter-row"><span class="filter-label" id="topic-filter-label">Category</span><div class="filter-buttons" role="group" aria-labelledby="topic-filter-label">
-    <button type="button" class="filter-button is-active" data-filter-kind="topic" data-filter-value="all" aria-pressed="true">All categories</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="audio" aria-pressed="false">Audio &amp; music</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="capture" aria-pressed="false">Capture</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="developer" aria-pressed="false">Development &amp; AI</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="productivity" aria-pressed="false">Productivity</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="energy" aria-pressed="false">Energy</button>
-    <button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="utility" aria-pressed="false">Utilities</button>
-  </div></div>
-  <div class="catalog-filter-row"><span class="filter-label" id="device-filter-label">Device</span><div class="filter-buttons" role="group" aria-labelledby="device-filter-label">
-    <button type="button" class="filter-button is-active" data-filter-kind="device" data-filter-value="all" aria-pressed="true">All devices</button>
-    <button type="button" class="filter-button" data-filter-kind="device" data-filter-value="web" aria-pressed="false">Web browser</button>
-    <button type="button" class="filter-button" data-filter-kind="device" data-filter-value="mac" aria-pressed="false">Mac</button>
-    <button type="button" class="filter-button" data-filter-kind="device" data-filter-value="iphone" aria-pressed="false">iPhone</button>
-    <button type="button" class="filter-button" data-filter-kind="device" data-filter-value="ipad" aria-pressed="false">iPad</button>
-  </div></div>
-  <p class="catalog-count" id="catalog-count" role="status" aria-live="polite">Browse all products. Filters are optional.</p>
-  <p class="catalog-note">Product families are Unfire's own organization, not custom sections within Apple's developer page. Apple categories and release statuses are managed per app.</p>
+<div class="catalog-tools-header"><div><div class="tag">Explore by purpose</div><h2 id="catalog-tools-title">Find your app.</h2></div><p>One catalogue. Choose the work you do and the device you use. Release status is shown per product.</p></div>
+<div class="catalog-filter-row"><span class="filter-label" id="topic-filter-label">Category</span><div class="filter-buttons" role="group" aria-labelledby="topic-filter-label">
+<button type="button" class="filter-button is-active" data-filter-kind="topic" data-filter-value="all" aria-pressed="true">All categories</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="audio" aria-pressed="false">Audio &amp; music</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="capture" aria-pressed="false">Capture</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="developer" aria-pressed="false">Development &amp; AI</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="productivity" aria-pressed="false">Productivity</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="energy" aria-pressed="false">Energy</button>
+<button type="button" class="filter-button" data-filter-kind="topic" data-filter-value="utility" aria-pressed="false">Utilities</button>
+</div></div>
+<div class="catalog-filter-row"><span class="filter-label" id="device-filter-label">Device</span><div class="filter-buttons" role="group" aria-labelledby="device-filter-label">
+<button type="button" class="filter-button is-active" data-filter-kind="device" data-filter-value="all" aria-pressed="true">All devices</button>
+<button type="button" class="filter-button" data-filter-kind="device" data-filter-value="web" aria-pressed="false">Web browser</button>
+<button type="button" class="filter-button" data-filter-kind="device" data-filter-value="mac" aria-pressed="false">Mac</button>
+<button type="button" class="filter-button" data-filter-kind="device" data-filter-value="iphone" aria-pressed="false">iPhone</button>
+<button type="button" class="filter-button" data-filter-kind="device" data-filter-value="ipad" aria-pressed="false">iPad</button>
+</div></div>
+<p class="catalog-count" id="catalog-count" role="status" aria-live="polite">Browse all products. Filters are optional.</p>
+<p class="catalog-note">Product families are Unfire's own organization, not custom sections within Apple's developer page. Apple categories and release statuses are managed per app.</p>
 </section>
 <section class="family" id="audio"><div class="family-head"><div><div class="tag">Family 01</div><h2><span class="notranslate" translate="no">Unfire</span> Audio</h2><p>Creative software for music production, audio processing and recording.</p></div></div><div class="cards">
 <article class="card" data-topics="audio" data-devices="mac"><div><div class="name catalog-product-name"><img src="/assets/products/apps-2026/archer-icon-256.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>ARCHER Clipper</span></div><div class="platform">macOS · Audio</div><p class="copy">Precision clipping with hands-on controls for gain, threshold and sound character. Standalone and Audio Unit workflows.</p></div><div class="foot"><span class="status">Available on the Mac App Store</span><a class="family-link" href="https://apps.apple.com/app/id6812968924" target="_blank" rel="noopener noreferrer" aria-label="View on App Store — ARCHER Audio Clipper">View on App Store ↗</a></div></article>
@@ -86,9 +457,17 @@
 <section class="family" id="control"><div class="family-head"><div><div class="tag">Family 03</div><h2><span class="notranslate" translate="no">Unfire</span> Interaction</h2><p>New ways to interact with technology through gestures, voice and connected devices.</p></div></div><div class="cards"><article class="card" data-topics="productivity" data-devices="mac"><div><div class="name catalog-product-name"><img src="/assets/products/unfire-control-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span><span class="notranslate" translate="no">Unfire</span> Control</span></div><div class="platform">macOS · Hand gestures &amp; voice</div><p class="copy">Move, click and scroll with hand gestures. Use supported voice commands with transparent Mac permissions.</p></div><div class="foot"><span class="status">Development preview · not available for download</span><a translate="no" class="family-link" href="/apps/unfire-control/" aria-label="Explore Unfire Control">Explore <span class="notranslate" translate="no">Unfire</span> Control →</a></div></article></div><div class="future">Development preview. A store link will appear only once an actual release is verified.</div></section>
 <section class="family" id="energy"><div class="family-head"><div><div class="tag">Family 04</div><h2>Energy &amp; Utilities</h2><p>Electricity information, local cost simulation and transparent energy research.</p></div></div><div class="cards"><article class="card" data-topics="utility energy" data-devices="iphone"><div><div class="name catalog-product-name"><img src="/assets/products/apps-2026/power-icon-256.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Power Energy Prices</span></div><div class="platform">iPhone · Energy</div><p class="copy">Check electricity pricing information and explore costs through a focused, readable interface.</p></div><div class="foot"><span class="status">Available on the App Store</span><a class="family-link" href="/apps/power/" target="_blank" rel="noopener noreferrer" aria-label="Explore Power Energy Prices">Explore Power →</a></div></article><article class="card" data-topics="utility energy" data-devices="mac iphone ipad web"><div><div class="name catalog-product-name"><img src="/assets/products/icons/power-web.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Power Web Lab</span></div><div class="platform">Web browser · Local electricity simulation</div><p class="copy">Explore hourly electricity costs, compare appliance run times and export estimates using prices you supply or import locally. No automatic live prices, bill quotes or supplier recommendations.</p></div><div class="foot"><span class="status">Free experimental browser tool · No uploads</span><a class="family-link" href="/apps/power-web/" aria-label="Open Power Web Lab in your browser">Use in browser →</a></div></article><article class="card" data-topics="energy utility" data-devices="mac iphone ipad web"><div><div class="name">Power · AI Energy Response</div><div class="platform">Web · Energy research</div><p class="copy">A research demo that ranks electricity-use windows, explains the trade-off and leaves every decision with the person. Synthetic data.</p></div><div class="foot"><span class="status">Research demo · Synthetic data</span><a class="family-link" href="/ai4climate-power/">Explore research →</a></div></article></div><div class="future"><strong>Potential future lines:</strong> Water, fuel and public transport. These are categories for expansion, not announcements of released apps.</div></section>
 <section class="family" id="utilities"><div class="family-head"><div><div class="tag">Family 05</div><h2>Everyday Tools</h2><p>Practical utilities for everyday creative and digital work.</p></div></div><div class="cards"><article class="card" data-topics="utility" data-devices="mac iphone ipad web"><div><div class="name catalog-product-name"><img src="/assets/products/icons/banner-fit.svg" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Banner Fit Web Lab</span></div><div class="platform">Web browser · Creator image utility</div><p class="copy">Resize artwork locally for channel banners, thumbnails and square or vertical formats. Crop, position and export PNG or JPEG. Experimental browser utility, not a native Swift port.</p></div><div class="foot"><span class="status">Free experimental browser tool · No uploads</span><a class="family-link" href="/apps/banner-fit/" aria-label="Open Banner Fit Web Lab in your browser">Use in browser →</a></div></article></div></section>
-</main>
-<footer class="footline"><div class="wrap"><span>© 2026 <span class="notranslate" translate="no">Unfire</span> · Independent technology initiative</span><span><a href="mailto:hello@unfire.technology"><span class="notranslate" translate="no">hello@unfire.technology</span></a> · <a href="/contact/">Contact</a></span></div><div class="unfire-commerce-legal-links" style="font-size:12.5px;line-height:1.9;margin:16px auto 0;text-align:center;color:#86868b;max-width:900px"><a href="/terms.html" style="color:inherit;text-decoration:none">Sales Terms</a> <span aria-hidden="true">&middot;</span> <a href="/software-license.html" style="color:inherit;text-decoration:none">Software License</a> <span aria-hidden="true">&middot;</span> <a href="/refunds.html" style="color:inherit;text-decoration:none">Refunds</a></div></footer>
+</div>
+<footer class="footline"><div class="wrap"><span>© 2026 <span class="notranslate" translate="no">Unfire</span> · Independent technology initiative</span><span><a href="mailto:hello@unfire.technology"><span class="notranslate" translate="no">hello@unfire.technology</span></a> · <a href="/contact/">Contact</a></span></div><div class="unfire-commerce-legal-links" style="font-size:12.5px;line-height:1.9;margin:16px auto 0;text-align:center;color:#86868b;max-width:900px"><a href="/terms.html" style="color:inherit;text-decoration:none">Sales Terms</a> <span aria-hidden="true">·</span> <a href="/software-license.html" style="color:inherit;text-decoration:none">Software License</a> <span aria-hidden="true">·</span> <a href="/refunds.html" style="color:inherit;text-decoration:none">Refunds</a></div></footer>
 
+
+
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
 <script id="unfire-app-catalog-filters">
 (function () {
   "use strict";
@@ -141,7 +520,7 @@
   render();
 })();
 </script>
-<!-- Sr. Dante: Unfire public web assistant (speech opt-in) -->
-<script src="/assets/js/ask-unfire.js?v=20261123-1" defer></script>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
 </body>
 </html>

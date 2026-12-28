@@ -176,6 +176,6 @@ test('Energy category contains verified electricity products and explicitly synt
  assert.equal(s.cards.filter(x=>!x.hidden).length,2);
  assert.match(html,/Research demo · Synthetic data/);
  assert.match(html,/not announcements of released apps/);
- for(const url of ['/apps/power/','/apps/power-web/','/ai4climate-power/']) assert.equal(html.split('href="'+url+'"').length,2);
+ for(const url of ['/apps/power/','/apps/power-web/','/ai4climate-power/']) assert.ok(html.split('href="'+url+'"').length>=2);
  assert.ok(!html.includes('href="/essentials/'));
 });

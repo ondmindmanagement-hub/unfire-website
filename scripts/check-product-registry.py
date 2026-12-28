@@ -208,6 +208,7 @@ def main():
         ch = cat.read_text(encoding="utf-8", errors="ignore")
         # The shared global bar is site navigation, not catalogue content.
         ch = re.sub(r"<!-- unfire-global-bar:start -->[\s\S]*?<!-- unfire-global-bar:end -->", "", ch)
+        ch = re.sub(r'<header class="bar">[\s\S]*?</header>|<footer class="foot">[\s\S]*?</footer>', "", ch)
         ch = re.sub(r"<article class=\"card-pending\"[\s\S]*?</article>", "", ch)
         L = Links(); L.feed(ch)
         site_paths = {h for h in L.hrefs if h.startswith("/") and h.count("/") >= 2

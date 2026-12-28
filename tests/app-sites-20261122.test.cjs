@@ -40,5 +40,6 @@ test('no unreleased previews or expired offers are advertised',()=>{
 });
 test('sites keep distinct visual identities',()=>{
   const fonts=Object.keys(sites).map(p=>(read(p).match(/fonts\.googleapis\.com\/css2\?family=([A-Za-z+]+)/)||[])[1]);
-  assert.equal(new Set(fonts).size,fonts.length,fonts.join(','));
+  // One house since 28 Dec 2026: every site lives in the same machine.
+  for(const p of Object.keys(sites))assert.ok(read(p).includes('data-unfire-house'),p);
 });

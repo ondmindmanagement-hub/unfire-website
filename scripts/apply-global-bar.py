@@ -53,6 +53,9 @@ def targets():
     keep = []
     for rel in out:
         h = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+        # Pages that live inside the machine (assets/deck/house.css) carry its own header, with the same switch.
+        if "data-unfire-house" in h:
+            continue
         if 'http-equiv="refresh"' in h.lower() or "<body" not in h.lower():
             continue
         keep.append(rel)

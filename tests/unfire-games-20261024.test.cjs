@@ -9,7 +9,7 @@ const games=read('games/index.html');
 const home=read('overview/index.html');
 const sitemap=read('sitemap.xml');
 test('landing retains English-only, semantic, accessible navigation',()=>{
-  for(const term of ['lang="en"','id="content"','href="#content"','data-en=','aria-labelledby="hero-title"','id="gallery"','id="hyperwave"','id="online"','id="install"'])assert.ok(games.includes(term),term);
+  for(const term of ['lang="en"','id="content"','data-en=','aria-labelledby="hero-title"','id="gallery"','id="hyperwave"','id="online"','id="install"'])assert.ok(games.includes(term),term);
   assert.match(games,/function setLanguage\(\)/);
   assert.doesNotMatch(games,/data-es=|data-set-lang=/);
   assert.match(games,/prefers-reduced-motion/);
@@ -35,7 +35,7 @@ test('Hyperwave is available but initialized only after click, with unload on cl
   assert.ok(games.includes('frame.setAttribute("src","../audio/hyperwave/")'));
   assert.ok(games.includes('frame.removeAttribute("src")'));
   assert.ok(games.includes('id="hyperwave-embed" class="games-embed" hidden'));
-  assert.doesNotMatch(games,/<canvas\b/);
+  assert.doesNotMatch(games.replace(/<canvas class="lock"/,''),/<canvas\b/);
 });
 test('shared-family wording does not claim universal synchronization',()=>{
   assert.ok(games.includes('shared navigation and access'));

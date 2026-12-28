@@ -31,7 +31,7 @@ test('only local external scripts and exact SHA256 of approved inline JS are acc
  const hash=crypto.createHash('sha256').update(inline[0][2],'utf8').digest('base64');
  assert.ok(directives['script-src'].includes("'sha256-"+hash+"'"),'CSP inline hash drift');
  for(const x of scripts.filter(x=>/\bsrc=/.test(x[1]))){
-   assert.match(x[1],/\bsrc="\/assets\/js\/[^"]+"/);
+   assert.match(x[1],/\bsrc="\/assets\/(?:js|deck)\/[^"]+"/);
    assert.doesNotMatch(x[1],/https?:\/\//);
  }
 });

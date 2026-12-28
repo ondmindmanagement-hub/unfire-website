@@ -1,91 +1,207 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#080b13">
-  <meta name="robots" content="noindex,nofollow">
-  <link rel="canonical" href="https://unfire.technology/portable-synth/studio/">
-  <meta name="description" content="Unfire Portable Synth Sequencer Lab: a private experimental 16-step browser music sequencer with local WAV and pattern export.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./engine.js" defer></script>
-  <script src="./audio.js" defer></script>
-  <script src="./app.js" defer></script>
-  <title>Portable Synth Studio — Browser Sequencer | Unfire</title>
-<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=4" data-unfire-global-bar>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4ced3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline' 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://unfire.technology/portable-synth/studio/">
+<meta name="description" content="Unfire Portable Synth Sequencer Lab: a private experimental 16-step browser music sequencer with local WAV and pattern export.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="./engine.js" defer></script>
+<script src="./audio.js" defer></script>
+<script src="./app.js" defer></script>
+<title>Portable Synth Studio — Browser Sequencer | Unfire</title>
+<link rel="stylesheet" href="/assets/deck/shell.css" data-unfire-house>
+<link rel="stylesheet" href="/assets/deck/house.css">
+<style>@scope(.own){:scope{color-scheme:dark;--bg:#080b13;--fg:#f4f8ff;--muted:#99aac1;--stroke:rgba(172,202,245,.15);--accent:#a5e5ff;--mint:#91f0ca;--violet:#c1a8ff}
+*{box-sizing:border-box}:scope{background:var(--bg);scroll-behavior:smooth}
+:scope{margin:0;min-height:100cqh;background:radial-gradient(ellipse 46% 27% at 95% 0%,rgba(98,61,191,.18),transparent 83%),radial-gradient(ellipse 36% 21% at 0% 26%,rgba(39,128,166,.12),transparent 85%),var(--bg);color:var(--fg);font:400 16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.grid-wrap:focus-visible{outline:3px solid #b5e6ff;outline-offset:3px}
+.skip{position:absolute;top:-88px;left:12px;background:white;color:black;padding:11px;z-index:99}.skip:focus{top:11px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.shell{width:min(1170px,calc(100% - 44px));margin:auto}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--stroke)}
+.brand{font-size:15px;font-weight:800;letter-spacing:.025em;display:flex;align-items:center;gap:10px}
+.symbol{display:grid;place-items:center;width:34px;height:34px;border:1px solid #33506c;background:#16263b;color:#9addfa;border-radius:9px;font-size:19px}
+.brand-suffix{font-weight:460;color:#8599b3;font-size:12px}
+.topbar nav{font-size:13px;color:#c4d5e9}
+.hero{padding:80px 0 56px}
+.eyebrow,.overline,.chips,.pill,.setting label,.note-select,.grid-foot,.time-info{font-size:10px;font-weight:750;letter-spacing:.12em}
+.eyebrow{color:#a4bbd6;display:flex;align-items:center;gap:11px}
+.pulse{width:8px;height:8px;background:#9fdfef;border-radius:50%;box-shadow:0 0 17px #74d6ea70}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(53px,9.2cqw,111px);letter-spacing:-.068em;line-height:.99;font-weight:740;margin:26px 0 24px}
+.gradient{background:linear-gradient(100deg,#d6efff,#a8dcf5 37%,#b9a5ff 88%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:clamp(17px,2.3cqw,21px);color:#b8c5da;line-height:1.62;max-width:690px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:31px}
+.chips span{border:1px solid var(--stroke);border-radius:23px;padding:8px 12px;color:#9eb1c9;background:#1a243344;font-size:10px;letter-spacing:.08em}
+.studio{border:1px solid var(--stroke);border-radius:26px;padding:31px;background:linear-gradient(130deg,#172235f5,#101727f5);box-shadow:0 30px 95px #0005}
+.studio-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:25px}
+.overline{color:#8bdcf2;margin-bottom:10px}
+h2{font-size:clamp(23px,3.6cqw,32px);font-weight:670;letter-spacing:-.04em;line-height:1.23;margin-bottom:0}
+.pill{border:1px solid #b5c9f42b;border-radius:30px;color:#aabbd2;padding:8px 13px;white-space:nowrap;font-size:10px;letter-spacing:.06em}
+.settings{display:grid;grid-template-columns:.75fr 1fr .95fr 1fr;gap:12px}
+.setting{display:flex;flex-direction:column;min-width:0;justify-content:space-between;gap:11px;padding:17px 18px;border:1px solid var(--stroke);border-radius:13px;background:#0b1526}
+.setting label{color:#a7bad1;display:flex;justify-content:space-between;gap:7px;line-height:1.5}
+.setting output{font-weight:650;color:#c8eaff}
+.setting input,.setting select{min-width:0;width:100%;accent-color:#9dcaf7}
+.setting input[type=range]{min-height:31px;cursor:pointer}
+.setting select,.with-unit input,.note-select select,.export-actions select{height:39px;background:#131e30;color:#f3f7ff;border:1px solid #354560;border-radius:9px;padding:0 10px;max-width:100%}
+.with-unit{display:flex;align-items:center;gap:8px}.with-unit input{width:100%;min-width:0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.with-unit span{font-size:10px;color:#94aac4;font-weight:750}
+.transport{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:21px;padding:16px 18px;border:1px solid #95badf22;border-radius:14px;background:linear-gradient(90deg,#1c2c436e,#111b30b3)}
+.transport-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid #9cc5f43a;border-radius:11px;min-height:44px;padding:0 19px;font-size:13px;font-weight:690;transition:transform .14s,filter .14s;background:#1a2a41;color:#eff7ff;white-space:nowrap}
+.btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.09)}
+.btn.primary{color:#07131f;background:linear-gradient(115deg,#a6ebfd,#d2c7ff);border:0;min-width:127px}
+.btn.secondary{background:#19263a}
+.time-info{color:#a9c6dc;white-space:nowrap;display:flex;gap:9px;align-items:center;font-size:10px;font-variant-numeric:tabular-nums}
+.led{width:8px;height:8px;display:inline-block;background:#718399;border-radius:50%}.led.on{background:#9cf4c2;box-shadow:0 0 15px #6ddf9f90}
+.seq-top{margin-top:34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.seq-top h3{font-size:21px;letter-spacing:-.035em;margin-bottom:4px}
+.seq-top p{font-size:12px;color:#9cacc3;max-width:600px;margin:0}
+.note-select{display:flex;align-items:center;gap:9px;color:#aabdd6;white-space:nowrap}
+.note-select select{min-width:105px;font-weight:700}
+.grid-wrap{margin-top:17px;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:13px;border:1px solid var(--stroke);background:#0a1323}
+.step-grid{min-width:810px;padding:13px;display:grid;gap:7px}
+.grid-row{display:grid;grid-template-columns:140px repeat(16,minmax(31px,1fr));gap:5px;align-items:center}
+.track-name{display:flex;align-items:center;gap:9px;padding-left:8px;min-width:0}
+.track-icon{width:9px;height:9px;background:var(--tone);border-radius:3px;flex:0 0 auto;box-shadow:0 0 15px color-mix(in srgb,var(--tone) 25%,transparent)}
+.track-label{font-size:13px;font-weight:650}
+.track-hint{font-size:10px;color:#8296b2;margin-left:auto;padding-right:8px}
+.grid-row[data-track=kick]{--tone:#8ddbf1}
+.grid-row[data-track=snare]{--tone:#bda7ff}
+.grid-row[data-track=hat]{--tone:#e6d093}
+.grid-row[data-track=bass]{--tone:#9ce6be}
+.step-number{font-size:10px;text-align:center;color:#91accb;font-weight:700}
+.step-number.bar-start{color:#d0dcec}
+.step{border:1px solid rgba(168,192,227,.13);background:#19253a;border-radius:6px;height:45px;min-width:0;padding:2px;display:grid;place-items:center;color:#8196b3;font-size:10px;font-weight:800;transition:transform .13s,background .13s;overflow:hidden}
+.step:nth-child(4n + 5){box-shadow:-2px 0 0 #8d9cba28}
+.step[aria-pressed=true]{color:#0b1929;background:var(--tone);border-color:var(--tone);box-shadow:0 2px 18px color-mix(in srgb,var(--tone) 17%,transparent)}
+.step:hover{border-color:#b9dafa}
+.step[aria-pressed=true]:hover{filter:brightness(1.1)}
+.step.playing{outline:2px solid #f9f4ff;outline-offset:1px;transform:translateY(-2px)}
+.step .note-text{font-size:10px;letter-spacing:-.035em}
+.grid-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#92a6bd;margin-top:12px;font-size:10px;letter-spacing:.04em}
+.grid-foot span{display:inline-flex;align-items:center;gap:6px}
+.square{height:10px;width:10px;border:1px solid #7187a2;border-radius:2px;background:#1b2a41}
+.square.active{border-color:#8edfc1;background:#8edfc1}
+.edit-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid var(--stroke);padding-top:19px;margin-top:22px}
+.small-btn{border:1px solid rgba(160,186,227,.22);background:#1c2a41;border-radius:9px;min-height:37px;color:#d5e5f7;font-size:11px;font-weight:690;padding:0 13px}
+.small-btn:hover{background:#2b3b56}
+.small-btn.warn{color:#f3b7b7}
+.edit-bar p{font-size:11px;color:#8299b3;margin:0 0 0 auto}
+.exports{margin-top:37px;border-top:1px solid var(--stroke);padding-top:32px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.exports p:last-child{color:#9dacc3;font-size:12px;max-width:520px;line-height:1.62;margin:12px 0 0}
+.export-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px;max-width:470px}
+.export-actions>label:first-child{font-size:11px;color:#a6bbd3;font-weight:620;display:flex;align-items:center;gap:7px}
+.export-actions select{width:70px;height:40px;font-size:12px}
+.btn.export{color:#091927;background:linear-gradient(115deg,#98ecd4,#aedfff);border:0}
+.file-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #9cc5f43a;border-radius:11px;min-height:44px;padding:0 16px;font-size:12px;font-weight:690;background:#19263a;color:#eff7ff;cursor:pointer}
+.file-button input{position:absolute;width:1px;height:1px;opacity:0;top:0;left:0}
+.file-button:focus-within{outline:3px solid #b5e6ff;outline-offset:3px}
+.status{font-size:12px;color:#a3c1d4;min-height:23px;margin:17px 0 0}
+.status[data-kind=error]{color:#ffb6b6}.status[data-kind=success]{color:#a2f1d2}
+.disclaimer{display:flex;gap:14px;background:#111a2a;border:1px solid var(--stroke);border-radius:15px;padding:23px;margin-top:23px}
+.info{flex:0 0 23px;width:23px;height:23px;border:1px solid #7897b4;border-radius:50%;display:grid;place-items:center;color:#b2d8f4;font-size:13px}
+.disclaimer strong{font-size:13px;font-weight:700}
+.disclaimer p{font-size:12px;color:#9bafc8;line-height:1.67;margin:5px 0 0}
+.disclaimer p a{text-decoration:underline;text-decoration-color:#9ac6e88a}
+.footer{padding:37px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#788da8;font-size:12px}
+.footer nav{display:flex;gap:19px;flex-wrap:wrap}
+@media(max-width:950px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.exports{align-items:flex-start;flex-direction:column}.export-actions{justify-content:flex-start;max-width:none}.edit-bar p{flex-basis:100%;margin-left:0}}
+@media(max-width:600px){.shell{width:calc(100% - 26px)}.topbar{height:66px}.topbar nav{font-size:11px}.hero{padding:60px 0 39px}.hero h1{font-size:clamp(56px,12.6cqw,86px)}.subtitle{font-size:17px}.studio{padding:16px;border-radius:18px}.studio-heading{align-items:flex-start;flex-direction:column}.setting{padding:13px}.transport{align-items:stretch;flex-direction:column;padding:13px}.transport-buttons .btn{flex:1}.seq-top{align-items:flex-start;flex-direction:column;gap:14px}.note-select{width:100%;justify-content:space-between}.grid-wrap{margin-top:11px}.step-grid{padding:10px}.exports{margin-top:28px;padding-top:26px}.export-actions .btn,.file-button{flex:1}.export-actions>label:first-child{flex-basis:100%;margin-bottom:4px}.disclaimer{padding:18px}.footer nav{gap:12px}}
+@media(max-width:360px){.brand-suffix{display:none}.settings{gap:8px}.setting{padding:10px}.setting label{font-size:9px}.studio-heading h2{font-size:22px}.transport-buttons .btn{padding:0 11px;font-size:12px}.edit-bar{gap:7px}.small-btn{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+.mode-switch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.mode-switch a,.mode-switch [aria-current="page"]{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 16px;border-radius:11px;border:1px solid rgba(164,202,246,.25);background:rgba(21,35,57,.9);color:#d3e8fb;font-size:12px;font-weight:730}
+.mode-switch a:hover{background:#263951;text-decoration:none}
+.mode-switch [aria-current="page"]{background:linear-gradient(125deg,#abebfa,#cebeff);border-color:transparent;color:#091522}
+}</style>
+<script src="/assets/deck/first.js"></script>
 </head>
 <body>
-  <a class="skip" href="#studio">Skip to music sequencer</a>
-<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/unfire-audio/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-twin" aria-label="Unfire sites"><a href="/">TECHNOLOGY</a><a href="/audio/" data-on>AUDIO</a><a href="/#map">MAP</a></nav><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/" aria-current="true">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
+<a class="vh" href="#main">Skip to content</a>
+<div class="case">
+<div class="glass">
+<header class="bar"><div class="id"><a class="brand" href="/audio/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/">TECHNOLOGY</a><a href="/audio/" aria-current="true">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/portable-synth/">OVERVIEW</a><a href="/portable-synth/guide/">GUIDE</a><a href="/portable-synth/privacy/">PRIVACY</a><a href="/#map">MAP</a></nav></header>
+<div class="rooms"><main class="page tool" id="main" tabindex="-1"><div class="own ">
 
-  <div class="shell">
-    <header class="topbar">
-      <a href="/" class="brand"><span class="uf-sub-label">Sound Lab</span></a>
-      <nav aria-label="Primary navigation"><a href="/portable-synth/">Portable Synth <span aria-hidden="true">↗</span></a></nav>
-    </header>
-    <main id="studio">
-      <section class="hero" aria-labelledby="title">
-        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> UNFIRE AUDIO / EXPERIMENTAL WORKSPACE</div>
-        <h1 id="title">Make a beat.<br><span class="gradient">Shape a sound.</span></h1>
-        <p class="subtitle">A sixteen-step browser sequencer with four procedural instruments. Build a loop, hear it instantly and export your music. No account. No audio uploads. Zero server processing.</p>
-        <div class="chips"><span>16-STEP SEQUENCER</span><span>4 VOICES</span><span>LOCAL WAV EXPORT</span></div>
-        <nav class="mode-switch" aria-label="Browser music tools"><a href="/portable-synth/play/">Play keyboard</a><span aria-current="page">16-step sequencer</span></nav>
-      </section>
+<div class="shell">
+<header class="topbar" hidden style="display:none!important">
+<a href="/" class="brand"><span class="uf-sub-label">Sound Lab</span></a>
+<nav aria-label="Primary navigation" hidden style="display:none!important"><a href="/portable-synth/">Portable Synth <span aria-hidden="true">↗</span></a></nav>
+</header>
+<div id="studio" role="region" aria-label="Content" class="own-main">
+<section class="hero" aria-labelledby="title">
+<div class="eyebrow"><span class="pulse" aria-hidden="true"></span> UNFIRE AUDIO / EXPERIMENTAL WORKSPACE</div>
+<h1 id="title">Make a beat.<br><span class="gradient">Shape a sound.</span></h1>
+<p class="subtitle">A sixteen-step browser sequencer with four procedural instruments. Build a loop, hear it instantly and export your music. No account. No audio uploads. Zero server processing.</p>
+<div class="chips"><span>16-STEP SEQUENCER</span><span>4 VOICES</span><span>LOCAL WAV EXPORT</span></div>
+<nav class="mode-switch" aria-label="Browser music tools"><a href="/portable-synth/play/">Play keyboard</a><span aria-current="page">16-step sequencer</span></nav>
+</section>
+<section class="studio" aria-labelledby="seq-heading">
+<div class="studio-heading">
+<div><p class="overline">01 / COMPOSE</p><h2 id="seq-heading">Your pattern. Your rhythm.</h2></div>
+<span class="pill">BROWSER PROTOTYPE</span>
+</div>
+<div class="settings">
+<div class="setting"><label for="tempo">Tempo</label><div class="with-unit"><input id="tempo" type="number" min="50" max="200" step="1" value="112" inputmode="numeric"><span>BPM</span></div></div>
+<div class="setting"><label for="swing">Swing <output id="swing-label" for="swing">12%</output></label><input id="swing" type="range" min="0" max="45" step="1" value="12"></div>
+<div class="setting"><label for="wave">Synth wave</label><select id="wave"><option value="sawtooth" selected>Sawtooth</option><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option></select></div>
+<div class="setting"><label for="volume">Volume <output id="volume-label" for="volume">55%</output></label><input id="volume" type="range" min="0" max="85" step="1" value="55"></div>
+</div>
+<div class="transport">
+<div class="transport-buttons">
+<button id="play" class="btn primary" type="button"><span aria-hidden="true">▶</span> Play loop</button>
+<button id="stop" class="btn secondary" type="button" disabled><span aria-hidden="true">■</span> Stop</button>
+</div>
+<div class="time-info"><span class="led" id="led" aria-hidden="true"></span><span id="transport-label">READY / 112 BPM</span></div>
+</div>
+<div class="seq-top">
+<div><h3>Pattern editor</h3><p>Tap a step to toggle a drum. For the synth, select a note and tap a step to place or remove it.</p></div>
+<label class="note-select" for="bass-note">SYNTH NOTE <select id="bass-note" aria-describedby="note-help"></select></label>
+</div>
+<p class="sr-only" id="note-help">The selected synth note is assigned when you press a synth step.</p>
+<div class="grid-wrap" tabindex="0" role="region" aria-label="Sequencer pattern, scroll sideways on smaller screens">
+<div id="step-grid" class="step-grid" role="group" aria-label="Four track sixteen-step pattern"></div>
+</div>
+<div class="grid-foot"><span><span class="square active" aria-hidden="true"></span> Active</span><span><span class="square" aria-hidden="true"></span> Empty</span><span>Each row: 16 steps / one bar</span></div>
+<div class="edit-bar">
+<button id="demo" class="small-btn" type="button">Restore example</button>
+<button id="random" class="small-btn" type="button">Randomize</button>
+<button id="clear" class="small-btn warn" type="button">Clear pattern</button>
+<p>Pattern changes take effect at upcoming steps; tempo and swing changes stop the loop for a clean restart.</p>
+</div>
+<section class="exports" aria-labelledby="export-title">
+<div><p class="overline">02 / EXPORT</p><h2 id="export-title">Keep the idea.</h2><p>Render WAV on your device or save the editable pattern as JSON. Neither export sends your music to a server.</p></div>
+<div class="export-actions">
+<label for="bars">WAV bars <select id="bars"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select></label>
+<button id="wav" class="btn export" type="button">Export WAV <span aria-hidden="true">↓</span></button>
+<button id="save" class="btn secondary" type="button">Save pattern</button>
+<label for="import" class="file-button">Load pattern <span aria-hidden="true">↑</span><input id="import" type="file" accept=".json,application/json" aria-label="Load a saved pattern JSON file"></label>
+</div>
+</section>
+<p id="status" class="status" role="status" aria-live="polite">Ready. Press Play to enable your browser audio.</p>
+</section>
+<aside class="disclaimer"><span aria-hidden="true" class="info">i</span><div><strong>A browser experiment, not the full Android DAW</strong><p>This self-contained step sequencer is distinct from the existing <a href="/portable-synth/play/">Portable Synth browser keyboard</a> and the native Android Portable Synth Daw. It does not offer multitrack recording, effects chains, MIDI controller support or native format compatibility. Audio playback needs a browser with Web Audio; WAV export additionally needs OfflineAudioContext. Sound levels and export formats should be checked in your browser before release.</p></div></aside>
+</div>
+<footer class="footer"><span>© Unfire · Independent technology initiative</span><nav aria-label="Footer" hidden style="display:none!important"><a href="/portable-synth/">Product overview</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@unfire.technology">Support</a></nav></footer>
+</div>
+</div></main></div>
+<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
+</div>
+<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/audio/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
+</div>
+<canvas class="lock" aria-hidden="true"></canvas>
 
-      <section class="studio" aria-labelledby="seq-heading">
-        <div class="studio-heading">
-          <div><p class="overline">01 / COMPOSE</p><h2 id="seq-heading">Your pattern. Your rhythm.</h2></div>
-          <span class="pill">BROWSER PROTOTYPE</span>
-        </div>
-        <div class="settings">
-          <div class="setting"><label for="tempo">Tempo</label><div class="with-unit"><input id="tempo" type="number" min="50" max="200" step="1" value="112" inputmode="numeric"><span>BPM</span></div></div>
-          <div class="setting"><label for="swing">Swing <output id="swing-label" for="swing">12%</output></label><input id="swing" type="range" min="0" max="45" step="1" value="12"></div>
-          <div class="setting"><label for="wave">Synth wave</label><select id="wave"><option value="sawtooth" selected>Sawtooth</option><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option></select></div>
-          <div class="setting"><label for="volume">Volume <output id="volume-label" for="volume">55%</output></label><input id="volume" type="range" min="0" max="85" step="1" value="55"></div>
-        </div>
-
-        <div class="transport">
-          <div class="transport-buttons">
-            <button id="play" class="btn primary" type="button"><span aria-hidden="true">▶</span> Play loop</button>
-            <button id="stop" class="btn secondary" type="button" disabled><span aria-hidden="true">■</span> Stop</button>
-          </div>
-          <div class="time-info"><span class="led" id="led" aria-hidden="true"></span><span id="transport-label">READY / 112 BPM</span></div>
-        </div>
-
-        <div class="seq-top">
-          <div><h3>Pattern editor</h3><p>Tap a step to toggle a drum. For the synth, select a note and tap a step to place or remove it.</p></div>
-          <label class="note-select" for="bass-note">SYNTH NOTE <select id="bass-note" aria-describedby="note-help"></select></label>
-        </div>
-        <p class="sr-only" id="note-help">The selected synth note is assigned when you press a synth step.</p>
-        <div class="grid-wrap" tabindex="0" role="region" aria-label="Sequencer pattern, scroll sideways on smaller screens">
-          <div id="step-grid" class="step-grid" role="group" aria-label="Four track sixteen-step pattern"></div>
-        </div>
-        <div class="grid-foot"><span><span class="square active" aria-hidden="true"></span> Active</span><span><span class="square" aria-hidden="true"></span> Empty</span><span>Each row: 16 steps / one bar</span></div>
-        <div class="edit-bar">
-          <button id="demo" class="small-btn" type="button">Restore example</button>
-          <button id="random" class="small-btn" type="button">Randomize</button>
-          <button id="clear" class="small-btn warn" type="button">Clear pattern</button>
-          <p>Pattern changes take effect at upcoming steps; tempo and swing changes stop the loop for a clean restart.</p>
-        </div>
-
-        <section class="exports" aria-labelledby="export-title">
-          <div><p class="overline">02 / EXPORT</p><h2 id="export-title">Keep the idea.</h2><p>Render WAV on your device or save the editable pattern as JSON. Neither export sends your music to a server.</p></div>
-          <div class="export-actions">
-            <label for="bars">WAV bars <select id="bars"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select></label>
-            <button id="wav" class="btn export" type="button">Export WAV <span aria-hidden="true">↓</span></button>
-            <button id="save" class="btn secondary" type="button">Save pattern</button>
-            <label for="import" class="file-button">Load pattern <span aria-hidden="true">↑</span><input id="import" type="file" accept=".json,application/json" aria-label="Load a saved pattern JSON file"></label>
-          </div>
-        </section>
-        <p id="status" class="status" role="status" aria-live="polite">Ready. Press Play to enable your browser audio.</p>
-      </section>
-
-      <aside class="disclaimer"><span aria-hidden="true" class="info">i</span><div><strong>A browser experiment, not the full Android DAW</strong><p>This self-contained step sequencer is distinct from the existing <a href="/portable-synth/play/">Portable Synth browser keyboard</a> and the native Android Portable Synth Daw. It does not offer multitrack recording, effects chains, MIDI controller support or native format compatibility. Audio playback needs a browser with Web Audio; WAV export additionally needs OfflineAudioContext. Sound levels and export formats should be checked in your browser before release.</p></div></aside>
-    </main>
-    <footer class="footer"><span>© Unfire · Independent technology initiative</span><nav aria-label="Footer"><a href="/portable-synth/">Product overview</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@unfire.technology">Support</a></nav></footer>
-  </div>
+<script src="/assets/deck/travel.js" defer></script>
+<script src="/assets/deck/house.js" defer></script>
 </body>
 </html>

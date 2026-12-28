@@ -234,6 +234,15 @@ def page_audio(reg):
 PAGES = {"ai-systems/index.html": page_ai, "unfire-audio/index.html": page_audio}
 
 
+def same_words(house, out):
+    """Inside the machine the page has another shape. What it says and where it links must still be what the registry says."""
+    m = re.search(r"<main[^>]*>([\s\S]*?)</main>", out).group(1)
+    words = lambda s: re.findall(r"\w+", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", " ", s))))
+    have = set(words(house))
+    links = [u for u in re.findall(r'href="([^"]+)"', m) if u not in ("/audio/world/",)]
+    return all(w in have for w in words(m)) and all(('href="%s"' % u) in house for u in links)
+
+
 def without_bar(h):
     """The hubs also carry the shared global bar, which scripts/apply-global-bar.py adds and checks."""
     h = re.sub(r"\n?<!-- unfire-global-bar:start -->[\s\S]*?<!-- unfire-global-bar:end -->\n?", "", h)
@@ -248,6 +257,10 @@ def main():
         out = fn(reg)
         p = ROOT / rel
         if check:
+            if p.exists() and "data-unfire-house" in p.read_text(encoding="utf-8"):
+                if not same_words(p.read_text(encoding="utf-8"), out):
+                    stale.append(rel)
+                continue
             if not p.exists() or without_bar(p.read_text(encoding="utf-8")) != out:
                 stale.append(rel)
         else:

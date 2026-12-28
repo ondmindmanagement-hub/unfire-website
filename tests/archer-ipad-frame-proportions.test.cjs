@@ -8,7 +8,6 @@ const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
 const pages=[
   ['Corporate gallery','overview/index.html',/\.uf-archer-device--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
   ['Unfire Audio','audio/world/index.html',/\.am-device--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
-  ['Unfire Audio Store','audio/tienda/index.html',/\.am-frame--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
   ['Unfire Audio Catalog','audio/catalogo/index.html',/\.card--archer-ipad \.im img\{[^}]*aspect-ratio:1280\/894/]
 ];
 test('all ARCHER website iPad previews use true tablet frames',()=>{
@@ -20,7 +19,7 @@ test('all ARCHER website iPad previews use true tablet frames',()=>{
   }
 });
 test('iPhone framing remains independently proportioned',()=>{
-  for(const file of ['overview/index.html','audio/world/index.html','audio/tienda/index.html']){
+  for(const file of ['overview/index.html','audio/world/index.html']){
     const html=read(file);
     assert.match(html,/aspect-ratio:640\/1317/,file);
     assert.match(html,/archer-mobile-iphone-ui-20261029\.webp/,file);
