@@ -16,7 +16,7 @@ const {chromium}=require(process.env.UNFIRE_PLAYWRIGHT_PATH||'playwright');
    page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/audio/maletin/index.html*',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Booting 3D engine</title>'}));
    const t=Date.now();
-   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8791/audio/',{waitUntil:'domcontentloaded',timeout:30000});
+   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8791/audio/world/',{waitUntil:'domcontentloaded',timeout:30000});
    await page.waitForFunction(()=>{const e=document.querySelector('#unfireCaseFirstFrame img');return e?.complete&&e.naturalWidth>0},null,{timeout:10000});
    const before=await page.evaluate(()=>{
     const frame=document.querySelector('#unfireCaseFirstFrame'),img=frame.querySelector('img'),hint=document.querySelector('#unfireMobileTapHint'),r=frame.getBoundingClientRect(),hr=hint.getBoundingClientRect();

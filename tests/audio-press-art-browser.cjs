@@ -35,7 +35,7 @@ const {chromium}=require('playwright');
         assert(metrics.imageCount>=1,section+': '+v.name+' imagery');
         assert.deepEqual(metrics.broken,[],section+': '+v.name+' real image loading');
         assert(metrics.linkCount>=4,section+': '+v.name+' navigable');
-        assert(await page.locator('a[href="../"]').count()>=1,section+': '+v.name+' free game link');
+        assert(await page.locator('a[href="/audio/world/"]').count()>=1,section+': '+v.name+' free game link');
         assert(await page.locator('a[href^="mailto:hello@unfire.technology"]').count()>=1,section+': '+v.name+' press contact');
         assert.deepEqual(errors,[],section+': '+v.name+' javascript errors');
         assert.deepEqual(failed,[],section+': '+v.name+' failed image or page assets');

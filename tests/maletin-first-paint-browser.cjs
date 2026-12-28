@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
    await page.route('**/audio/maletin/index.html*',route=>
     route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html><title>intentionally delayed 3D scene</title></html>'}));
    const t0=Date.now();
-   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8767/audio/',{waitUntil:'domcontentloaded',timeout:30000});
+   await page.goto(process.env.UNFIRE_ENTRY_URL||'http://127.0.0.1:8767/audio/world/',{waitUntil:'domcontentloaded',timeout:30000});
    const first=await page.evaluate(()=>{const photo=document.getElementById('unfireCaseFirstFrame'),
     img=photo.querySelector('img'),fr=document.getElementById('malFrame'),pin=document.getElementById('heroPin');
     return{exists:!!photo,aboveFrame:photo.compareDocumentPosition(fr)&Node.DOCUMENT_POSITION_FOLLOWING,

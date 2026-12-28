@@ -27,7 +27,7 @@ async function exercise(spec) {
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message.slice(0, 250)));
     const started = Date.now();
-    await page.goto(host + '/audio/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.goto(host + '/audio/world/', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => {
       const fr = document.getElementById('malFrame');
       return document.getElementById('heroPin')?.classList.contains('scene-ready')
@@ -90,7 +90,7 @@ async function earlyLoadingTap(spec) {
       await new Promise(resolve => setTimeout(resolve, 1500));
       await route.continue();
     });
-    await page.goto(host + '/audio/', {waitUntil:'domcontentloaded',timeout:30000});
+    await page.goto(host + '/audio/world/', {waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForFunction(() => {
       const f = document.getElementById('unfireCaseFirstFrame'), i = f?.querySelector('img');
       return !!(i?.complete && i.naturalWidth && getComputedStyle(f).visibility !== 'hidden');
