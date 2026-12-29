@@ -289,3 +289,6 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
 .uf-steps{background:#050708}
 @media (max-width:920px){section{padding:72px 0}.uf-tiers{gap:64px}.uf-tier>.uf-tier-media{order:-1!important}.uf-ind-grid,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-tier,.funding-panel{gap:32px}.uf-steps ul{justify-content:flex-start}}
 @media (max-width:620px){:root{--side:18px;--g:16px}section{padding:56px 0}.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a,.uf-gallery-copy{padding:18px}#apps-energy .uf-gallery-copy{padding:18px}.uf-doors strong{padding:12px 14px 0}.uf-doors em{padding:4px 14px 14px}.uf-ecosystem-grid{grid-template-columns:minmax(0,1fr)}}
+/* one layer at a time: while a window is open the notice about storage waits, and comes back when it closes */
+html.uf-dlg-lock #unfire-cookie-banner,html.uf-dlg-lock .uf-steps,html.uf-dlg-lock #ask-unfire-host{visibility:hidden!important}
+.uf-adlg::backdrop,.uf-dlg::backdrop{background:rgba(3,5,6,.92)}
