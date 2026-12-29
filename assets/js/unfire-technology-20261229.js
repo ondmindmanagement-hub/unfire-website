@@ -21,6 +21,9 @@
  /* 4 · the shutters. A picture that has not arrived waits behind steel, and the shutter goes up when it is really there; the ones ahead are fetched before you get to them */
  const F=[...D.querySelectorAll('.uf-tier-media,.uf-f-media,.uf-line-media,.uf-auto-shot,.uf-gallery-media,.unfire-games-home-visual,.uf-ind-image')],up=e=>e.classList.remove('uf-wait');
  if('IntersectionObserver' in window){const near=new IntersectionObserver(L=>{for(const q of L)if(q.isIntersecting){near.unobserve(q.target);for(const m of q.target.querySelectorAll('img'))m.loading='eager'}},{rootMargin:'250% 0px'});
+  /* the films: their first frame is asked for before you arrive; if a device will not give it, the shutter still opens */
+  const films=new IntersectionObserver(L=>{for(const q of L)if(q.isIntersecting){films.unobserve(q.target);const v=q.target.querySelector('video');v.preload='auto';setTimeout(()=>up(q.target),5000)}},{rootMargin:'120% 0px'});
+  for(const e of D.querySelectorAll('.uf-hw-media')){const v=e.querySelector('video');if(!v||v.readyState>1)continue;e.classList.add('uf-shut','uf-wait');v.addEventListener('loadeddata',()=>up(e),{once:true});v.addEventListener('error',()=>up(e),{once:true,capture:true});films.observe(e)}
   for(const e of F){near.observe(e);const m=e.querySelector('img');if(!m||m.complete)continue;e.classList.add('uf-shut','uf-wait');const done=()=>{(m.decode?m.decode():Promise.resolve()).catch(()=>{}).then(()=>up(e))};m.addEventListener('load',done,{once:true});m.addEventListener('error',()=>up(e),{once:true})}}
  /* the notice about storage */
  const b=D.getElementById('unfire-cookie-banner'),K='unfire-cookie-consent';let said='x';try{said=localStorage.getItem(K)}catch{}if(b&&!said)b.style.display='flex';
