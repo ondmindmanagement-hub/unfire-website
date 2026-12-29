@@ -292,3 +292,52 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
 /* one layer at a time: while a window is open the notice about storage waits, and comes back when it closes */
 html.uf-dlg-lock #unfire-cookie-banner,html.uf-dlg-lock .uf-steps,html.uf-dlg-lock #ask-unfire-host{visibility:hidden!important}
 .uf-adlg::backdrop,.uf-dlg::backdrop{background:rgba(3,5,6,.92)}
+
+/* SCENES. One idea fills one screen, from the bars to the foot, on every screen that is wide and tall enough; and the page rests on them, so that no frame is ever left cut. */
+@media (min-width:921px) and (min-height:640px){
+ :root{--view:calc(100svh - var(--bar) - var(--steps))}
+ html{scroll-snap-type:y proximity;scroll-padding-top:calc(var(--bar) + var(--steps))}
+ .hero{padding-block:0!important}.hero .uf-ind-grid{min-height:calc(var(--view) - 53px);padding-block:24px;margin:0;box-sizing:border-box}.hero .uf-ind-bar{scroll-snap-align:start}
+ .hero .uf-doors{min-height:calc(var(--view) - 171px);box-sizing:border-box;padding-block:24px 0;margin:0;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}.hero .uf-ind-index{margin-bottom:24px}
+ .uf-tiers{gap:0}.uf-reach{padding-block:0}
+ .uf-tier,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-reach-head{min-height:var(--view);box-sizing:border-box;padding-block:24px;scroll-snap-align:start}
+ .uf-com,.uf-auto,.unfire-games-home{padding-block:0}
+ .uf-reach-head{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin:0}
+ .uf-reach-head h2{font-size:clamp(44px,6vw,84px);line-height:1.02}
+}
+@media (min-width:921px) and (min-height:860px){
+ /* chapters of cards: the title and its first row share the screen; what is left of the height goes to the pictures */
+ .uf-hw,.uf-fields,.uf-lines,.uf-rec,#audio,#funding,#contact,#unfire-ecosystem{padding-block:24px;box-sizing:border-box;min-height:var(--view);scroll-snap-align:start}
+ .uf-rec,#funding,#contact{display:flex;flex-direction:column;justify-content:center}
+ .uf-hw-head,.uf-f-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g);align-items:end;margin-bottom:24px}.uf-hw-head p,.uf-f-head p{margin:0;font-size:16px;line-height:24px}
+ .uf-lines-head{margin-bottom:24px}
+ .uf-hw h2,.uf-fields h2,.uf-lines h2,.uf-rec h2,#audio h2,#funding h2,#contact h2,#uf-ecosystem-title,.uf-gallery-intro h2{font-size:clamp(34px,3.3vw,46px)!important;line-height:1.06!important;margin-top:8px!important}
+ .uf-hw-item h3,.uf-f-item h3{margin-top:16px}.uf-hw-item>p,.uf-line>p,.uf-f-item>p{margin-bottom:16px}
+ .uf-hw-media>video{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 640px),230px)!important;object-fit:cover!important}
+ .uf-line-media>img{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 610px),230px)!important}
+ .uf-f-media>img{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 560px),300px)!important}
+ .uf-hw-note,.uf-f-note,.uf-lines-note{margin-top:16px}
+ .uf-f-item:nth-child(3){scroll-snap-align:start;scroll-margin-top:24px}
+ .uf-app-showcase{padding-block:0 24px}.uf-gallery-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g);padding-top:24px;margin-bottom:0;scroll-snap-align:start;align-items:end}.uf-gallery-intro>:not(p:not(:first-child)){grid-column:1}.uf-gallery-intro>p:not(:first-child){margin:0}
+ .uf-gallery-category,.uf-gallery-category+.uf-gallery-category{margin-top:0;padding-block:24px;box-sizing:border-box}
+ .uf-gallery-category+.uf-gallery-category{min-height:var(--view);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+ .uf-gallery-intro>.uf-gallery-taxonomy{grid-column:1/-1!important;margin:20px 0 24px}
+ .uf-gallery-media{height:clamp(170px,calc(var(--view) - 600px),380px)!important;min-height:0!important}#apps-audio .uf-gallery-media{height:clamp(170px,calc(var(--view) - 535px),380px)!important}#apps-control .uf-gallery-media,#apps-energy .uf-gallery-media{height:clamp(170px,calc(var(--view) - 400px),420px)!important}
+ .uf-f-grid{grid-template-rows:minmax(calc(var(--view) - 178px),auto) auto}.uf-f-item:nth-child(-n+2) .uf-f-media>img{height:clamp(110px,calc(var(--view) - 500px),520px)!important}
+ #audio .audio-grid,#audio .big-message{margin-top:32px}#audio .big-message{padding-top:32px}#audio .lead,.unfire-audio-entry{margin-top:16px}
+ .uf-ecosystem-head{margin-bottom:24px}.uf-ecosystem-group{margin-top:24px}.uf-ecosystem-group h3{margin-bottom:12px}.uf-ecosystem-note,.uf-ecosystem-cta{margin-top:20px}.uf-ecosystem-grid a{padding:16px 20px}
+}
+/* THE SHUTTERS. Steel slats with the teeth of a rack at the foot: they are down only while the picture is on its way */
+.uf-shut{position:relative;overflow:hidden}.uf-shut::after{content:"";position:absolute;z-index:3;inset:6px;border-radius:8px;pointer-events:none;transform:translate3d(0,calc(-100% - 14px),0);transition:transform .62s cubic-bezier(.55,.02,.18,1);background:conic-gradient(from 135deg at 50% 0,#8fa3ae 25%,#0000 0) 0 100%/14px 7px repeat-x,linear-gradient(#ffffff1a,#0000 12%,#0000 88%,#0006),repeating-linear-gradient(#2a343a 0 1px,#3b474e 1px 2px,#323d44 2px 26px,#1b2328 26px 27px)}
+.uf-shut.uf-wait::after{transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){.uf-shut::after{transition:none}}
+/* ONE LINE ACROSS. Cards that stand side by side share their rows, so every title, text and list starts at the same height */
+@media (min-width:921px){@supports (grid-template-rows:subgrid){
+ .uf-hw-grid,.uf-lines-grid,.uf-rec-grid{row-gap:0;margin-bottom:calc(var(--g)*-1)}
+ .uf-hw-item,.uf-line,.uf-rec-grid article{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0;align-content:start;margin-bottom:var(--g)}
+ .uf-hw-item,.uf-line{grid-row:span 5}.uf-rec-grid article{grid-row:span 4}
+ .uf-line h3,.uf-rec-links{min-height:0}
+}
+ .uf-f-item:not(.big) .uf-f-today{min-height:73px;box-sizing:border-box;align-items:flex-start}}
+@media (min-width:921px) and (min-height:860px){.uf-hw-media>video{aspect-ratio:auto!important;height:clamp(120px,calc(var(--view) - 677px),270px)!important}}
+@media (min-width:921px) and (max-width:1000px){.audio-item>strong{min-height:64px}}
