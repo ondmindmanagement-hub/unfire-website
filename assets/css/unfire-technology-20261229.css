@@ -70,7 +70,7 @@ section p{color:var(--uf-ink2);text-wrap:pretty}
 .uf-hw-item,.uf-line,.uf-f-item{display:flex;flex-direction:column;padding:22px;border:1px solid var(--uf-rule);border-radius:18px;background:#0a0e11}
 .uf-hw-item{cursor:pointer}.uf-hw-item:hover{border-color:var(--uf-orange)}
 .uf-hw-top{display:flex;justify-content:space-between;margin-bottom:16px;color:var(--uf-mute)}.uf-hw-open{color:var(--uf-orange-t)}
-.uf-hw-media{aspect-ratio:4/3;background:#e4e2de}.uf-hw-media video{width:100%;height:100%;object-fit:cover}
+.uf-hw-media{aspect-ratio:16/10;background:#e4e2de}.uf-hw-media video{width:100%;height:100%;object-fit:contain}
 .uf-hw-item h3,.uf-line h3,.uf-f-item h3{margin:22px 0 10px}.uf-line>.uf-mono{margin-top:22px}.uf-line h3{margin-top:10px}.uf-hw-item .uf-spec,.uf-line .uf-spec{margin-top:auto}.uf-hw-item>p,.uf-line>p{margin-bottom:22px}
 /* 4 · commission */
 .uf-com-grid,.uf-auto-grid,.unfire-games-home-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;align-items:center}

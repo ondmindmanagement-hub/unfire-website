@@ -98,7 +98,8 @@ const viewports = [
           return {radius:styles.borderRadius,shadow:styles.boxShadow,media};
         }));
         assert.equal(seamless.length,3);
-        for(const card of seamless){assert.equal(card.radius,'0px');assert.equal(card.shadow,'none');assert.equal(card.media.length,1);for(const m of card.media){assert.match(m.mask,/linear-gradient/);assert.equal(m.fit,'contain');}}
+        // Black house style: each concept film sits whole inside one framed panel, without a fade that hides its edges.
+        for(const card of seamless){assert.equal(card.radius,'14px');assert.match(card.shadow,/0px 0px 0px 1px/);assert.equal(card.media.length,1);for(const m of card.media){assert.equal(m.mask,'none');assert.equal(m.fit,'contain');}}
 
         // One video surface only; never a still poster underneath or a layout jump.
         const layers=await page.evaluate(()=>[...document.querySelectorAll('#hardware .uf-hw-media')].map(stage=>{
