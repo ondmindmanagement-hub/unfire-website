@@ -4,9 +4,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
+const read=(p)=>fs.readFileSync(path.join(root,p),'utf8')+(p==='index.html'?fs.readFileSync(path.join(root,'assets/css/unfire-technology-20261229.css'),'utf8'):'');
 const pages=[
-  ['Corporate gallery','overview/index.html',/\.uf-archer-device--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
+  ['Corporate gallery','index.html',/\.uf-archer-device--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
   ['Unfire Audio','audio/world/index.html',/\.am-device--ipad\{[^}]*aspect-ratio:1280\/894;[^}]*height:auto/],
   ['Unfire Audio Catalog','audio/catalogo/index.html',/\.card--archer-ipad \.im img\{[^}]*aspect-ratio:1280\/894/]
 ];
@@ -19,7 +19,7 @@ test('all ARCHER website iPad previews use true tablet frames',()=>{
   }
 });
 test('iPhone framing remains independently proportioned',()=>{
-  for(const file of ['overview/index.html','audio/world/index.html']){
+  for(const file of ['index.html','audio/world/index.html']){
     const html=read(file);
     assert.match(html,/aspect-ratio:640\/1317/,file);
     assert.match(html,/archer-mobile-iphone-ui-20261029\.webp/,file);

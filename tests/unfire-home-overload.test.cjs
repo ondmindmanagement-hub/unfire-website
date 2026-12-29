@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
-const home=fs.readFileSync('overview/index.html','utf8'), css=fs.readFileSync('assets/css/unfire-ember-20261123.css','utf8'), ember=fs.readFileSync('assets/js/unfire-ember-20261123.js','utf8'), hw=fs.readFileSync('assets/js/unfire-hw3d-20261123.js','utf8');
+const home=fs.readFileSync('index.html','utf8'), css=fs.readFileSync('assets/css/unfire-ember-20261123.css','utf8'), ember=fs.readFileSync('assets/js/unfire-ember-20261123.js','utf8'), hw=fs.readFileSync('assets/js/unfire-hw3d-20261123.js','utf8');
 test('institutional hero has a clean image and no numbered markers',()=>{
  const hero=home.slice(home.indexOf('class="hero unfire-real-hero'),home.indexOf('<section id="reach"'));
  assert.match(hero,/<div class="uf-ind-image">[\s\S]*?<img[\s\S]*?<\/div>\s*<figcaption class="uf-hero-caption">/);
@@ -55,7 +55,7 @@ test('graphics idle and async close guards',()=>{
  assert.match(hw,/if\(quiet>=3\)\{stop\(\);return;\}/);
  assert.match(hw,/generation!==token/);
  assert.match(ember,/pauseClosed\(\)/);
- assert.match(home,/for\(const record of records\)/);
+ assert.match(fs.readFileSync('assets/js/unfire-technology-20261229.js','utf8'),/for\(const record of records\)/);
 });
 test('hardware modal separates persistent controls from scrollable detail region',()=>{
  const dialog=home.slice(home.indexOf('<dialog id="uf-hw-dialog"'),home.indexOf('<dialog id="uf-atelier-dialog"'));
@@ -82,7 +82,7 @@ test('hardware performance budget and mobile expansion guard',()=>{
 test('lightweight hero bridge is present and content never waits on scroll reveal',()=>{
  assert.match(home,/class="uf-hero-bridge" href="#hardware"/);
  assert.match(home,/Software\. Systems\. Objects\./);
- assert.match(home,/id="ufHomeInstantPaint"/);
+ assert.doesNotMatch(home,/id="ufAdaptiveLoader"/,'The home never waits behind a loader');
  assert.doesNotMatch(ember,/classList\.add\('uf-reveal-on'\)/);
  assert.match(css,/main \[data-uf-reveal\].*opacity:1;transform:none;transition:none/);
  const below=home.slice(home.indexOf('<section id="reach"'),home.indexOf('</main>'));
@@ -114,7 +114,7 @@ test('editorial image hover is stationary and startup has a light fallback',()=>
  assert.match(css,/#fields \.uf-f-item:hover \.uf-f-media img\{transform:none;\}/);
  assert.match(css,/#reach::before\{content:none;\}/);
  assert.match(css,/#reach \.uf-tier-media img,#fields \.uf-f-media img\{transition:none;animation:none;transform:none;\}/);
- assert.match(home,/html,body\{background-color:#e1dfdb!important\}/);
+ assert.match(home,/<meta name="theme-color" content="#050708">/);
  assert.match(home,/v=20261125direct3d1/);
 });
 

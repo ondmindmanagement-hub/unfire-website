@@ -1,10 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#c4ced3">
-
+<html lang="en"><head>
+<!-- Adaptive loading: low-power mobile/tablet at startup, all devices only for detected stalls. -->
 <script id="ufAdaptiveBoot">(function(){
   try {
     var coarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
@@ -16,23 +12,17 @@
     setTimeout(function(){document.documentElement.classList.remove('uf-load-pending');},9000);
   } catch(e) {}
 })();</script>
-<title translate="no">Power · AI Energy Response Layer | Unfire</title>
+<link rel="stylesheet" href="/assets/css/unfire-adaptive-loading.css?v=20261023adaptive1">
+<script defer src="/assets/js/unfire-adaptive-loading.js?v=20261023adaptive1"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title translate="no">Power · AI Energy Response Layer | Unfire</title>
 <meta name="description" content="Working research demonstration of an explainable, human-approved energy scheduling assistant. Synthetic data, offline.">
-<link rel="canonical" href="https://unfire.technology/ai4climate-power/">
-<meta property="og:title" content="Power · AI Energy Response Layer | Unfire">
-<meta property="og:description" content="Working research demonstration of an explainable, human-approved energy scheduling assistant. Synthetic data, offline.">
-<meta property="og:url" content="https://unfire.technology/ai4climate-power/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/deck/shell.css" data-unfire-house>
-<link rel="stylesheet" href="/assets/deck/house.css">
-<style>@scope(.own){
-:scope{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#eaf1fa;background:#0b111b}
-*{box-sizing:border-box}:scope{margin:0;background:radial-gradient(circle at 85% -20%,#18375c 0,#0b111b 47%);min-height:100cqh}
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#eaf1fa;background:#0b111b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -20%,#18375c 0,#0b111b 47%);min-height:100vh}
 .wrap{max-width:1130px;margin:auto;padding:36px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
 .brand{font-size:19px;font-weight:750;letter-spacing:0.4px}.brand span{opacity:.48;font-size:13px;margin-left:12px;font-weight:500}
 .tag{padding:9px 14px;color:#a7d1ff;background:#102842;border:1px solid #2b4c74;border-radius:99px;font-size:12px;font-weight:700}
-h1{font-size:clamp(38px,6cqw,68px);letter-spacing:0.4px;margin:0;max-width:900px;line-height:1.04}
+h1{font-size:clamp(38px,6vw,68px);letter-spacing:0.4px;margin:0;max-width:900px;line-height:1.04}
 .lead{font-size:17px;color:#aab9cc;line-height:1.65;max-width:790px;margin:20px 0 30px}
 .subtle{font-size:12px;color:#90a3ba}.notice{padding:14px 18px;border:1px solid #365274;border-radius:14px;background:#122338;color:#c7d8ea;font-size:13px;margin-bottom:24px;line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px}
@@ -59,397 +49,27 @@ button:disabled{opacity:.55;cursor:not-allowed}
 footer{font-size:12px;color:#8494aa;line-height:1.6;max-width:850px;margin-top:26px}
 footer a{color:#a0c9ff}#approved{display:none;color:#bafce3;border-top:1px solid #315b5c;padding-top:10px;margin-top:12px}
 @media(max-width:790px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.metric .v{font-size:21px}.top{align-items:flex-start}.tag{max-width:180px;text-align:center}.wrap{padding:22px 13px 45px}}
+</style>
+<link rel="canonical" href="https://unfire.technology/ai4climate-power/">
+<meta property="og:title" content="Power · AI Energy Response Layer | Unfire">
+<meta property="og:description" content="Working research demonstration of an explainable, human-approved energy scheduling assistant. Synthetic data, offline.">
+<meta property="og:url" content="https://unfire.technology/ai4climate-power/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/css/unfire-display-typography-20261019.css?v=2">
+<link rel="stylesheet" href="/assets/css/unfire-compact-system-20261019.css?v=2">
+<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=4" data-unfire-global-bar>
+</head><body>
+<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/about/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-twin" aria-label="Unfire sites"><a href="/" data-on>TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/" aria-current="true">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/" aria-current="true">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
 
-
-:scope {
-  --unfire-display-tracking: 0.018em;
-}
-:scope  h1,
-:scope  h2,
-:scope  h3,
-:scope  h4,
-:scope  .statement,
-:scope  .big-message,
-:scope  .scale-panel-title,
-:scope  .funding-big,
-:scope  .product h3,
-:scope  .metric strong,
-:scope  [class*="hero-title"],
-:scope  [class*="display-title"] {
-  letter-spacing: var(--unfire-display-tracking) !important;
-  font-kerning: none !important;
-  font-feature-settings: "kern" 0, "liga" 0, "clig" 0 !important;
-  font-variant-ligatures: none !important;
-  word-spacing: normal !important;
-  text-rendering: geometricPrecision;
-  word-break: normal;
-  hyphens: none;
-}
-:scope  h1,
-:scope  h2,
-:scope  .statement,
-:scope  .scale-panel-title,
-:scope  [class*="hero-title"] {
-  text-wrap: balance;
-  max-width: 100%;
-}
-
-@media (max-width: 620px) {
-  :scope { --unfire-display-tracking: 0.014em; }
-  :scope  h1,
-  :scope  h2,
-  :scope  [class*="hero-title"] {
-    overflow-wrap: break-word;
-  }
-}
-@media (max-width: 370px) {
-  :scope { --unfire-display-tracking: 0.012em; }
-}
-
-
-#unfire-cookie-banner[style*="display: flex"] ~ #ask-unfire-host {
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-
-:scope {
-  --unfire-content-measure: 980px;
-  --unfire-card-radius: 18px;
-}
-:scope { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-:scope { font-size: 15px !important; }
-
-.notranslate[translate="no"] { unicode-bidi: isolate; }
-h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: normal; }
-:scope  h1 {
-  font-size: clamp(2.8rem, 5.8cqw, 5.5rem) !important;
-  line-height: 1.08 !important;
-}
-:scope  h2 {
-  font-size: clamp(1.8rem, 3.7cqw, 3.65rem) !important;
-  line-height: 1.14 !important;
-}
-:scope  h3 {
-  font-size: clamp(1.16rem, 2.1cqw, 1.55rem) !important;
-  line-height: 1.23 !important;
-}
-:scope  .lead,
-:scope  .hero .lead,
-:scope  .hero p.lead {
-  font-size: clamp(1rem, 1.7cqw, 1.25rem) !important;
-  line-height: 1.55 !important;
-}
-:scope  .eyebrow,
-:scope  .hero-kicker,
-:scope  .tag,
-:scope  .label,
-:scope  .product-type {
-  font-size: clamp(10px, .9cqw, 12px) !important;
-}
-header .brand, header .unfire-clean-brand, nav .brand {
-  font-size: clamp(15px, 1.3cqw, 19px) !important;
-}
-header nav a, header .nav a, header .back,
-header .nav-links a, nav .secondary {
-  font-size: clamp(11px, 1cqw, 13px) !important;
-}
-
-.own-main .card,
-.own-main .simple-card,
-.own-main .product,
-.own-main .sector {
-  border-radius: var(--unfire-card-radius) !important;
-}
-.own-main .card, .own-main .simple-card {
-  padding: clamp(18px, 2cqw, 26px) !important;
-}
-.own-main .cards, .own-main .grid, .own-main .three,
-.own-main .work-grid, .own-main .sector-grid {
-  gap: clamp(12px, 1.5cqw, 17px) !important;
-}
-
-.own-main a.button, .own-main .button, .own-main .btn, .own-main .main-email,
-.own-main .subnav a, .own-main .links a, .own-main .hero-actions a {
-  font-size: clamp(12px, 1cqw, 14px) !important;
-}
-.own-main .button, .own-main a.button, .own-main .main-email {
-  padding: 10px 17px !important;
-  min-height: 42px;
-}
-.own-main .hero { padding-top: clamp(66px, 7cqw, 92px) !important; padding-bottom: clamp(53px, 6cqw, 78px) !important; }
-.own-main section.features, .own-main section.family, .own-main section.faq,
-.own-main section.contact-options {
-  padding-top: clamp(44px, 5cqw, 61px) !important;
-  padding-bottom: clamp(45px, 5cqw, 67px) !important;
-}
-.own-main .family-head { margin-bottom: 23px !important; }
-.own-main .card .name { font-size: clamp(19px, 1.8cqw, 23px) !important; }
-.own-main .card .copy { font-size: 13px !important; line-height: 1.58 !important; }
-.own-main .card .platform { font-size: 11px !important; }
-.own-main .card .foot { gap: 12px; }
-
-:scope  #top .uf-hero-title,
-:scope  .own-main .uf-hero-title,
-:scope  .hero h1 {
-  font-size: clamp(3rem, 6cqw, 6.05rem) !important;
-  line-height: 1.03 !important;
-}
-:scope  #apps h2 {
-  font-size: clamp(2.2rem, 4.2cqw, 3.85rem) !important;
-  line-height: 1.12 !important;
-}
-:scope  #apps .uf-gallery-copy h3 {
-  font-size: clamp(1.25rem, 1.9cqw, 1.7rem) !important;
-}
-:scope  #apps.uf-app-showcase {
-  padding-top: clamp(64px, 6.5cqw, 90px) !important;
-  padding-bottom: clamp(68px, 7cqw, 95px) !important;
-}
-:scope  #apps .wrap { max-width: 1060px !important; }
-:scope  #apps .uf-gallery-intro { margin-bottom: 34px !important; }
-:scope  #apps .uf-gallery-grid { gap: 14px !important; }
-:scope  #apps .uf-gallery-card { border-radius: 18px !important; }
-:scope  #apps .uf-gallery-copy { padding: 19px 22px 23px !important; }
-:scope  #apps .uf-gallery-card--mobile .uf-gallery-media {
-  height: 365px !important; padding: 17px 17px 0 !important;
-}
-:scope  #apps .uf-gallery-subtitle { font-size: clamp(14px, 1.4cqw, 17px) !important; }
-:scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
-:scope  #unfire-clean-header-v2 .unfire-clean-inner {
-  min-height: 51px !important;
-}
-:scope  #unfire-clean-header-v2 .unfire-clean-mainbar {
-  height: 51px !important;
-}
-:scope  #unfire-clean-header-v2 .unfire-clean-inner {
-  height: 51px !important;
-}
-:scope  #unfire-clean-header-v2 .unfire-clean-brand {
-  height: 51px !important;
-}
-:scope  #unfire-clean-header-v2 .unfire-clean-nav {
-  height: 51px !important;
-  margin-left: clamp(26px, 4cqw, 50px) !important;
-  gap: clamp(11px, 1.25cqw, 19px) !important;
-}
-:scope  #unfire-clean-header-v2 .unfire-clean-nav a {
-  height: 51px !important; font-size: 11.5px !important;
-}
-
-:scope  > .own-main:not(.wrap) { padding-top: clamp(70px, 7cqw, 94px); padding-bottom: clamp(78px, 8cqw, 112px); }
-:scope  .own-main > section > .wrap,
-:scope  .own-main .hero > .wrap { max-width: var(--unfire-content-measure); }
-:scope  .rule { margin-top: 48px; margin-bottom: 48px; }
-:scope  .row { margin-top: 20px; margin-bottom: 20px; }
-footer { line-height: 1.55; }
-@media (max-width: 850px) {
-  :scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
-  :scope  #unfire-clean-header-v2 .unfire-clean-inner,
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
-    height: auto !important;
-  }
-  :scope  #unfire-clean-header-v2 .unfire-clean-brand { height: 44px !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
-    margin-left: 0 !important; min-height: 39px !important;
-  }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 39px !important; }
-}
-@media (max-width: 620px) {
-  :scope  h1 { font-size: clamp(2.45rem, 10cqw, 3.9rem) !important; }
-  :scope  h2 { font-size: clamp(1.65rem, 6.4cqw, 2.55rem) !important; }
-  :scope  .hero h1, :scope  .own-main .uf-hero-title {
-    font-size: clamp(2.5rem, 10.4cqw, 4rem) !important;
-  }
-  .own-main .hero { padding-top: 59px !important; padding-bottom: 51px !important; }
-  .own-main .card, .own-main .simple-card { padding: 20px !important; }
-  .own-main .card .copy { font-size: 13px !important; }
-  .own-main .button, .own-main a.button, .own-main .main-email { min-height: 44px; }
-  :scope  #apps .uf-gallery-grid { gap: 14px !important; }
-  :scope  #apps .uf-gallery-copy { padding: 18px 19px 22px !important; }
-  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 330px !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav {
-    height: auto !important; min-height: 80px !important;
-    gap: 0 4px !important;
-  }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 38px !important; font-size: 11px !important; }
-}
-@media (max-width: 380px) {
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { font-size: 10.5px !important; }
-  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 295px !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  :scope { scroll-behavior: auto; }
-}
-
-:scope  .own-main .funding-big,
-:scope  .own-main .scale-panel-title,
-:scope  .own-main .statement,
-:scope  .own-main .big-message {
-  font-size: clamp(1.95rem, 4.5cqw, 4rem) !important;
-  line-height: 1.12 !important;
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-:scope  .own-main .metric strong {
-  font-size: clamp(2.65rem, 5cqw, 4.5rem) !important;
-  line-height: 1.08 !important;
-}
-:scope  .own-main .uf-hero-copy {
-  font-size: clamp(16px, 1.55cqw, 19px) !important;
-  line-height: 1.55 !important;
-}
-:scope  .own-main .funding-panel {
-  gap: clamp(19px, 2.7cqw, 38px) !important;
-  margin-top: clamp(24px, 3.2cqw, 45px) !important;
-}
-@media (max-width: 900px) {
-  :scope  .own-main .funding-panel { grid-template-columns: minmax(0, 1fr) !important; }
-  :scope  .own-main .funding-big, :scope  .own-main .funding-copy { min-width: 0; }
-}
-
-
-:scope {
-  --unfire-content-measure: 920px;
-  --unfire-card-radius: 15px;
-}
-:scope  { font-size: 14.5px !important; line-height: 1.58; }
-:scope  h1 { font-size: clamp(2.55rem, 4.5cqw, 4.5rem) !important; line-height: 1.08 !important; }
-:scope  h2 { font-size: clamp(1.85rem, 3.25cqw, 3.15rem) !important; line-height: 1.14 !important; }
-:scope  h3 { font-size: clamp(1.12rem, 1.8cqw, 1.45rem) !important; }
-:scope  .lead { font-size: clamp(14px, 1.3cqw, 16.5px) !important; line-height: 1.62 !important; }
-:scope  .own-main .statement,
-:scope  .own-main .funding-big,
-:scope  .own-main .scale-panel-title,
-:scope  .own-main .big-message {
-  font-size: clamp(2rem, 3.45cqw, 3.2rem) !important;
-  line-height: 1.17 !important;
-}
-:scope  .own-main .metric strong { font-size: clamp(2.2rem, 3.7cqw, 3.55rem) !important; }
-:scope  #top .hero {
-  padding-top: clamp(56px, 5.7cqw, 78px) !important;
-  padding-bottom: clamp(54px, 5.8cqw, 79px) !important;
-  min-height: 0 !important;
-}
-:scope  #top .hero .hero-inner { min-height: 0 !important; }
-:scope  #top .hero .uf-hero-title,
-:scope  #top .hero h1 {
-  font-size: clamp(2.7rem, 4.4cqw, 4.35rem) !important;
-  line-height: 1.07 !important;
-  max-width: 950px !important;
-  margin-bottom: 21px !important;
-}
-:scope  #top .hero p,
-:scope  #top .hero .uf-hero-copy {
-  font-size: clamp(15px, 1.3cqw, 17px) !important;
-  line-height: 1.57 !important;
-  max-width: 670px !important;
-}
-:scope  #top .hero-kicker { font-size: 10px !important; margin-bottom: 19px !important; }
-:scope  #top .hero-actions { margin-top: 23px !important; gap: 10px !important; }
-:scope  #top .hero-actions a { column-gap: .3em !important; }
-:scope  #top > #company,
-:scope  #top > #work,
-:scope  #top > #audio,
-:scope  #top > #system,
-:scope  #top > #scale,
-:scope  #top > #funding,
-:scope  #top > #contact,
-:scope  #top > #strategic-expansion {
-  padding-top: clamp(54px, 5.3cqw, 76px) !important;
-  padding-bottom: clamp(57px, 5.5cqw, 82px) !important;
-}
-:scope  #top #company .statement { max-width: 900px !important; }
-:scope  #top #company .lead { margin-top: 25px !important; }
-:scope  #top .three,
-:scope  #top .work-grid,
-:scope  #top .sector-grid,
-:scope  #top .audio-grid { gap: clamp(12px, 1.35cqw, 16px) !important; }
-:scope  .own-main .simple-card,
-:scope  .own-main .product,
-:scope  .own-main .sector,
-:scope  .own-main .card { padding: clamp(17px, 1.75cqw, 23px) !important; }
-:scope  .own-main .product p,
-:scope  .own-main .simple-card p,
-:scope  .own-main .sector p,
-:scope  .own-main .system-row p,
-:scope  .own-main .funding-copy,
-:scope  .own-main .uf-gallery-copy p { font-size: 14px !important; line-height: 1.62 !important; }
-:scope  .own-main .eyebrow,
-:scope  .own-main .hero-kicker,
-:scope  .own-main .product-type { font-size: 10px !important; }
-:scope  .own-main a.button,
-:scope  .own-main .button,
-:scope  .own-main .btn,
-:scope  .own-main .hero-actions a {
-  font-size: 12px !important;
-  min-height: 40px !important;
-  padding: 10px 16px !important;
-}
-:scope  #apps.uf-app-showcase { padding-block: clamp(57px, 6cqw, 78px) !important; }
-:scope  #apps h2 { font-size: clamp(2rem, 3.6cqw, 3.4rem) !important; }
-:scope  #apps .uf-gallery-intro { margin-bottom: 29px !important; }
-:scope  #apps .uf-gallery-grid { gap: 12px !important; }
-:scope  #apps .uf-gallery-card { border-radius: 15px !important; }
-:scope  #apps .uf-gallery-copy { padding: 16px 18px 19px !important; }
-:scope  #apps .uf-gallery-copy h3 { font-size: clamp(17px, 1.7cqw, 23px) !important; }
-:scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 315px !important; padding: 14px 14px 0 !important; }
-:scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
-:scope  #unfire-clean-header-v2 .unfire-clean-inner,
-:scope  #unfire-clean-header-v2 .unfire-clean-brand,
-:scope  #unfire-clean-header-v2 .unfire-clean-nav,
-:scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 48px !important; min-height: 48px !important; }
-:scope  #unfire-clean-header-v2 .unfire-clean-nav a { font-size: 11px !important; }
-:scope  #unfire-clean-header-v2 .unfire-clean-brand { font-size: 14px !important; }
-:scope  footer { font-size: 12.5px; }
-@media (max-width: 850px) {
-  :scope  #unfire-clean-header-v2 .unfire-clean-mainbar,
-  :scope  #unfire-clean-header-v2 .unfire-clean-inner,
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav { height: auto !important; min-height: 0 !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-brand { height: 44px !important; min-height: 44px !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 40px !important; min-height: 40px !important; }
-}
-@media (max-width: 620px) {
-  :scope  h1 { font-size: clamp(2.15rem, 8.4cqw, 3.15rem) !important; }
-  :scope  h2 { font-size: clamp(1.65rem, 6.2cqw, 2.3rem) !important; }
-  :scope  #top .hero .uf-hero-title,
-  :scope  #top .hero h1 { font-size: clamp(2.2rem, 8.8cqw, 3.25rem) !important; }
-  :scope  #top .hero { padding-top: 48px !important; padding-bottom: 50px !important; }
-  :scope  #top .hero p { font-size: 15px !important; }
-  :scope  #top > #company,
-  :scope  #top > #work,
-  :scope  #top > #audio,
-  :scope  #top > #system,
-  :scope  #top > #scale,
-  :scope  #top > #funding,
-  :scope  #top > #contact,
-  :scope  #top > #strategic-expansion { padding-block: 52px !important; }
-  :scope  .own-main .statement,
-  :scope  .own-main .funding-big,
-  :scope  .own-main .scale-panel-title { font-size: clamp(1.8rem, 7.1cqw, 2.5rem) !important; }
-  :scope  .own-main .simple-card,
-  :scope  .own-main .product,
-  :scope  .own-main .sector,
-  :scope  .own-main .card { padding: 18px !important; }
-  :scope  .own-main a.button,
-  :scope  .own-main .button,
-  :scope  .own-main .btn,
-  :scope  .own-main .hero-actions a { min-height: 44px !important; }
-  :scope  #apps .uf-gallery-card--mobile .uf-gallery-media { height: 300px !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav { height: auto !important; min-height: 78px !important; }
-  :scope  #unfire-clean-header-v2 .unfire-clean-nav a { height: 39px !important; min-height: 39px !important; }
-}
-}</style>
-<script src="/assets/deck/first.js"></script>
-</head>
-<body>
-<a class="skip vh" href="#main">Skip to content</a>
-<div class="case">
-<div class="glass">
-<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/about/">ABOUT</a><a href="/public-record/">PUBLIC RECORD</a><a href="/press/">PRESS</a><a href="/support/">SUPPORT</a><a href="/contact/">CONTACT</a><a href="/#map">MAP</a></nav></header>
-<div class="rooms"><main class="page tool" id="main" tabindex="-1"><div class="own ">
-
-<div class="wrap own-main" role="region" aria-label="Content">
+<div id="ufAdaptiveLoader" role="status" aria-live="polite" aria-hidden="true" data-active="false">
+  <div class="uf-load-card">
+    <span class="uf-load-emblem" aria-hidden="true"></span>
+    <strong class="uf-load-brand" translate="no">UNFIRE</strong>
+    <span class="uf-load-label" id="ufAdaptiveLabel">Preparing the experience…</span>
+  </div>
+</div>
+<main class="wrap">
 <div class="top"><div class="brand"><span class="notranslate" translate="no">UNFIRE</span> <span>POWER / RESEARCH</span></div><div class="tag">AI4CLIMATE · 2026 DEMO</div></div>
 <h1>Make flexible energy use easier to schedule.</h1>
 <p class="lead">An experimental decision aid for Spanish households and small businesses. It uses a simple trained forecasting model to rank electricity-use windows, explains the trade-off, and leaves every decision with the person.</p>
@@ -471,17 +91,8 @@ footer { line-height: 1.55; }
 <button id="recommend">Recommend a window</button><div class="result"><div class="subtle">SUGGESTION · REQUIRES HUMAN APPROVAL</div><strong id="window">Calculating…</strong><p id="why">No equipment or account is controlled.</p><div id="approved">✓ Approved locally as a hypothetical plan. No device command or booking has been executed.</div></div>
 <button id="approve" class="secondary">Accept suggestion (local only)</button>
 </section></div>
-<footer><b>Method &amp; safeguards.</b> An offline deterministic sample-data generator creates repeatable price curves. A k-nearest-neighbours regressor estimates each future hour from historical hour-of-day patterns. A transparent contiguous-window search uses model estimates to find a cheaper feasible start time. A real 90-day pilot would add authorised historical price feeds, time-aligned grid emissions measurements, uncertainty calibration and opt-in household feedback; no emissions proxy is used in this demo. Incorrect advice is possible. Always verify real tariffs and constraints before changing consumption. The Power Energy Prices iOS application is a separate product; this research demonstrator does not claim to implement autonomous appliance control. <a href="https://unfire.technology/" target="_blank" rel="noopener"><span class="notranslate" translate="no">Unfire</span></a>.</footer>
-</div>
-
-
-</div></main></div>
-<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
-</div>
-<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
-</div>
-<canvas class="lock" aria-hidden="true"></canvas>
-<script>
+<footer><b>Method & safeguards.</b> An offline deterministic sample-data generator creates repeatable price curves. A k-nearest-neighbours regressor estimates each future hour from historical hour-of-day patterns. A transparent contiguous-window search uses model estimates to find a cheaper feasible start time. A real 90-day pilot would add authorised historical price feeds, time-aligned grid emissions measurements, uncertainty calibration and opt-in household feedback; no emissions proxy is used in this demo. Incorrect advice is possible. Always verify real tariffs and constraints before changing consumption. The Power Energy Prices iOS application is a separate product; this research demonstrator does not claim to implement autonomous appliance control. <a href="https://unfire.technology/" target="_blank" rel="noopener"><span class="notranslate" translate="no">Unfire</span></a>.</footer>
+</main><script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -531,7 +142,6 @@ calculate();
 window.UNFIRE_DEMO_TEST={prediction,mae,score,calculate};
 })();
 </script>
-<script src="/assets/deck/travel.js" defer></script>
-<script src="/assets/deck/house.js" defer></script>
-</body>
-</html>
+<!-- Sr. Dante: Unfire public web assistant (speech opt-in) -->
+<script src="/assets/js/ask-unfire.js?v=20261123-1" defer></script>
+</body></html>
