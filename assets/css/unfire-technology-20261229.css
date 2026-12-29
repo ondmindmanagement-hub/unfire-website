@@ -227,3 +227,63 @@ html body #uf-hw-dialog .uf-dlg-desc{font-size:15px;line-height:1.55;margin-bott
 #uf-hw-dialog .uf-3d-status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--uf-ink2);font:500 12px/1.6 var(--uf-mono);letter-spacing:.045em;}
 #uf-hw-dialog .uf-3d-status[hidden]{display:none;}
 #uf-hw-dialog.loading3d .uf-dlg-badge,#uf-hw-dialog.error3d .uf-dlg-badge{visibility:hidden;}
+
+/* THE ORDER · one ruler for the whole page. 29 Dec 2026
+   1200 wide, twelve columns, 24 between them. Everything begins and ends on one of those lines; every distance is a multiple of 8. */
+:root{--g:24px;--side:24px}
+.wrap,.uf-steps ul,section+section::before,body>#unfire-global-bar .ugb-in{width:min(100% - 2*var(--side),1200px)!important;max-width:1200px!important}
+body>#unfire-global-bar .ugb-in{padding:0!important;margin-inline:auto!important}
+.uf-steps ul{gap:24px;justify-content:space-between}.uf-steps li{flex:0 0 auto}.uf-steps a{padding:0}.uf-steps a[aria-current]::after{left:0;right:0}
+section{padding:96px 0}
+/* the frame of a picture is part of the picture: it does not step over the line */
+.uf-ind-image,.uf-tier-media,.uf-hw-media,.uf-f-media,.uf-line-media,.uf-auto-shot,.uf-com-fig img,.unfire-games-home-visual,.uf-com-media{border:1px solid #2b363e;padding:5px;box-shadow:none;border-radius:16px;background:#0b0f12}
+.uf-ind-image img,.uf-tier-media img,.uf-f-media img,.uf-line-media img,.uf-auto-shot img,.uf-hw-media video,.unfire-games-home-visual img{border-radius:10px;width:100%;height:100%;object-fit:cover}
+.uf-com-fig img{width:100%}.uf-hw-media video{background:#e4e2de}
+.uf-ind-image,.uf-tier-media,.uf-hw-media,.uf-f-media,.uf-line-media,.uf-auto-shot,.unfire-games-home-visual,.uf-com-fig img{aspect-ratio:16/10;object-fit:cover}
+/* every chapter opens in the same way: what it is, its name, one sentence */
+.uf-reach-head,.uf-hw-head,.uf-f-head,.uf-lines-head,.uf-rec-head,.uf-gallery-intro,.uf-ecosystem-head{display:block;max-width:none;margin:0 0 48px}
+.uf-mono:not(.uf-ind-bar,.uf-hw-top,.uf-f-top),.eyebrow,.hero-kicker,.uf-gallery-kicker,.uf-ecosystem-kicker{display:block;line-height:24px}.uf-gate span,.uf-tier-bring .uf-mono,.uf-f-today .uf-mono{display:inline}
+main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro h2,.uf-com h2,.uf-auto h2,.unfire-games-home h2{margin:16px 0 0!important;max-width:none}
+.uf-doors h2,.uf-gallery-category h3{margin:0!important}
+.uf-reach-head p,.uf-hw-head p,.uf-f-head p,.uf-gallery-subtitle,.uf-ecosystem-head>p:last-child,#audio .lead{margin-top:24px;max-width:694px;font-size:18px;line-height:28px}
+.uf-hw-note,.uf-f-note,.uf-lines-note,.uf-rec-note,.uf-gallery-footnote,.uf-ecosystem-note{margin-top:32px;max-width:694px;line-height:24px}
+.uf-ind-actions{margin-top:32px;gap:16px}.uf-btn,.unfire-games-home-cta,.unfire-audio-entry,.uf-ecosystem-cta{min-height:48px;padding:0 24px}
+/* cards: same corner, same margin inside, same gap */
+.uf-doors ul,.uf-hw-grid,.uf-lines-grid,.uf-f-grid,.uf-rec-grid,.uf-gallery-grid,.audio-grid,.uf-ecosystem-grid{gap:var(--g)}
+.uf-doors a,.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.uf-gallery-card,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-hero-bridge{border:1px solid var(--uf-rule);border-radius:16px;background:#0a0e11}
+.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a{padding:24px}
+.uf-doors strong{padding:16px 24px 0}.uf-doors em{padding:8px 24px 24px}.uf-hero-bridge{padding:16px 24px;margin-top:16px}.uf-hero-caption{margin-top:16px}
+.uf-doors{padding-top:32px}.uf-doors ul{margin-top:24px}.uf-ind-index{margin-top:24px}.uf-gallery-copy{padding:24px}.uf-gallery-taxonomy{gap:16px;margin-top:32px}
+.uf-hw-item h3,.uf-line h3,.uf-f-item h3{margin:24px 0 8px}.uf-line h3{margin-top:8px}.uf-line>.uf-mono{margin-top:24px}.uf-hw-top,.uf-f-top{margin-bottom:16px}
+.uf-gallery-category{padding-top:48px}.uf-gallery-category+.uf-gallery-category{margin-top:48px}.uf-gallery-category-head{margin-bottom:24px;align-items:start}.uf-gallery-category-count{line-height:32px}.uf-gallery-category-head p{margin-top:8px}.uf-store{gap:16px;margin-top:24px!important}
+.audio-grid{margin-top:48px}.big-message{margin-top:48px;padding-top:48px}.funding-panel{margin-top:48px;padding-top:48px}
+.uf-ecosystem-group{margin-top:48px}.uf-ecosystem-group h3{margin-bottom:24px}.uf-ecosystem-cta{margin-top:32px}.uf-principles{margin-top:24px}
+#audio .wrap{display:flex;flex-direction:column;align-items:stretch}#audio .eyebrow{order:1}#audio h2{order:2}#audio .lead{order:3}.unfire-audio-entry{order:4;align-self:flex-start;margin-top:32px}.audio-grid{order:5}.big-message{order:6}
+.unfire-games-home-cta{margin-top:32px}.unfire-games-home-copy>p,.uf-com-copy>p,.uf-auto-grid>div>p:not(.uf-auto-small),.uf-tier-body>p,.uf-ind-lead{margin-top:24px;font-size:18px;line-height:28px}
+.unfire-games-home-visual span{left:20px;bottom:20px}
+.uf-tiers{gap:96px}.uf-tier h3{margin:16px 0 0}.uf-hero-title{margin:16px 0 0}
+.uf-ind-index{gap:var(--g);border:0;border-radius:0;background:none;overflow:visible}.uf-ind-index a,.uf-ind-index a+a,.uf-ind-index a:nth-child(n+3){border:1px solid var(--uf-rule)!important;border-radius:16px;background:#0a0e11}.uf-ind-index a:hover{border-color:var(--uf-orange)!important}
+.unfire-audio-entry{gap:.28em}.uf-foot-fields,.uf-foot-end{max-width:none!important}#apps-energy .uf-gallery-copy>.uf-gallery-type{font-size:12.5px!important}
+@media (min-width:921px){
+ .uf-hero-title{font-size:clamp(38px,4.3vw,60px)}.uf-com h2,.uf-auto h2,.unfire-games-home h2{font-size:clamp(34px,3.7vw,52px)}
+ /* words on the first five columns, the picture on the last six, always on the same side */
+ .uf-ind-grid,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-tier,.funding-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);align-items:center}
+ .uf-ind-grid>:first-child,.uf-com-grid>:first-child,.uf-auto-grid>:first-child,.unfire-games-home-layout>:first-child,.uf-tier>.uf-tier-body,.funding-panel>:first-child{grid-column:1/span 5;grid-row:1;order:0}
+ .uf-ind-grid>:last-child,.uf-com-grid>:last-child,.uf-auto-grid>:last-child,.unfire-games-home-layout>:last-child,.uf-tier>.uf-tier-media,.uf-tier:nth-child(even)>.uf-tier-media,.funding-panel>:last-child{grid-column:7/span 6;grid-row:1;order:0}
+ .funding-panel{align-items:start}
+ .uf-foot-top{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g)}.uf-foot-top>:nth-child(1){grid-column:1/span 5}.uf-foot-top>:nth-child(2){grid-column:7/span 3}.uf-foot-top>:nth-child(3){grid-column:10/span 3}
+ #apps-energy .uf-gallery-media{flex:0 0 calc(50% + 1px)}#apps-energy .uf-gallery-copy{padding:24px 48px}
+ /* neighbours share their lines: the names, the words and the tables of a row stand level */
+ @supports (grid-template-rows:subgrid){
+  .uf-hw-item{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-hw-grid{grid-template-rows:auto auto auto 1fr auto}
+  .uf-line{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-lines-grid{grid-template-rows:auto auto auto 1fr auto}
+  .uf-f-item{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-f-grid{row-gap:0}.uf-f-item:nth-child(n+3){margin-top:var(--g)}
+  .uf-hw-item>*,.uf-line>*,.uf-f-item>*{min-width:0}
+  .uf-hw-item .uf-spec,.uf-line .uf-spec,.uf-f-today{margin-top:0;align-self:start}
+ }
+}
+@media (min-width:621px){@supports (grid-template-rows:subgrid){.uf-rec-grid,.audio-grid{row-gap:0}.uf-rec-grid article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.audio-item{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.uf-rec-grid h3{margin:16px 0 8px}.audio-item strong{margin:16px 0 8px}.uf-rec-links{align-self:start;margin-top:0}}}
+@media (min-width:621px) and (max-width:1100px){.uf-rec-grid article:nth-child(n+3){margin-top:var(--g)}}
+@media (min-width:621px) and (max-width:920px){.audio-item+.audio-item{margin-top:var(--g)}}
+@media (max-width:920px){section{padding:72px 0}.uf-tiers{gap:64px}.uf-tier>.uf-tier-media{order:-1!important}.uf-ind-grid,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-tier,.funding-panel{gap:32px}.uf-steps ul{justify-content:flex-start}}
+@media (max-width:620px){:root{--side:18px;--g:16px}section{padding:56px 0}.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a,.uf-gallery-copy{padding:18px}#apps-energy .uf-gallery-copy{padding:18px}.uf-doors strong{padding:12px 14px 0}.uf-doors em{padding:4px 14px 14px}.uf-ecosystem-grid{grid-template-columns:minmax(0,1fr)}}
