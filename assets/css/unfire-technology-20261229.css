@@ -273,17 +273,19 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
  .funding-panel{align-items:start}
  .uf-foot-top{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g)}.uf-foot-top>:nth-child(1){grid-column:1/span 5}.uf-foot-top>:nth-child(2){grid-column:7/span 3}.uf-foot-top>:nth-child(3){grid-column:10/span 3}
  #apps-energy .uf-gallery-media{flex:0 0 calc(50% + 1px)}#apps-energy .uf-gallery-copy{padding:24px 48px}
- /* neighbours share their lines: the names, the words and the tables of a row stand level */
- @supports (grid-template-rows:subgrid){
-  .uf-hw-item{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-hw-grid{grid-template-rows:auto auto auto 1fr auto}
-  .uf-line{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-lines-grid{grid-template-rows:auto auto auto 1fr auto}
-  .uf-f-item{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.uf-f-grid{row-gap:0}.uf-f-item:nth-child(n+3){margin-top:var(--g)}
-  .uf-hw-item>*,.uf-line>*,.uf-f-item>*{min-width:0}
-  .uf-hw-item .uf-spec,.uf-line .uf-spec,.uf-f-today{margin-top:0;align-self:start}
- }
 }
-@media (min-width:621px){@supports (grid-template-rows:subgrid){.uf-rec-grid,.audio-grid{row-gap:0}.uf-rec-grid article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.audio-item{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.uf-rec-grid h3{margin:16px 0 8px}.audio-item strong{margin:16px 0 8px}.uf-rec-links{align-self:start;margin-top:0}}}
-@media (min-width:621px) and (max-width:1100px){.uf-rec-grid article:nth-child(n+3){margin-top:var(--g)}}
-@media (min-width:621px) and (max-width:920px){.audio-item+.audio-item{margin-top:var(--g)}}
+/* neighbours share their lines, with nothing that Safari and Chrome understand in two ways: a name takes two lines where the cards are narrow, and what closes a card stands at its foot */
+.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item{display:flex;flex-direction:column;align-items:stretch}
+.uf-hw-item>*,.uf-line>*,.uf-f-item>*,.uf-rec-grid article>*,.audio-item>*{flex:none;min-width:0}
+.uf-hw-item>p,.uf-line>p,.uf-f-item>p{flex:1 0 auto;margin-bottom:24px}.uf-rec-grid article>p{flex:1 0 auto}
+.uf-hw-item .uf-spec,.uf-line .uf-spec,.uf-f-today,.uf-rec-links{margin-top:0}.uf-f-grid{row-gap:var(--g)}
+.uf-rec-grid h3{margin:16px 0 8px}.audio-item strong{margin:16px 0 8px}
+@media (min-width:921px){.uf-line h3,.uf-f-item:not(.big) h3{min-height:2.4em}.uf-hw-item .uf-spec,.uf-line .uf-spec{min-height:0}}
+@media (min-width:621px){.uf-rec-grid article>.uf-mono{min-height:48px}.uf-rec-grid h3{min-height:2.4em}.uf-rec-links{min-height:80px;align-content:flex-start}}
+@media (min-width:621px) and (max-width:1100px){.uf-rec-grid h3{min-height:0}}
+/* a picture gives its frame its height, and not the other way round */
+.uf-ind-image,.uf-tier-media,.uf-hw-media,.uf-f-media,.uf-line-media,.uf-auto-shot,.unfire-games-home-visual{aspect-ratio:auto!important;height:auto!important}
+.uf-ind-image>img,.uf-tier-media>img,.uf-hw-media>video,.uf-f-media>img,.uf-line-media>img,.uf-auto-shot>img,.unfire-games-home-visual>img{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important}
+.uf-steps{background:#050708}
 @media (max-width:920px){section{padding:72px 0}.uf-tiers{gap:64px}.uf-tier>.uf-tier-media{order:-1!important}.uf-ind-grid,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-tier,.funding-panel{gap:32px}.uf-steps ul{justify-content:flex-start}}
 @media (max-width:620px){:root{--side:18px;--g:16px}section{padding:56px 0}.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a,.uf-gallery-copy{padding:18px}#apps-energy .uf-gallery-copy{padding:18px}.uf-doors strong{padding:12px 14px 0}.uf-doors em{padding:4px 14px 14px}.uf-ecosystem-grid{grid-template-columns:minmax(0,1fr)}}
