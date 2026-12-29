@@ -4,8 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
-const pages=['overview/index.html','audio/world/index.html','audio/tienda/index.html','audio/catalogo/index.html','archer/index.html'];
+const read=(p)=>fs.readFileSync(path.join(root,p),'utf8')+(p==='index.html'?fs.readFileSync(path.join(root,'assets/css/unfire-technology-20261229.css'),'utf8'):'');
+const pages=['index.html','audio/world/index.html','audio/tienda/index.html','audio/catalogo/index.html','archer/index.html'];
 const phone='archer-mobile-iphone-ui-20261029.webp';
 const ipad='archer-mobile-ipad-landscape-20261122.webp';
 
@@ -18,7 +18,7 @@ test('all five public Archer touchpoints use actual existing separate mobile ass
   }
 });
 test('unreleased previews are never labeled as the shipping App Store build',()=>{
-  for(const file of ['overview/index.html','audio/world/index.html','audio/tienda/index.html','archer/index.html']){
+  for(const file of ['index.html','audio/world/index.html','audio/tienda/index.html','archer/index.html']){
     const s=read(file);
     assert.match(s,/development|unreleased|upcoming/i,file+' needs clear version distinction');
   }
@@ -29,7 +29,7 @@ test('unreleased previews are never labeled as the shipping App Store build',()=
 test('interactive purchase and preview links are distinct and functional destinations',()=>{
   const s=read('archer/index.html');
   assert.match(s,/href="https:\/\/apps\.apple\.com\/es\/app\/archer-for-iphone-ipad\/id6822109610"/);
-  assert.match(s,/href="\/audio\/#archer-mobile-preview"/);
+  assert.match(s,/href="\/audio\/world\/#archer-mobile-preview"/);
   assert.match(read('audio/world/index.html'),/href="\/apps\/archer-mobile\/"/);
   assert.match(read('audio/tienda/index.html'),/href="#archer-current-app"/);
 });

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const home = read('overview/index.html');
+const home = read('index.html');
 const standards = read('research/benchmarks/index.html');
 const research = read('research/index.html');
 const disallowed = ['hIwSHZT-eoQ', 'EbNaVOHnnvo', 'gM_wsjJBctM'];

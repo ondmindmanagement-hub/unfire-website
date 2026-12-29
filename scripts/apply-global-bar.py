@@ -91,11 +91,11 @@ def bar(path, offset=False):
         active = href == cur or (href == "/audio/" and cur == "/unfire-audio/")
         ac = ' aria-current="true"' if active else ""
         return f'<li><a href="{href}"{ac}>{html.escape(label)}</a></li>'
-    # The same switch as the two homes: from any page, one touch to Technology, to Audio or to the map.
+    # The switch between the two homes: from any page, one touch to Technology or to Audio. The map belongs to Audio.
     au = path.startswith(("/audio/", "/unfire-audio/", "/portable-synth/", "/mp3-music-player/"))
     twin = ('<nav class="ugb-twin" aria-label="Unfire sites">' + "".join(
         f'<a href="{u}"{" data-on" if on else ""}>{n}</a>' for n, u, on in
-        (("TECHNOLOGY", "/", not au), ("AUDIO", "/audio/", au), ("MAP", "/#map", False))) + "</nav>")
+        (("TECHNOLOGY", "/", not au), ("AUDIO", "/audio/", au)) + ((("MAP", "/audio/#map", False),) if au else ())) + "</nav>")
     items = "".join(li(l, h) for l, h in NAV)
     return (f'{START}<div id="unfire-global-bar" data-section="{cur}"{" data-offset-header" if offset else ""}><div class="ugb-in">'
             f'<a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no">'

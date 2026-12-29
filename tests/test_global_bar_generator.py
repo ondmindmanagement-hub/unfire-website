@@ -13,7 +13,7 @@ spec.loader.exec_module(bar)
 class GlobalBarGenerationTests(unittest.TestCase):
     def test_all_published_targets_match_generator(self):
         pages = bar.targets()
-        self.assertGreaterEqual(len(pages), 1)
+        self.assertGreaterEqual(len(pages), 70)
         for rel in pages:
             with self.subTest(page=rel):
                 content = (ROOT / rel).read_text(encoding="utf-8")
@@ -41,8 +41,7 @@ class GlobalBarGenerationTests(unittest.TestCase):
 
     def test_hyperwave_embedded_3d_does_not_show_site_bar(self):
         html = (ROOT / "hyperwave-hardware/index.html").read_text(encoding="utf-8")
-        self.assertIn('/assets/deck/first.js', html)
-        self.assertIn("add('embed')", (ROOT / 'assets/deck/first.js').read_text(encoding='utf-8'))
+        self.assertIn('html.embed #unfire-global-bar', html)
 
 
 if __name__ == "__main__":

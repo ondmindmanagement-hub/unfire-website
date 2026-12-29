@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const games=read('games/index.html');
-const home=read('overview/index.html');
+const home=read('index.html');
 const sitemap=read('sitemap.xml');
 test('landing retains English-only, semantic, accessible navigation',()=>{
   for(const term of ['lang="en"','id="content"','data-en=','aria-labelledby="hero-title"','id="gallery"','id="hyperwave"','id="online"','id="install"'])assert.ok(games.includes(term),term);
@@ -45,7 +45,7 @@ test('shared-family wording does not claim universal synchronization',()=>{
   assert.ok(games.includes('href="../audio/press/"'));
 });
 test('home retains its existing Audio and Apps and adds Games once per nav',()=>{
-  assert.equal((home.match(/href="\/games\/" class="notranslate"/g)||[]).length,2);
+  assert.equal((home.match(/<a href="\/games\/"[^>]*>Games<\/a>/g)||[]).length,2);
   assert.ok(home.includes('id="games" class="unfire-games-home"'));
   assert.ok(home.includes('id="audio"'));
   assert.ok(home.includes('id="apps"'));

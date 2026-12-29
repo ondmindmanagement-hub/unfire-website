@@ -50,7 +50,7 @@ jobs:
           grep -Fq 'const LV = [1, 3, 8]' audio/maletin/game-engine-v50.js
           grep -Fq 'NANO_CINEMA' audio/maletin/game-engine-v50.js
           grep -Fq 'robot-customization.js' audio/maletin/index.html
-          grep -Fq 'href="/games/"' overview/index.html
+          grep -Fq 'href="/games/"' index.html
           grep -Fq 'Y porque el 9 ya estaba elegido.' audio/maletin/index.html
           test -s games/index.html
           git diff --check

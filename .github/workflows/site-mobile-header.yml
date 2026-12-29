@@ -2,7 +2,7 @@ name: Unfire responsive site header
 on:
   pull_request:
     paths:
-      - 'overview/index.html'
+      - 'index.html'
       - 'assets/css/unfire-unified-header-20261020.css'
       - 'tests/unfire-mobile-header.test.cjs'
       - '.github/workflows/site-mobile-header.yml'
@@ -23,4 +23,4 @@ jobs:
         run: |
           python3 -m http.server 8769 --bind 127.0.0.1 > /tmp/unfire-header-http.log 2>&1 &
           sleep 2
-          UNFIRE_MOBILE_HEADER_URL=http://127.0.0.1:8769/overview/ node tests/unfire-mobile-header.test.cjs
+          UNFIRE_MOBILE_HEADER_URL=http://127.0.0.1:8769/ node tests/unfire-mobile-header.test.cjs

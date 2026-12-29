@@ -1,228 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#c4ced3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'unsafe-inline' 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; font-src 'self'">
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Unfire Power Web Lab is a private, local-first electricity cost simulator for user-provided Spanish hourly PVPC data. Not a live price feed or energy bill quote.">
-<link rel="canonical" href="https://unfire.technology/apps/power-web/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Power Web Lab — Electricity Cost Simulator | Unfire</title>
-<script src="./engine.js" defer></script>
-<script src="./app.js" defer></script>
-<link rel="stylesheet" href="/assets/deck/shell.css" data-unfire-house>
-<link rel="stylesheet" href="/assets/deck/house.css">
-<style>@scope(.own){:scope{color-scheme:dark;--bg:#09111b;--panel:#111d2a;--panel2:#142434;--ink:#f5f9fc;--mute:#a8b8c8;--line:#2c4151;--glow:#a8e6dc;--mint:#6de3c8;--amber:#f2bf78;--danger:#ffb2a5;--focus:#f2cf8c}
-*,*::before,*::after{box-sizing:border-box}
-:scope{scroll-behavior:smooth}
-:scope{margin:0;min-width:280px;background:radial-gradient(ellipse 75% 32% at 90% -4%,#1e615b38,transparent 75%),linear-gradient(180deg,#0d1825 0%,#09111b 60%);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#b5f3ec;text-underline-offset:4px}
-a:hover{color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.5}
-.skip{position:absolute;top:-90px;left:12px;padding:9px 12px;z-index:100;background:#fff;color:#000}
-.skip:focus{top:12px}
-.shell{max-width:1350px;margin:0 auto;padding:0 34px}
-.topbar{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:16px;border-bottom:1px solid #344e5a77}
-.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-size:14px;font-weight:870;letter-spacing:.17em}
-.logo-mark{color:var(--mint);font-size:24px}
-.logo-ext{color:#a9c6cd;font-size:12px;letter-spacing:.11em;font-weight:500}
-.topbar nav{display:flex;flex-wrap:wrap;gap:23px}
-.topbar nav a{text-decoration:none;color:#c8d6df;font-size:12px;font-weight:680}
-.hero{padding:82px 0 62px;position:relative}
-.eyebrow,.section-index{font-size:11px;font-weight:820;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
-.live-dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--amber);box-shadow:0 0 0 4px #f2bf7818;margin:0 8px 1px 0}
-.hero h1{font-size:clamp(43px,6cqw,85px);line-height:1.02;letter-spacing:-.067em;font-weight:830;margin:23px 0 26px;max-width:1000px}
-.hero h1 span{color:var(--mint)}
-.intro{font-size:clamp(16px,1.7cqw,20px);color:#d1dfeb;max-width:780px;line-height:1.65}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
-.chips span{color:#b9d4d7;border:1px solid #34535c;border-radius:50px;padding:5px 11px;letter-spacing:.09em;font-size:10px;font-weight:730;background:#142b3344}
-.layout{display:grid;grid-template-columns:minmax(315px,.88fr) minmax(0,1.12fr);align-items:start;gap:22px}
-.left-panel,.right-panel{min-width:0;display:grid;gap:22px}
-.panel{background:linear-gradient(148deg,#152332 0%,#101b29 83%);border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:0 16px 46px #020a1330}
-.panel h2{font-size:clamp(22px,2.45cqw,31px);line-height:1.15;letter-spacing:-.045em;margin:10px 0 16px;font-weight:800}
-.muted{color:var(--mute);margin:0 0 22px}
-.field{display:grid;gap:7px;margin-bottom:19px}
-.field label,.field>span,.file-input>label{font-size:12px;font-weight:760;letter-spacing:.015em;color:#e0e9ef}
-.field input,.field select,.field textarea{display:block;width:100%;min-width:0;background:#0b1723;color:var(--ink);border:1px solid #405769;border-radius:10px;padding:11px 13px;min-height:45px}
-.field textarea{resize:vertical;line-height:1.65;min-height:124px}
-.field textarea::placeholder,.field input::placeholder{color:#8096a5}
-.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.primary,.secondary{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;gap:12px;min-height:44px;border-radius:10px;font-weight:750;font-size:12.5px;padding:10px 17px}
-.primary{background:linear-gradient(115deg,#99ebda,#5bbbbb);border:1px solid #b7fef0;color:#031c20;box-shadow:0 10px 25px #2f958338}
-.primary:hover{background:#d0fdf0}
-.secondary{background:#1d3545;border:1px solid #456373;color:#e4f2f6}
-.secondary:hover{background:#284558}
-.text-link{font-size:12px;font-weight:700}
-.file-input{border-top:1px solid #344451;margin-top:25px;padding-top:22px}
-.file-input label{display:block;margin-bottom:10px}
-.file-input input{width:100%;max-width:100%;font-size:12px;color:#bed5e3}
-.file-input input::file-selector-button{border:1px solid #557082;border-radius:7px;background:#284452;color:#eaf3fa;padding:7px 10px;margin-right:8px}
-.caption{font-size:11.5px;color:#9bb0bf;line-height:1.65;margin:10px 0}
-.ref-note{display:flex;gap:11px;border-radius:10px;background:#17303b70;border:1px solid #355663;padding:13px 14px;margin-top:22px}
-.ref-note p{font-size:11.6px;color:#b8d4dc;margin:0;line-height:1.7}
-.info-ico{flex:none;display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:100%;background:#305b65;color:white;font-size:12px;font-weight:800}
-.fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fields-grid .field{min-width:0}
-.results-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
-.result-pill{border:1px solid #2e6f62;color:#8decd7;border-radius:30px;padding:5px 11px;font-size:10px;letter-spacing:.05em;font-weight:800;white-space:nowrap}
-.state{min-height:50px;background:#1c3140;color:#c1d8e2;border-radius:10px;padding:12px 14px;font-size:12.2px;margin:7px 0 18px;overflow-wrap:anywhere}
-.state[data-kind=error]{background:#412a32;color:#ffd3cf}
-.state[data-kind=success]{background:#123830;color:#b6f3e4}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.metric{background:#0c1926;border:1px solid #344758;border-radius:12px;min-height:140px;padding:18px 18px 15px}
-.metric.featured{border-color:#497f78;background:radial-gradient(ellipse at 100% 0%,#1b645555,transparent 75%),#132b33}
-.metric-label{color:#b5c9d4;font-size:11.5px;font-weight:730;min-height:33px}
-.metric-value{font-size:clamp(24px,2.7cqw,38px);letter-spacing:-.045em;font-weight:830;line-height:1.14;margin:8px 0 10px;overflow-wrap:anywhere}
-.featured .metric-value{color:var(--mint)}
-.metric-sub{color:#a1bcc9;font-size:11.6px;line-height:1.5}
-.source-strip{border-top:1px solid #314753;margin-top:24px;padding-top:17px;display:flex;flex-direction:column;gap:7px;font-size:11.7px;color:#adc6d0;overflow-wrap:anywhere}
-.source-strip strong{color:#dbeaf0}
-.chart-heading h2{margin-bottom:8px}
-.chart-heading .muted{font-size:12.4px}
-.hour-list{display:grid;gap:7px;min-height:200px}
-.empty{color:#90a9b7;padding:30px 10px;border:1px dashed #3e5763;border-radius:10px;text-align:center;font-size:12px;align-self:start}
-.hour{display:grid;grid-template-columns:103px minmax(0,1fr) 105px;gap:11px;align-items:center;min-width:0;border-radius:7px;padding:3px 8px}
-.hour.best{background:#2c5a5038;outline:1px solid #58ac8a77}
-.hour-date{color:#b9d2dd;font-size:11px;white-space:nowrap}
-.hour-price{font-size:11.5px;color:#e1f1f3;text-align:right;font-variant-numeric:tabular-nums}
-.bar-track{display:block;height:9px;border-radius:100px;background:#253c4a;overflow:hidden}
-.bar{display:block;width:0;height:100%;border-radius:100px;background:linear-gradient(90deg,#4a8498,#74cdb8);min-width:2px}
-.best .bar{background:linear-gradient(90deg,#83e9c4,#e0ffdb)}
-.chart-footer{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid #314753;margin-top:16px;padding-top:17px;color:#93b6c2;font-size:11.4px;flex-wrap:wrap}
-.disclaimer{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px;border-top:1px solid #314a58;border-bottom:1px solid #314a58;padding:70px 0;margin-top:55px}
-.disclaimer h2{font-size:clamp(30px,3.5cqw,48px);letter-spacing:-.06em;line-height:1.05;margin:20px 0}
-.disclaimer-body p{font-size:13px;line-height:1.8;color:#bdd0dd;margin-top:0}
-.disclaimer-body strong{color:#f3f8fa}
-footer{padding:30px 0 42px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:#8ea5b6}
-footer div{display:flex;gap:18px;flex-wrap:wrap}
-footer a{color:#a4bdc8}
-@media(max-width:880px){.layout{grid-template-columns:1fr}.right-panel{grid-row:auto}.disclaimer{grid-template-columns:1fr;gap:12px}}
-@media(max-width:590px){.shell{padding:0 16px}.topbar{min-height:80px;align-items:flex-start;flex-direction:column;padding:16px 0;gap:8px}.topbar nav{gap:12px}.hero{padding:55px 0 39px}.hero h1{font-size:clamp(38px,10cqw,53px)}.intro{font-size:15px}.panel{padding:18px;border-radius:14px}.fields-grid{grid-template-columns:1fr;gap:0}.metrics{gap:8px}.metric{padding:13px;min-height:127px}.metric-value{font-size:25px}.result-pill{font-size:8px;padding:5px 7px}.hour{grid-template-columns:75px minmax(0,1fr) 83px;gap:7px;padding:3px 2px}.hour-date{font-size:10px}.hour-price{font-size:10.4px}.disclaimer{padding:43px 0;margin-top:36px}}
-@media(prefers-reduced-motion:reduce){:scope{scroll-behavior:auto}}
-}</style>
-<script src="/assets/deck/first.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Unfire Power Web Lab is a private, local-first electricity cost simulator for user-provided Spanish hourly PVPC data. Not a live price feed or energy bill quote.">
+  <link rel="canonical" href="https://unfire.technology/apps/power-web/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; font-src 'self'">
+  <title>Power Web Lab — Electricity Cost Simulator | Unfire</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./engine.js" defer></script>
+  <script src="./app.js" defer></script>
+<link rel="stylesheet" href="/assets/css/unfire-global-bar-20261122.css?v=4" data-unfire-global-bar>
 </head>
 <body>
-<a class="skip vh" href="#main">Skip to content</a>
-<div class="case">
-<div class="glass">
-<header class="bar"><div class="id"><a class="brand" href="/" aria-label="Unfire, home"><img src="/assets/deck/img/dragon.webp" width="26" height="26" alt=""><span translate="no">UNFIRE</span></a><nav class="twin" aria-label="Unfire sites"><a href="/" aria-current="true">TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav></div><nav class="tabs" aria-label="Unfire"><a href="/apps/">ALL SOFTWARE</a><a href="/bolt/">BOLT</a><a href="/archer/">ARCHER</a><a href="/apps/unfire-control/">CONTROL</a><a href="/apps/power/">POWER</a><a href="/#map">MAP</a></nav></header>
-<div class="rooms"><main class="page tool" id="main" tabindex="-1"><div class="own ">
+<a class="skip" href="#main">Skip to content</a>
+<!-- unfire-global-bar:start --><div id="unfire-global-bar" data-section="/apps/"><div class="ugb-in"><a class="ugb-brand notranslate" href="/" aria-label="Unfire home" translate="no"><img class="ugb-logo" src="/assets/logo/unfire-logo-white.png" alt="" width="29" height="29"><span>Unfire</span></a><nav class="ugb-twin" aria-label="Unfire sites"><a href="/" data-on>TECHNOLOGY</a><a href="/audio/">AUDIO</a></nav><nav class="ugb-links" aria-label="Unfire"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><details class="ugb-menu"><summary>Unfire menu</summary><nav aria-label="Unfire (compact)"><ul><li><a href="/apps/" aria-current="true">Products</a></li><li><a href="/ai-systems/">AI &amp; Systems</a></li><li><a href="/audio/">Audio</a></li><li><a href="/games/">Games</a></li><li><a href="/enterprise/">For Business</a></li><li><a href="/about/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav></details></div></div><!-- unfire-global-bar:end -->
 
 <div class="shell">
-<header class="topbar" hidden style="display:none!important">
-<a class="logo" href="/"><span class="uf-sub-label">Power</span></a>
-<nav aria-label="Primary navigation" hidden style="display:none!important"><a href="/apps/">All apps</a><a href="/apps/power/">Power for iPhone</a><a href="/contact/">Contact</a></nav>
+<header class="topbar">
+  <a class="logo" href="/"><span class="uf-sub-label">Power</span></a>
+  <nav aria-label="Primary navigation"><a href="/apps/">All apps</a><a href="/apps/power/">Power for iPhone</a><a href="/contact/">Contact</a></nav>
 </header>
-<div id="main" role="region" aria-label="Content" class="own-main">
-<section class="hero" aria-labelledby="title">
-<div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> UNFIRE ENERGY / BROWSER EXPERIMENT</div>
-<h1 id="title">Understand the cost.<br><span>Find the better hour.</span></h1>
-<p class="intro">Explore how hourly electricity prices affect running an appliance. Paste your own rates or import an official REData JSON file. Calculations stay in your browser.</p>
-<div class="chips"><span>NO ACCOUNT</span><span>NO UPLOADS</span><span>NO LIVE PRICES</span><span>USER-PROVIDED DATA</span></div>
-</section>
-<section class="layout" aria-label="Electricity simulation workspace">
-<div class="left-panel">
-<section class="panel" aria-labelledby="import-title">
-<div class="section-index">01 / INPUT</div>
-<h2 id="import-title">Choose your reference.</h2>
-<p class="muted">Use 23, 24 or 25 hourly values depending on Spain's daylight-saving calendar. Numbers must be in <strong>€/kWh</strong>, one per line.</p>
-<div class="field">
-<label for="day">Spanish price date</label>
-<input id="day" type="date" required>
-</div>
-<div class="actions">
-<button id="sample" class="secondary" type="button">Load synthetic example</button>
-<a id="official-source" class="text-link" href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">Official REData reference ↗</a>
-</div>
-<label class="field" for="manual">
-<span>Hourly prices · €/kWh</span>
-<textarea id="manual" rows="5" maxlength="16384" placeholder="0.1524
-0.1483
-0.1356
-..."></textarea>
-</label>
-<button id="load-manual" class="primary" type="button">Calculate from pasted prices <span aria-hidden="true">↗</span></button>
-<div class="file-input">
-<label for="import-json">Or import official REData JSON saved on your device</label>
-<input id="import-json" type="file" accept=".json,application/json">
-<p class="caption">Select only a REData result containing PVPC indicator <strong>1001</strong>. The wholesale spot indicator 600 is intentionally ignored.</p>
-</div>
-<div class="ref-note">
-<span class="info-ico" aria-hidden="true">i</span>
-<p>For a given date, you may open the <a id="official-api" href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">official REData JSON request</a> in a separate tab and save it yourself. Unfire makes no automatic request to REData and does not store or redistribute its data.</p>
-</div>
-</section>
-<section class="panel settings" aria-labelledby="appliance-title">
-<div class="section-index">02 / SIMULATE</div>
-<h2 id="appliance-title">Your appliance.</h2>
-<div class="fields-grid">
-<div class="field">
-<label for="power">Consumption while running · kW</label>
-<input id="power" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" value="1.50">
-</div>
-<div class="field">
-<label for="duration">Continuous running time</label>
-<select id="duration">
-<option value="1">1 hour</option><option value="2" selected>2 hours</option>
-<option value="3">3 hours</option><option value="4">4 hours</option>
-<option value="5">5 hours</option><option value="6">6 hours</option>
-</select>
-</div>
-</div>
-<div class="field">
-<label for="fixed">Optional fixed tariff comparison · €/kWh</label>
-<input id="fixed" type="number" min="-2" max="10" step="0.0001" inputmode="decimal" placeholder="e.g. 0.1800">
-</div>
-<p class="caption">Assumes constant power over whole hours. Excludes standing power charges, taxes, meter rental, discounts and other bill components. No advice to switch suppliers.</p>
-</section>
-</div>
-<div class="right-panel">
-<section class="panel results" aria-labelledby="results-title">
-<div class="results-top">
-<div><div class="section-index">03 / COMPARE</div><h2 id="results-title">Your cost window.</h2></div>
-<span class="result-pill">LOCALLY COMPUTED</span>
-</div>
-<p id="state" role="status" aria-live="polite" class="state">No prices loaded. Select an example, paste your own prices, or import a JSON file.</p>
-<div class="metrics">
-<div class="metric featured"><div class="metric-label">Lowest-cost window</div><div class="metric-value" id="best-price">—</div><div class="metric-sub" id="best-window">Awaiting data</div></div>
-<div class="metric"><div class="metric-label">Highest-cost window</div><div class="metric-value" id="worst-price">—</div><div class="metric-sub" id="worst-window">Awaiting data</div></div>
-<div class="metric"><div class="metric-label">Difference</div><div class="metric-value" id="savings-price">—</div><div class="metric-sub">Best versus worst slot</div></div>
-<div class="metric"><div class="metric-label">Fixed-tariff comparison</div><div class="metric-value" id="fixed-cost">—</div><div class="metric-sub">Same kWh at entered fixed rate</div></div>
-</div>
-<div class="source-strip"><span><strong>Source:</strong> <span id="source-label">No hourly series</span></span><span><strong>Date:</strong> <span id="data-date">—</span></span><span><strong>Published/updated:</strong> <span id="updated">Not verified</span></span></div>
-</section>
-<section class="panel chart-panel" aria-labelledby="chart-title">
-<div class="chart-heading"><div class="section-index">04 / HOURS</div><h2 id="chart-title">Hourly price shape.</h2><p class="muted">Each bar is €/kWh. The suggested start time is highlighted after an hourly dataset is loaded.</p></div>
-<div id="hour-list" class="hour-list" role="group" aria-label="Hourly electricity price bars"><p class="empty">Hourly chart will appear here after you load prices.</p></div>
-<div class="chart-footer"><span>Spain mainland · Europe/Madrid local time</span><button id="export" class="secondary" type="button" disabled>Export local CSV</button></div>
-</section>
-</div>
-</section>
-<section class="disclaimer" aria-label="Source, privacy and limitations">
-<div><span class="section-index">ABOUT THIS TOOL</span><h2>Useful numbers.<br>No hidden assumptions.</h2></div>
-<div class="disclaimer-body">
-<p><strong>Not a live electricity feed.</strong> Example values are fictional. Manual prices are supplied by you; imported REData JSON is processed entirely inside your browser and displays its own date and source. Always confirm the original publication and licence before further use.</p>
-<p><strong>PVPC is not the wholesale spot price.</strong> We accept only official indicator 1001 in the JSON import and convert its €/MWh values into €/kWh. Your contracted price may be different, particularly on a free-market tariff.</p>
-<p><strong>Credit and official data:</strong> Red Eléctrica de España, S.A.U. · <a href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">REData API documentation</a> · <a href="https://www.ree.es/es/aviso-legal" target="_blank" rel="noopener noreferrer">Legal conditions</a>. No affiliation or endorsement. The native <a href="/apps/power/">Power Energy Prices for iPhone</a> is a different product.</p>
-</div>
-</section>
-</div>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> UNFIRE ENERGY / BROWSER EXPERIMENT</div>
+    <h1 id="title">Understand the cost.<br><span>Find the better hour.</span></h1>
+    <p class="intro">Explore how hourly electricity prices affect running an appliance. Paste your own rates or import an official REData JSON file. Calculations stay in your browser.</p>
+    <div class="chips"><span>NO ACCOUNT</span><span>NO UPLOADS</span><span>NO LIVE PRICES</span><span>USER-PROVIDED DATA</span></div>
+  </section>
+
+  <section class="layout" aria-label="Electricity simulation workspace">
+    <div class="left-panel">
+      <section class="panel" aria-labelledby="import-title">
+        <div class="section-index">01 / INPUT</div>
+        <h2 id="import-title">Choose your reference.</h2>
+        <p class="muted">Use 23, 24 or 25 hourly values depending on Spain's daylight-saving calendar. Numbers must be in <strong>€/kWh</strong>, one per line.</p>
+        <div class="field">
+          <label for="day">Spanish price date</label>
+          <input id="day" type="date" required>
+        </div>
+        <div class="actions">
+          <button id="sample" class="secondary" type="button">Load synthetic example</button>
+          <a id="official-source" class="text-link" href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">Official REData reference ↗</a>
+        </div>
+        <label class="field" for="manual">
+          <span>Hourly prices · €/kWh</span>
+          <textarea id="manual" rows="5" maxlength="16384" placeholder="0.1524&#10;0.1483&#10;0.1356&#10;..."></textarea>
+        </label>
+        <button id="load-manual" class="primary" type="button">Calculate from pasted prices <span aria-hidden="true">↗</span></button>
+        <div class="file-input">
+          <label for="import-json">Or import official REData JSON saved on your device</label>
+          <input id="import-json" type="file" accept=".json,application/json">
+          <p class="caption">Select only a REData result containing PVPC indicator <strong>1001</strong>. The wholesale spot indicator 600 is intentionally ignored.</p>
+        </div>
+        <div class="ref-note">
+          <span class="info-ico" aria-hidden="true">i</span>
+          <p>For a given date, you may open the <a id="official-api" href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">official REData JSON request</a> in a separate tab and save it yourself. Unfire makes no automatic request to REData and does not store or redistribute its data.</p>
+        </div>
+      </section>
+      <section class="panel settings" aria-labelledby="appliance-title">
+        <div class="section-index">02 / SIMULATE</div>
+        <h2 id="appliance-title">Your appliance.</h2>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="power">Consumption while running · kW</label>
+            <input id="power" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" value="1.50">
+          </div>
+          <div class="field">
+            <label for="duration">Continuous running time</label>
+            <select id="duration">
+              <option value="1">1 hour</option><option value="2" selected>2 hours</option>
+              <option value="3">3 hours</option><option value="4">4 hours</option>
+              <option value="5">5 hours</option><option value="6">6 hours</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fixed">Optional fixed tariff comparison · €/kWh</label>
+          <input id="fixed" type="number" min="-2" max="10" step="0.0001" inputmode="decimal" placeholder="e.g. 0.1800">
+        </div>
+        <p class="caption">Assumes constant power over whole hours. Excludes standing power charges, taxes, meter rental, discounts and other bill components. No advice to switch suppliers.</p>
+      </section>
+    </div>
+
+    <div class="right-panel">
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="results-top">
+          <div><div class="section-index">03 / COMPARE</div><h2 id="results-title">Your cost window.</h2></div>
+          <span class="result-pill">LOCALLY COMPUTED</span>
+        </div>
+        <p id="state" role="status" aria-live="polite" class="state">No prices loaded. Select an example, paste your own prices, or import a JSON file.</p>
+        <div class="metrics">
+          <div class="metric featured"><div class="metric-label">Lowest-cost window</div><div class="metric-value" id="best-price">—</div><div class="metric-sub" id="best-window">Awaiting data</div></div>
+          <div class="metric"><div class="metric-label">Highest-cost window</div><div class="metric-value" id="worst-price">—</div><div class="metric-sub" id="worst-window">Awaiting data</div></div>
+          <div class="metric"><div class="metric-label">Difference</div><div class="metric-value" id="savings-price">—</div><div class="metric-sub">Best versus worst slot</div></div>
+          <div class="metric"><div class="metric-label">Fixed-tariff comparison</div><div class="metric-value" id="fixed-cost">—</div><div class="metric-sub">Same kWh at entered fixed rate</div></div>
+        </div>
+        <div class="source-strip"><span><strong>Source:</strong> <span id="source-label">No hourly series</span></span><span><strong>Date:</strong> <span id="data-date">—</span></span><span><strong>Published/updated:</strong> <span id="updated">Not verified</span></span></div>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="chart-heading"><div class="section-index">04 / HOURS</div><h2 id="chart-title">Hourly price shape.</h2><p class="muted">Each bar is €/kWh. The suggested start time is highlighted after an hourly dataset is loaded.</p></div>
+        <div id="hour-list" class="hour-list" role="group" aria-label="Hourly electricity price bars"><p class="empty">Hourly chart will appear here after you load prices.</p></div>
+        <div class="chart-footer"><span>Spain mainland · Europe/Madrid local time</span><button id="export" class="secondary" type="button" disabled>Export local CSV</button></div>
+      </section>
+    </div>
+  </section>
+  <section class="disclaimer" aria-label="Source, privacy and limitations">
+    <div><span class="section-index">ABOUT THIS TOOL</span><h2>Useful numbers.<br>No hidden assumptions.</h2></div>
+    <div class="disclaimer-body">
+      <p><strong>Not a live electricity feed.</strong> Example values are fictional. Manual prices are supplied by you; imported REData JSON is processed entirely inside your browser and displays its own date and source. Always confirm the original publication and licence before further use.</p>
+      <p><strong>PVPC is not the wholesale spot price.</strong> We accept only official indicator 1001 in the JSON import and convert its €/MWh values into €/kWh. Your contracted price may be different, particularly on a free-market tariff.</p>
+      <p><strong>Credit and official data:</strong> Red Eléctrica de España, S.A.U. · <a href="https://www.ree.es/es/datos/apidatos" target="_blank" rel="noopener noreferrer">REData API documentation</a> · <a href="https://www.ree.es/es/aviso-legal" target="_blank" rel="noopener noreferrer">Legal conditions</a>. No affiliation or endorsement. The native <a href="/apps/power/">Power Energy Prices for iPhone</a> is a different product.</p>
+    </div>
+  </section>
+</main>
 <footer><span>© 2026 Unfire · Independent technology initiative</span><div><a href="/apps/">Apps</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a><a href="mailto:hello@unfire.technology">Support</a></div></footer>
 </div>
-</div></main></div>
-<footer class="foot"><a href="/enterprise/">For organisations</a><a href="/about/">About</a><a href="/public-record/">Public record</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/legal.html">Legal</a></footer>
-</div>
-<aside class="bay" aria-label="Wheel"><div class="wheel"><span class="marks"></span><button class="side prev" type="button" aria-label="Previous part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5L8 16L20 27"/></svg></button><button class="side next" type="button" aria-label="Next part"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L24 16L12 27"/></svg></button><a class="hub" href="/" aria-label="Home"><img src="/assets/deck/img/dragon.webp" width="120" height="136" alt=""></a></div><p class="plate" aria-hidden="true"></p></aside>
-</div>
-<canvas class="lock" aria-hidden="true"></canvas>
-
-<script src="/assets/deck/travel.js" defer></script>
-<script src="/assets/deck/house.js" defer></script>
 </body>
 </html>
