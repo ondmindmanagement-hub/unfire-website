@@ -73,4 +73,5 @@ FAM.forEach(F=>{const a=document.createElement('a');a.href='#'+F.id;a.textConten
  F.items.forEach(it=>{const c=document.createElement('a');c.className='card'+(it.mobile?' card--archer-mobile':'')+(it.mobile==='ipad'?' card--archer-ipad':'');c.href=it.url||'#';if(it.c)c.style.setProperty('--c',it.c);if(it.v!=null)c.dataset.capcard=1;c.innerHTML=`<div class="im">${it.v!=null?`<img data-cap="${it.v}" src="${CAPAT.thumb(it.v)||it.im}" alt="">`:`<img loading="lazy" src="${it.im}" alt="">`}</div><div class="t"><b>${it.n}</b><span class="tag">${it.tag||''}</span></div>`;
   if(it.v!=null)c.onclick=e=>{e.preventDefault();$('#fr').src='../maletin/index.html?ver='+it.v;$('#dn').textContent=it.n;$('#dlg').showModal()};sec.querySelector('.grid').append(c)})});
 $('#dlg').addEventListener('close',()=>$('#fr').src='about:blank');
-</script></body></html>
+</script><script src="/assets/deck/lid.js?v=1" defer></script>
+</body></html>
