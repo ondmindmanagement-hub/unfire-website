@@ -89,6 +89,7 @@ def footer():
 <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Email only — no calls or meetings required.</p></div>
 <ul>{li}</ul>
 </div></footer>
+<script src="/assets/deck/lid.js?v=1" defer></script>
 </body>
 </html>
 """

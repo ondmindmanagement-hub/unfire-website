@@ -60,4 +60,5 @@ function render(index){
 api.cases.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=c.id+' — '+c.description.slice(0,58);b.addEventListener('click',function(){render(i);});choices.append(b);});render(0);
 })();
 </script>
+<script src="/assets/deck/lid.js?v=1" defer></script>
 </body></html>

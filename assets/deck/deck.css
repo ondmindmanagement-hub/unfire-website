@@ -50,7 +50,6 @@ html:not(.on) .bar{height:auto;min-height:56px;flex-wrap:wrap;gap:0 28px;padding
 /* the steel is the room; the machine stands in it, so it can step back without an edge being seen */
 html.on{background:#c4ced3}.on body{background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000000a 1px 2px,#0000 2px 3px),var(--steel)}.on .case{background:none}.embed body{background:#000}
 /* the steel shutter behind the bar of the browser: slats, a lip with its light, and the shadow it throws */
-.lid{position:fixed;left:0;right:0;top:0;height:88px;z-index:40;visibility:hidden;pointer-events:none;background:linear-gradient(#0000,#0000 calc(100% - 9px),#e9eff2 0,#9aa6ad calc(100% - 3px),#29a8ff 0),repeating-linear-gradient(#f0f5f7 0 1px,#cfd8dd 1px 4px,#b3bfc6 9px,#97a4ac 13px,#5d6b74 13.500px 14.500px,#f0f5f700 15px),linear-gradient(90deg,#aab6bd,#dbe3e7 22%,#b9c4ca 55%,#dfe7ea 80%,#a3b0b7);box-shadow:0 2px 14px 1px #29a8ff66,0 10px 24px #0005}
 /* a low window: a smaller title, and the note goes when it does not fit */
 @media (min-width:901px) and (max-height:760px){.on .room h2{font-size:clamp(26px,min(3.1vw,5.6vh),40px)}.on .lead{font-size:15px}.on .note{font-size:12px;letter-spacing:-.005em}}
 @media (min-width:901px) and (max-height:620px){.on .note{display:none}}

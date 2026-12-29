@@ -100,7 +100,7 @@ section p{color:var(--uf-ink2);text-wrap:pretty}
 .uf-gallery-card--icon .uf-gallery-media>img{width:190px}
 .uf-keybridge-wordmark{text-align:center;font-size:30px;font-weight:750;letter-spacing:.04em}.uf-keybridge-wordmark b{display:block;color:var(--uf-orange-t)}.uf-keybridge-wordmark small{display:block;margin-top:12px;font:600 12px/1 var(--uf-mono);color:var(--uf-mute)}
 .uf-gallery-copy{padding:20px 22px 24px}.uf-gallery-app-name{display:flex;align-items:center;gap:12px;margin:8px 0 10px;font-size:20px;line-height:1.2}.uf-gallery-app-name img{width:36px;height:36px;border-radius:9px;flex:none}.uf-gallery-copy>p:not(.uf-gallery-type){font-size:16px;line-height:1.5}.uf-gallery-availability{display:block;margin-top:12px;font-size:14px;color:var(--uf-mute)}.uf-gallery-details{display:inline-block;margin-top:14px;font-weight:600;color:var(--uf-orange-t)}
-#apps-energy .uf-gallery-card{grid-column:1/-1;flex-direction:row;align-items:center}#apps-energy .uf-gallery-media{flex:0 0 38%}#apps-energy .uf-gallery-copy{padding:30px 40px}#apps-energy .uf-gallery-copy>p{font-size:18px!important}
+
 /* 9 · games and audio */
 .unfire-games-home-cta{margin-top:26px}.unfire-games-home-visual{display:block;position:relative;color:#fff}.unfire-games-home-visual span{position:absolute;left:14px;bottom:12px;padding:6px 12px;border-radius:8px;background:#050708d9;font-size:13.5px}
 #audio .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px;align-items:end}#audio .eyebrow{grid-column:1;grid-row:1}#audio h2{grid-column:1;grid-row:2;margin:12px 0 18px}#audio .lead{grid-column:1;grid-row:3;max-width:44em;font-size:18px}.unfire-audio-entry{grid-column:2;grid-row:3}
@@ -231,7 +231,7 @@ html body #uf-hw-dialog .uf-dlg-desc{font-size:15px;line-height:1.55;margin-bott
 /* THE ORDER · one ruler for the whole page. 29 Dec 2026
    1200 wide, twelve columns, 24 between them. Everything begins and ends on one of those lines; every distance is a multiple of 8. */
 :root{--g:24px;--side:24px}
-.wrap,.uf-steps ul,section+section::before,body>#unfire-global-bar .ugb-in{width:min(100% - 2*var(--side),1200px)!important;max-width:1200px!important}
+.wrap,.uf-steps ul,section+section::before,body>#unfire-global-bar .ugb-in{width:var(--page)!important;max-width:none!important}
 body>#unfire-global-bar .ugb-in{padding:0!important;margin-inline:auto!important}
 .uf-steps ul{gap:24px;justify-content:space-between}.uf-steps li{flex:0 0 auto}.uf-steps a{padding:0}.uf-steps a[aria-current]::after{left:0;right:0}
 section{padding:96px 0}
@@ -263,7 +263,7 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
 .unfire-games-home-visual span{left:20px;bottom:20px}
 .uf-tiers{gap:96px}.uf-tier h3{margin:16px 0 0}.uf-hero-title{margin:16px 0 0}
 .uf-ind-index{gap:var(--g);border:0;border-radius:0;background:none;overflow:visible}.uf-ind-index a,.uf-ind-index a+a,.uf-ind-index a:nth-child(n+3){border:1px solid var(--uf-rule)!important;border-radius:16px;background:#0a0e11}.uf-ind-index a:hover{border-color:var(--uf-orange)!important}
-.unfire-audio-entry{gap:.28em}.uf-foot-fields,.uf-foot-end{max-width:none!important}#apps-energy .uf-gallery-copy>.uf-gallery-type{font-size:12.5px!important}
+.unfire-audio-entry{gap:.28em}.uf-foot-fields,.uf-foot-end{max-width:none!important}
 @media (min-width:921px){
  .uf-hero-title{font-size:clamp(38px,4.3vw,60px)}.uf-com h2,.uf-auto h2,.unfire-games-home h2{font-size:clamp(34px,3.7vw,52px)}
  /* words on the first five columns, the picture on the last six, always on the same side */
@@ -272,7 +272,6 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
  .uf-ind-grid>:last-child,.uf-com-grid>:last-child,.uf-auto-grid>:last-child,.unfire-games-home-layout>:last-child,.uf-tier>.uf-tier-media,.uf-tier:nth-child(even)>.uf-tier-media,.funding-panel>:last-child{grid-column:7/span 6;grid-row:1;order:0}
  .funding-panel{align-items:start}
  .uf-foot-top{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g)}.uf-foot-top>:nth-child(1){grid-column:1/span 5}.uf-foot-top>:nth-child(2){grid-column:7/span 3}.uf-foot-top>:nth-child(3){grid-column:10/span 3}
- #apps-energy .uf-gallery-media{flex:0 0 calc(50% + 1px)}#apps-energy .uf-gallery-copy{padding:24px 48px}
 }
 /* neighbours share their lines, with nothing that Safari and Chrome understand in two ways: a name takes two lines where the cards are narrow, and what closes a card stands at its foot */
 .uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item{display:flex;flex-direction:column;align-items:stretch}
@@ -288,45 +287,11 @@ main h2,#uf-ecosystem-title,#funding h2,#contact h2,#audio h2,.uf-gallery-intro 
 .uf-ind-image>img,.uf-tier-media>img,.uf-hw-media>video,.uf-f-media>img,.uf-line-media>img,.uf-auto-shot>img,.unfire-games-home-visual>img{display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important}
 .uf-steps{background:#050708}
 @media (max-width:920px){section{padding:72px 0}.uf-tiers{gap:64px}.uf-tier>.uf-tier-media{order:-1!important}.uf-ind-grid,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-tier,.funding-panel{gap:32px}.uf-steps ul{justify-content:flex-start}}
-@media (max-width:620px){:root{--side:18px;--g:16px}section{padding:56px 0}.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a,.uf-gallery-copy{padding:18px}#apps-energy .uf-gallery-copy{padding:18px}.uf-doors strong{padding:12px 14px 0}.uf-doors em{padding:4px 14px 14px}.uf-ecosystem-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){:root{--side:18px;--g:16px}section{padding:56px 0}.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-ecosystem-grid a,.uf-principles,.uf-ind-index a,.uf-gallery-copy{padding:18px}.uf-doors strong{padding:12px 14px 0}.uf-doors em{padding:4px 14px 14px}.uf-ecosystem-grid{grid-template-columns:minmax(0,1fr)}}
 /* one layer at a time: while a window is open the notice about storage waits, and comes back when it closes */
 html.uf-dlg-lock #unfire-cookie-banner,html.uf-dlg-lock .uf-steps,html.uf-dlg-lock #ask-unfire-host{visibility:hidden!important}
 .uf-adlg::backdrop,.uf-dlg::backdrop{background:rgba(3,5,6,.92)}
 
-/* SCENES. One idea fills one screen, from the bars to the foot, on every screen that is wide and tall enough; and the page rests on them, so that no frame is ever left cut. */
-@media (min-width:921px) and (min-height:640px){
- :root{--view:calc(100svh - var(--bar) - var(--steps))}
- html{scroll-snap-type:y proximity;scroll-padding-top:calc(var(--bar) + var(--steps))}
- .hero{padding-block:0!important}.hero .uf-ind-grid{min-height:calc(var(--view) - 53px);padding-block:24px;margin:0;box-sizing:border-box}.hero .uf-ind-bar{scroll-snap-align:start}
- .hero .uf-doors{min-height:calc(var(--view) - 171px);box-sizing:border-box;padding-block:24px 0;margin:0;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}.hero .uf-ind-index{margin-bottom:24px}
- .uf-tiers{gap:0}.uf-reach{padding-block:0}
- .uf-tier,.uf-com-grid,.uf-auto-grid,.unfire-games-home-layout,.uf-reach-head{min-height:var(--view);box-sizing:border-box;padding-block:24px;scroll-snap-align:start}
- .uf-com,.uf-auto,.unfire-games-home{padding-block:0}
- .uf-reach-head{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin:0}
- .uf-reach-head h2{font-size:clamp(44px,6vw,84px);line-height:1.02}
-}
-@media (min-width:921px) and (min-height:860px){
- /* chapters of cards: the title and its first row share the screen; what is left of the height goes to the pictures */
- .uf-hw,.uf-fields,.uf-lines,.uf-rec,#audio,#funding,#contact,#unfire-ecosystem{padding-block:24px;box-sizing:border-box;min-height:var(--view);scroll-snap-align:start}
- .uf-rec,#funding,#contact{display:flex;flex-direction:column;justify-content:center}
- .uf-hw-head,.uf-f-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g);align-items:end;margin-bottom:24px}.uf-hw-head p,.uf-f-head p{margin:0;font-size:16px;line-height:24px}
- .uf-lines-head{margin-bottom:24px}
- .uf-hw h2,.uf-fields h2,.uf-lines h2,.uf-rec h2,#audio h2,#funding h2,#contact h2,#uf-ecosystem-title,.uf-gallery-intro h2{font-size:clamp(34px,3.3vw,46px)!important;line-height:1.06!important;margin-top:8px!important}
- .uf-hw-item h3,.uf-f-item h3{margin-top:16px}.uf-hw-item>p,.uf-line>p,.uf-f-item>p{margin-bottom:16px}
- .uf-hw-media>video{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 640px),230px)!important;object-fit:cover!important}
- .uf-line-media>img{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 610px),230px)!important}
- .uf-f-media>img{aspect-ratio:auto!important;height:clamp(110px,calc(var(--view) - 560px),300px)!important}
- .uf-hw-note,.uf-f-note,.uf-lines-note{margin-top:16px}
- .uf-f-item:nth-child(3){scroll-snap-align:start;scroll-margin-top:24px}
- .uf-app-showcase{padding-block:0 24px}.uf-gallery-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g);padding-top:24px;margin-bottom:0;scroll-snap-align:start;align-items:end}.uf-gallery-intro>:not(p:not(:first-child)){grid-column:1}.uf-gallery-intro>p:not(:first-child){margin:0}
- .uf-gallery-category,.uf-gallery-category+.uf-gallery-category{margin-top:0;padding-block:24px;box-sizing:border-box}
- .uf-gallery-category+.uf-gallery-category{min-height:var(--view);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
- .uf-gallery-intro>.uf-gallery-taxonomy{grid-column:1/-1!important;margin:20px 0 24px}
- .uf-gallery-media{height:clamp(170px,calc(var(--view) - 600px),380px)!important;min-height:0!important}#apps-audio .uf-gallery-media{height:clamp(170px,calc(var(--view) - 535px),380px)!important}#apps-control .uf-gallery-media,#apps-energy .uf-gallery-media{height:clamp(170px,calc(var(--view) - 400px),420px)!important}
- .uf-f-grid{grid-template-rows:minmax(calc(var(--view) - 178px),auto) auto}.uf-f-item:nth-child(-n+2) .uf-f-media>img{height:clamp(110px,calc(var(--view) - 500px),520px)!important}
- #audio .audio-grid,#audio .big-message{margin-top:32px}#audio .big-message{padding-top:32px}#audio .lead,.unfire-audio-entry{margin-top:16px}
- .uf-ecosystem-head{margin-bottom:24px}.uf-ecosystem-group{margin-top:24px}.uf-ecosystem-group h3{margin-bottom:12px}.uf-ecosystem-note,.uf-ecosystem-cta{margin-top:20px}.uf-ecosystem-grid a{padding:16px 20px}
-}
 /* THE SHUTTERS. Steel slats with the teeth of a rack at the foot: they are down only while the picture is on its way */
 .uf-shut{position:relative;overflow:hidden}.uf-shut::after{content:"";position:absolute;z-index:3;inset:6px;border-radius:8px;pointer-events:none;transform:translate3d(0,calc(-100% - 14px),0);transition:transform .62s cubic-bezier(.55,.02,.18,1);background:conic-gradient(from 135deg at 50% 0,#8fa3ae 25%,#0000 0) 0 100%/14px 7px repeat-x,linear-gradient(#ffffff1a,#0000 12%,#0000 88%,#0006),repeating-linear-gradient(#2a343a 0 1px,#3b474e 1px 2px,#323d44 2px 26px,#1b2328 26px 27px)}
 .uf-shut.uf-wait::after{transform:none;transition:none}
@@ -339,5 +304,95 @@ html.uf-dlg-lock #unfire-cookie-banner,html.uf-dlg-lock .uf-steps,html.uf-dlg-lo
  .uf-line h3,.uf-rec-links{min-height:0}
 }
  .uf-f-item:not(.big) .uf-f-today{min-height:73px;box-sizing:border-box;align-items:flex-start}}
-@media (min-width:921px) and (min-height:860px){.uf-hw-media>video{aspect-ratio:auto!important;height:clamp(120px,calc(var(--view) - 677px),270px)!important}}
 @media (min-width:921px) and (max-width:1000px){.audio-item>strong{min-height:64px}}
+
+/* ONE PAGE, ONE RHYTHM · 30 Dec 2026
+   Two wide empty columns at the sides, so the eye rests. Inside them, one ruler: every chapter opens on the same two columns, every card sits on the same grid,
+   and there are only three distances: 24 between neighbours, 40 between a title and what it names, 72 between a chapter and its edge. Nothing is stretched to fill a screen. */
+:root{--page:min(100% - 2*var(--side),max(980px,min(60vw,1180px)));--in:40px;--air:72px}
+@media (max-width:1100px){:root{--page:calc(100% - 2*var(--side))}}
+section{padding-block:var(--air)!important;min-height:0!important}
+section+section::before{margin-inline:auto}
+@media (min-width:921px){
+ html{scroll-padding-top:calc(var(--bar) + var(--steps))}
+ .uf-steps ul{gap:14px}.uf-steps a{font-size:11.5px;letter-spacing:0}
+ /* the opening: words, picture and the four doors, in one look */
+ .hero{padding-block:0 var(--air)!important}.hero .uf-ind-bar{padding-block:20px}
+ .hero .uf-ind-grid{min-height:0;padding:40px 0 48px;margin:0;align-items:center}
+ .uf-hero-title{font-size:clamp(36px,2.8vw,54px)!important}.uf-ind-lead{font-size:17px!important;line-height:27px!important}
+ .uf-ind-index{margin:0}
+ /* a chapter opens: its name on the left, what it is on the right, both resting on the same line */
+ .uf-head{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);align-items:end;margin:0 0 var(--in)!important;max-width:none!important;padding:0!important}
+ .uf-head>:first-child{grid-column:1/span 7}.uf-head>:last-child{grid-column:8/span 5;margin:0!important}
+ .uf-head p{margin:0!important;font-size:16px!important;line-height:25px!important;max-width:none!important}
+ main .uf-head h2,main .uf-half h2{font-size:clamp(34px,2.9vw,50px)!important;line-height:1.06!important;margin:12px 0 0!important}
+ .uf-com h2,.uf-auto h2,.unfire-games-home h2{font-size:clamp(32px,2.45vw,46px)!important;line-height:1.06!important;margin-top:12px!important}
+ /* a chapter with one picture: five columns of words, seven of picture */
+ .uf-com-grid>:first-child,.uf-auto-grid>:first-child,.unfire-games-home-layout>:first-child,.uf-ind-grid>:first-child{grid-column:1/span 5!important}
+ .uf-com-grid>:last-child,.uf-auto-grid>:last-child,.unfire-games-home-layout>:last-child,.uf-ind-grid>:last-child{grid-column:6/span 7!important}
+ .uf-com-copy>p,.unfire-games-home-copy>p,.uf-auto-grid>div>p:not(.uf-auto-small){font-size:16px!important;line-height:25px!important;margin-top:20px!important}
+ .uf-com-copy,.unfire-games-home-copy,.uf-auto-grid>div,.uf-enterprise-copy{padding-right:16px}
+ .uf-ind-actions,.unfire-games-home-cta{margin-top:24px}
+}
+/* the shelves */
+.uf-tiers{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)!important}
+.uf-tier{display:flex!important;flex-direction:column;padding:0!important;min-height:0!important;border:1px solid var(--uf-rule);border-radius:16px;background:#0a0e11;overflow:hidden;scroll-margin-top:calc(var(--bar) + var(--steps) + 24px)}
+.uf-tier .uf-tier-media{order:0!important;flex:none;padding:0!important;border-radius:0!important;box-shadow:none!important;border:0}.uf-tier .uf-tier-media>img{border-radius:0!important}.uf-tier .uf-shut::after,.uf-tier-media.uf-shut::after{inset:0;border-radius:0}
+.uf-tier .uf-tier-body{display:flex;flex-direction:column;flex:1;padding:20px;max-width:none}
+.uf-tier-body h3{font-size:19px!important;line-height:1.22!important;letter-spacing:-.01em!important;margin:8px 0 0!important}.uf-tier-body>p{font-size:14px!important;line-height:21px!important;margin:10px 0 0!important;flex:1 0 auto}
+.uf-tier-bring{display:block!important;margin:16px 0 0!important;padding:14px 0 0!important}.uf-tier-bring .uf-mono{display:block!important;margin-bottom:2px}.uf-tier-bring span{font-size:13px!important;line-height:20px!important}
+.uf-tier-go{margin-top:14px!important;font-size:14px!important;line-height:20px}
+.uf-tiers .uf-mono,.uf-f-top,.uf-gallery-type{font-size:12px!important}.uf-tiers .uf-mono{font-size:11.5px!important;letter-spacing:0!important}.uf-f-today{font-size:15px!important;line-height:22px!important}.uf-spec li{font-size:13.5px!important}
+.uf-f-grid,.uf-lines-grid,.uf-hw-grid,.uf-gallery-grid,#apps .uf-gallery-grid,.audio-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none;gap:var(--g)!important;margin-top:0!important}
+.uf-f-item,.uf-f-item.big{grid-column:auto!important}
+.uf-hw-item h3,.uf-line h3,.uf-f-item h3,.uf-principles h3{font-size:21px!important;line-height:1.2!important;letter-spacing:-.012em!important;margin:14px 0 6px!important;min-height:0!important}
+.uf-hw-item>p,.uf-line>p,.uf-f-item>p,.audio-item p,.uf-rec-grid article>p,.uf-gallery-copy>p:not(.uf-gallery-type){font-size:14.5px!important;line-height:22px!important}
+.uf-hw-item>p,.uf-line>p,.uf-f-item>p{margin-bottom:16px!important}
+.uf-hw-item,.uf-line,.uf-f-item,.uf-rec-grid article,.audio-item,.uf-principles{padding:20px!important}
+.uf-hw-media>video,.uf-f-media>img,.uf-line-media>img{height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important}
+.uf-hw-top,.uf-f-top{margin-bottom:12px!important}.uf-line>.uf-mono{margin-top:16px!important}
+.uf-f-item:not(.big) .uf-f-today,.uf-f-today{min-height:0!important;padding-top:14px!important;align-items:baseline!important}
+/* the sixth place of the shelf is for the rules that the other five share */
+.uf-principles{display:flex!important;flex-direction:column;margin:0!important;grid-template-columns:none!important}
+.uf-principles{align-items:stretch!important}.uf-principles>.uf-mono{text-align:left!important;margin:0!important;padding:0!important;width:auto!important}.uf-principles h3{font-size:26px!important;margin:12px 0 0!important}
+.uf-principles ul{display:block!important;margin:auto 0 0!important;padding:0!important}.uf-principles li{display:block!important;border-top:1px solid var(--uf-rule);padding:13px 0!important;margin:0!important;font-size:15px;line-height:22px}.uf-principles li::before{content:none!important}.uf-principles li:last-child{padding-bottom:0!important}
+/* what can be installed today */
+.uf-store{margin-top:16px!important;gap:8px!important;display:flex;flex-wrap:wrap}.uf-store .uf-btn{min-height:40px!important;padding:0 14px!important;font-size:13px!important}
+#apps .uf-gallery-card{display:flex!important;flex-direction:column!important;grid-column:auto!important;align-items:stretch;scroll-margin-top:calc(var(--bar) + var(--steps) + 24px)}
+#apps .uf-gallery-media{height:auto!important;aspect-ratio:16/10;min-height:0!important;flex:none!important;padding:16px!important;box-sizing:border-box;overflow:hidden;width:100%}
+#apps .uf-gallery-copy{padding:20px!important;display:flex;flex-direction:column;flex:1}
+#apps h3.uf-gallery-app-name{margin:8px 0 6px!important;font-size:19px!important;line-height:1.2!important}
+.uf-gallery-availability{margin-top:10px!important}.uf-gallery-details{margin-top:auto!important;padding-top:12px}
+/* sound */
+#audio .wrap{display:block!important}.unfire-audio-entry{margin-top:20px!important}.big-message{margin-top:var(--in)!important;padding-top:28px!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);align-items:baseline;font-size:21px!important;line-height:1.3!important}.big-message>strong{grid-column:1/span 7}.big-message>p{grid-column:8/span 5;margin:0!important;font-size:14.5px!important;line-height:22px!important}
+.audio-item strong{font-size:19px!important;min-height:0!important;margin:10px 0 6px!important}
+.uf-rec-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 var(--g)!important}.uf-rec-grid h3{font-size:21px!important;line-height:1.2!important}
+/* the evidence: a ledger of three columns, one line for each door */
+.uf-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:start}
+.uf-ecosystem-group{margin:0!important}.uf-ecosystem-group h3{font-size:19px!important;margin:0 0 12px!important}
+.uf-ledger .uf-ecosystem-grid{display:block!important}.uf-ledger .uf-ecosystem-grid a{display:block;border:0;border-top:1px solid var(--uf-rule);border-radius:0;background:none;padding:14px 0!important}.uf-ledger .uf-ecosystem-grid a:hover{border-color:var(--uf-orange)}
+.uf-hw-note,.uf-f-note,.uf-lines-note,.uf-rec-note,.uf-gallery-footnote,.uf-ecosystem-note{margin-top:24px!important;font-size:13px!important;line-height:21px!important;max-width:720px}
+.uf-ecosystem-cta{margin-top:24px!important}
+/* the last chapter: two doors of the same size */
+.uf-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.uf-half{display:flex;flex-direction:column;padding:32px;border:1px solid var(--uf-rule);border-radius:16px;background:#0a0e11;scroll-margin-top:calc(var(--bar) + var(--steps) + 24px)}
+main .uf-half h2{font-size:clamp(28px,2.3vw,38px)!important}
+.uf-half .funding-big{font-size:17px!important;line-height:25px!important;letter-spacing:0!important;margin:12px 0 0!important;color:var(--uf-mute);font-weight:600}
+.uf-half .funding-copy{display:flex;flex-direction:column;flex:1;font-size:15px!important;line-height:23px!important;margin:0}.uf-half .funding-copy p{margin:16px 0 0}.uf-half .uf-ways{margin-top:auto!important;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.uf-half .uf-ways a{margin:0!important}.uf-half .small{margin-top:12px!important}
+.uf-foot{padding-block:48px!important}
+@media (max-width:920px){:root{--air:56px;--in:28px}.uf-head>p,.uf-head>:last-child:not(:first-child)>p{margin:16px 0 0!important}.uf-head{margin-bottom:var(--in)!important}
+ .uf-tiers,.uf-rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.uf-f-grid,.uf-lines-grid,.uf-hw-grid,.uf-gallery-grid,#apps .uf-gallery-grid,.audio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.uf-hw-grid,.uf-lines-grid{grid-template-columns:minmax(0,1fr)!important}.uf-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.uf-ledger>:last-child{grid-column:1/-1}.uf-rec-grid{gap:var(--g)!important}  .big-message{display:block}.big-message>p{margin-top:12px!important}}
+@media (max-width:620px){:root{--air:48px}.uf-tiers,.uf-rec-grid,.uf-f-grid,.uf-gallery-grid,#apps .uf-gallery-grid,.audio-grid,.uf-ledger,.uf-halves{grid-template-columns:minmax(0,1fr)!important}.uf-half{padding:20px}.uf-store .uf-btn{width:100%;box-sizing:border-box}}
+@media (min-width:621px) and (max-width:920px){.uf-halves{grid-template-columns:minmax(0,1fr)}}
+/* side by side, line by line: picture with picture, name with name, foot with foot */
+@supports (grid-template-rows:subgrid){@media (min-width:621px){
+ .uf-tier{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:subgrid;grid-row:span 6;row-gap:0!important}.uf-tier .uf-tier-media{grid-row:1!important;grid-column:1!important}.uf-tier .uf-tier-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:2/span 5!important;grid-column:1!important;row-gap:0}
+ .uf-tier-go{align-self:end}
+ .uf-f-item{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 5;row-gap:0!important}.uf-principles{grid-row:span 5}
+ #apps .uf-gallery-card{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;row-gap:0!important}
+}
+@media (min-width:621px){.uf-f-grid,#apps .uf-gallery-grid,.uf-tiers{row-gap:0!important}.uf-f-item,.uf-principles,#apps .uf-gallery-card,.uf-tier{margin-bottom:var(--g)!important}.uf-f-grid,#apps .uf-gallery-grid,.uf-tiers{margin-bottom:calc(var(--g)*-1)!important}.uf-f-note,.uf-gallery-footnote{position:relative}}}
+.uf-hw-media>video{object-fit:contain!important}
+@media (max-width:1020px){.uf-hw-grid{grid-template-columns:minmax(0,1fr)!important}}
+.uf-tier{gap:0!important}
+@media (min-width:921px){.hero .uf-ind-actions{gap:12px!important;flex-wrap:nowrap}.hero .uf-ind-actions .uf-btn{padding:0 18px!important;font-size:15px!important;white-space:nowrap}}

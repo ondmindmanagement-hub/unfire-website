@@ -28,11 +28,9 @@ const viewports = [
         const summary = await page.evaluate((expected) => {
           const root = document.querySelector('#apps');
           const groupIds = Object.keys(expected);
-          const groups = [...root.querySelectorAll('.uf-gallery-category')];
           // Cards parked with data-archer-mobile-pending are intentionally not displayed yet.
           const allCards = [...root.querySelectorAll('.uf-gallery-card:not([data-archer-mobile-pending])')];
           const tags = [...root.querySelectorAll('.uf-gallery-availability')].map(x => x.textContent.trim());
-          const nav = root.querySelector('.uf-gallery-taxonomy');
           const images = [...root.querySelectorAll('.uf-gallery-media img')];
           const icons = [...root.querySelectorAll('.uf-gallery-app-name img')];
           const within = el => {
@@ -40,17 +38,19 @@ const viewports = [
             return r.width > 0 && r.right <= innerWidth + 2 && r.left >= -2;
           };
           return {
-            groups: groups.map(g => ({ id:g.id, headings:[...g.querySelectorAll('.uf-gallery-card h4')].map(x=>x.textContent.trim()) })),
-            nav: [...nav.querySelectorAll('a')].map(x=>x.getAttribute('href')),
+            // One shelf for all: the first card of each category keeps the address of its category.
+            doors: groupIds.map(id => root.querySelector('.uf-gallery-card#' + id + ' h3')?.textContent.trim()),
+            names: allCards.map(x => x.querySelector('h3')?.textContent.trim()),
+            shelves: root.querySelectorAll('.uf-gallery-grid').length,
+            rows: Object.values(allCards.reduce((m, x) => { const r = x.getBoundingClientRect(), k = Math.round(r.top); (m[k] ||= []).push(Math.round(r.height)); return m; }, {})).every(h => Math.max(...h) - Math.min(...h) <= 1),
             cards: allCards.length,
             tags,
             images: images.length,
             icons: icons.length,
             badIcons: icons.filter(i=>i.alt!==''||!i.getAttribute('src').startsWith('/assets/products/')).length,
             emptyAlt: images.filter(i=>!i.alt.trim()).length,
-            categoryHeadersWithin: groups.every(g=>within(g.querySelector('.uf-gallery-category-head'))),
             cardsWithin: allCards.every(within),
-            outside: allCards.filter(x=>!within(x)).map(x=>({name:x.querySelector('h4')?.textContent, left:x.getBoundingClientRect().left, right:x.getBoundingClientRect().right, width:x.getBoundingClientRect().width, grid:x.parentElement.getBoundingClientRect().width, columns:getComputedStyle(x.parentElement).gridTemplateColumns})),
+            outside: allCards.filter(x=>!within(x)).map(x=>({name:x.querySelector('h3')?.textContent, left:x.getBoundingClientRect().left, right:x.getBoundingClientRect().right, width:x.getBoundingClientRect().width, grid:x.parentElement.getBoundingClientRect().width, columns:getComputedStyle(x.parentElement).gridTemplateColumns})),
             bodyOverflow: document.documentElement.scrollWidth > innerWidth + 2,
             layout: (()=>{const root=document.querySelector('#apps');const wrap=root.querySelector('.wrap');const g=root.querySelector('.uf-gallery-grid');const rect=el=>{const r=el.getBoundingClientRect();const cs=getComputedStyle(el);return {left:r.left,right:r.right,width:r.width,cssWidth:cs.width,padLeft:cs.paddingLeft,padRight:cs.paddingRight,box:cs.boxSizing,marginLeft:cs.marginLeft,transform:cs.transform,overflowX:cs.overflowX}};return {viewport:innerWidth,root:rect(root),wrap:rect(wrap),grid:rect(g),scrollX:scrollX}})(),
             footnote: root.querySelector('.uf-gallery-footnote')?.textContent || '',
@@ -66,9 +66,10 @@ const viewports = [
         assert.equal(await page.locator('#apps .uf-gallery-media img[src*="keybridge"]').count(), 0, 'Never restore the unpublished private device capture');
         assert.equal(summary.bodyOverflow, false, 'Horizontal overflow at ' + viewport.width);
         assert.equal(summary.cardsWithin, true, 'Cards spill out at ' + viewport.width + ': ' + JSON.stringify({outside:summary.outside,layout:summary.layout}));
-        assert.equal(summary.categoryHeadersWithin, true, 'Category headings spill out at ' + viewport.width);
-        assert.deepEqual(summary.nav, Object.keys(expected).map(x => '#' + x));
-        assert.deepEqual(summary.groups, Object.entries(expected).map(([id,headings])=>({ id,headings })));
+        assert.equal(summary.shelves, 1, 'All the products stand on one shelf');
+        assert.deepEqual(summary.doors, Object.values(expected).map(x => x[0]));
+        assert.deepEqual([...summary.names].sort(), Object.values(expected).flat().sort());
+        assert.equal(summary.rows, true, 'Cards of one row have one height at ' + viewport.width);
         // Use the current live product statuses while preserving #75's Control image and link assertions.
         for (const status of ['Product preview · upcoming design, not the current App Store version', 'Development preview', 'Original app icon · Development preview', 'Lab prototype · not a production sign-in system']) {
           assert(summary.tags.includes(status), 'Missing disclaimer ' + status);
@@ -123,7 +124,7 @@ const viewports = [
         await image.evaluate(el=>el.decode());
         await image.scrollIntoViewIfNeeded();
         const before=await image.boundingBox();
-        for(let j=0;j<6;j++){await page.mouse.move(before.x+before.width/2,before.y+before.height/2);await page.mouse.move(1,1);}
+        for(let j=0;j<6;j++){await page.mouse.move(before.x+before.width/2,before.y+before.height/2);await page.mouse.move(1,before.y+before.height/2);}
         await image.hover();
         const state=await image.evaluate(el=>({transform:getComputedStyle(el).transform,transition:getComputedStyle(el).transitionDuration,decoded:el.naturalWidth>0}));
         assert.equal(state.transform,'none');assert.equal(state.transition,'0s');assert.equal(state.decoded,true);

@@ -47,4 +47,5 @@ function show(){gallery.replaceChildren();const rows=products.filter(p=>active==
  const meta=element('div','meta');meta.append(element('span','status','DEVELOPMENT · NOT FOR SALE'));const view=element('a','view','View full interface ↗');view.href=p.assets.ui.path;view.target='_blank';view.rel='noopener noreferrer';meta.append(view);c.append(meta);gallery.append(c);}}
 for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{active=b.dataset.filter;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x===b));show();});
 fetch('./assets-manifest.json').then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(j=>{products=j.products;if(products.length!==20)throw Error('Incomplete catalog');show()}).catch(()=>{count.textContent='The previews could not load. Browse the catalog instead.';const a=element('a','','Open game catalog ↗');a.href='../catalogo/';gallery.append(a)});
-</script></body></html>
+</script><script src="/assets/deck/lid.js?v=1" defer></script>
+</body></html>
