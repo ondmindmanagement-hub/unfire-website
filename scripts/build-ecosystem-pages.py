@@ -59,6 +59,7 @@ def head(title, desc, path, fam_color):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{CSS}">
+<script src="/assets/deck/gate.js"></script>
 </head>
 <body data-generated="build-ecosystem-pages.py" data-fam="{e(fam_color)}">
 <a class="ue-skip" href="#main">Skip to content</a>
